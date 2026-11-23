@@ -2,7 +2,7 @@
 
 | Champ | Valeur |
 |---|---|
-| Statut | À faire |
+| Statut | **Code intégré (merge T-203+T-204) — ⏳ reste à tester en navigateur (Live Server)** |
 | Lot | 2 — gestion |
 | Type | 🤖 agent |
 | Taille | S |
