@@ -2,7 +2,7 @@
 
 | Champ | Valeur |
 |---|---|
-| Statut | **Code intégré** (`docs/plan-reprise`, merge `366ee72`) — ⏳ reste 👤 : exécuter 0021 en DEV puis en PROD (cf. `docs/reprise/pr/T-101.md`) |
+| Statut | **Exécutée en PROD le 23/11/2026** (projet Supabase actuel ; pas encore de DEV). ⏳ reste : test d'attaque avec un compte adhérent, et ligne à ajouter dans `MIGRATIONS_LOG.md` (T-004) |
 | Lot | 1 — vitrine |
 | Type | 🤖 agent (exécution en base = 👤) |
 | Taille | S |
