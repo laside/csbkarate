@@ -2,7 +2,7 @@
 
 | Champ | Valeur |
 |---|---|
-| Statut | À faire |
+| Statut | **Code intégré** (`docs/plan-reprise`, merge `366ee72`) — ⏳ reste 👤 : exécuter 0021 en DEV puis en PROD (cf. `docs/reprise/pr/T-101.md`) |
 | Lot | 1 — vitrine |
 | Type | 🤖 agent (exécution en base = 👤) |
 | Taille | S |
@@ -28,7 +28,8 @@ Seul un compte `bureau` peut écrire dans `news`, `competitions`, `galerie`, `gr
 1. Pour chaque policy d'écriture existante, `drop policy if exists` + `create policy` **sous le même nom**, avec :
    - tables : `using (public.is_bureau())` et/ou `with check (public.is_bureau())` selon la commande ;
    - `storage.objects` : `bucket_id = 'news' and public.is_bureau()` (idem `galerie`).
-2. `grades_select_auth` (0004) : remplacer `using (true)` par `using (public.is_bureau())`. La policy anon `hidden = false` couvre tout le monde, et les grades masqués ne sont plus visibles qu'au bureau.
+2. `grades_select_auth` (0004) : remplacer `using (true)` par `using (public.is_bureau())`. Les grades masqués ne sont plus visibles qu'au bureau.
+   - **Correction relevée à la réalisation :** `grades_select_public` ne visait que `to anon`. Elle est étendue à `to anon, authenticated`, sinon un adhérent connecté n'aurait plus vu aucun grade.
 3. Ne **pas** toucher aux policies de lecture publique, ni à celles des tables de gestion (déjà correctes).
 4. En-tête de fichier : pourquoi, quoi, prérequis (« vérifier qu'au moins un compte bureau existe, sinon plus personne ne pourra éditer »), et requête de vérification.
 5. Fin de fichier : requête de vérification en commentaire, qui liste les policies d'écriture de ces tables et buckets et leur expression.

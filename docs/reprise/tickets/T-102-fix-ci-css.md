@@ -2,7 +2,7 @@
 
 | Champ | Valeur |
 |---|---|
-| Statut | À faire |
+| Statut | **Code intégré** (`docs/plan-reprise`, merge `324d952`) — ⏳ reste à vérifier au premier push (onglet Actions + déploiement Vercel du commit du bot) |
 | Lot | 1 — vitrine |
 | Type | 🤖 agent |
 | Taille | S |
@@ -33,6 +33,11 @@ Le workflow tourne à nouveau, et le CSS généré contient toutes les classes u
 - [ ] Le workflow apparaît en succès dans l'onglet Actions pour la branche.
 - [ ] Dans le `tailwind.min.css` régénéré, les sélecteurs échappés existent : `.bottom-6`, `.z-\[70\]`, `.border-transparent`, `.-mb-px`, `.disabled\:opacity-40:disabled`, `.font-medium`.
 - [ ] Preview Vercel de la branche : les toasts de l'Espace Bureau apparaissent en bas de l'écran, et les onglets ont leur soulignement.
+
+## Point à vérifier au premier push (relevé en revue)
+Le bot commite avec `[skip ci]`. Si **Vercel** ignore lui aussi ce commit, la prod sera déployée depuis le commit précédent, donc **sans** le CSS régénéré.
+- **Vérification :** dans la liste des déploiements Vercel, le commit du bot doit apparaître comme déployé.
+- **Sinon :** retirer `[skip ci]` du message. C'est sans risque, car un push fait avec le `GITHUB_TOKEN` ne relance pas de workflow, et le job garde sa condition `if: github.actor != 'github-actions[bot]'`.
 
 ## Hors périmètre
 - L'adaptation à deux applis (`site/`, `gestion/`), faite dans T-103.

@@ -9,7 +9,7 @@
 --               du projet + les comptes de test « @seed.test ». (Les vrais
 --               comptes, dont admin@csbk.com et marsella.lorenzo@gmail.com,
 --               sont CONSERVÉS pour garder la possibilité de se connecter.)
---   SECTION 1 — SCHÉMA : rejoue les migrations 0001 → 0019 (recrée tout propre).
+--   SECTION 1 — SCHÉMA : rejoue les migrations 0001 → 0021 (recrée tout propre).
 --   SECTION 2 — SEED SAISON V2.0 : réécrit la saison AVEC `coursType` + `tarifLicence`
 --               (sinon l'inscription en ligne retombe sur les prix codés en dur).
 --   SECTION 3 — COMPTE ADMIN DE TEST (admin@csbk.com).
@@ -98,7 +98,7 @@ delete from auth.users where email like '%@seed.test';
 
 
 -- =============================================================================
--- SECTION 1 — SCHEMA (migrations 0001 -> 0019, rejouees dans l ordre)
+-- SECTION 1 — SCHEMA (migrations 0001 -> 0021, rejouees dans l ordre)
 -- =============================================================================
 
 
@@ -1662,6 +1662,118 @@ alter table public.adherents
     add column if not exists validation_note text    not null default '';
 
 update public.adherents set is_new = false where is_new is null;
+
+-- -----------------------------------------------------------------------------
+-- >>> migration 0021_rls_cms_bureau
+-- -----------------------------------------------------------------------------
+-- Écriture du contenu public (news, competitions, galerie, grades, saison) et des
+-- buckets Storage news/galerie réservée au rôle bureau (faille C2). Grades masqués
+-- visibles du bureau seulement ; non masqués lisibles par anon ET authenticated.
+drop policy if exists "news_insert_auth" on public.news;
+create policy "news_insert_auth"
+    on public.news for insert
+    to authenticated
+    with check (public.is_bureau());
+drop policy if exists "news_update_auth" on public.news;
+create policy "news_update_auth"
+    on public.news for update
+    to authenticated
+    using (public.is_bureau()) with check (public.is_bureau());
+drop policy if exists "news_delete_auth" on public.news;
+create policy "news_delete_auth"
+    on public.news for delete
+    to authenticated
+    using (public.is_bureau());
+drop policy if exists "competitions_insert_auth" on public.competitions;
+create policy "competitions_insert_auth"
+    on public.competitions for insert
+    to authenticated
+    with check (public.is_bureau());
+drop policy if exists "competitions_update_auth" on public.competitions;
+create policy "competitions_update_auth"
+    on public.competitions for update
+    to authenticated
+    using (public.is_bureau()) with check (public.is_bureau());
+drop policy if exists "competitions_delete_auth" on public.competitions;
+create policy "competitions_delete_auth"
+    on public.competitions for delete
+    to authenticated
+    using (public.is_bureau());
+drop policy if exists "galerie_insert_auth" on public.galerie;
+create policy "galerie_insert_auth"
+    on public.galerie for insert
+    to authenticated
+    with check (public.is_bureau());
+drop policy if exists "galerie_update_auth" on public.galerie;
+create policy "galerie_update_auth"
+    on public.galerie for update
+    to authenticated
+    using (public.is_bureau()) with check (public.is_bureau());
+drop policy if exists "grades_select_auth" on public.grades;
+create policy "grades_select_auth"
+    on public.grades for select
+    to authenticated
+    using (public.is_bureau());
+drop policy if exists "grades_select_public" on public.grades;
+create policy "grades_select_public"
+    on public.grades for select
+    to anon, authenticated
+    using (hidden = false);
+drop policy if exists "grades_insert_auth" on public.grades;
+create policy "grades_insert_auth"
+    on public.grades for insert
+    to authenticated
+    with check (public.is_bureau());
+drop policy if exists "grades_update_auth" on public.grades;
+create policy "grades_update_auth"
+    on public.grades for update
+    to authenticated
+    using (public.is_bureau()) with check (public.is_bureau());
+drop policy if exists "grades_delete_auth" on public.grades;
+create policy "grades_delete_auth"
+    on public.grades for delete
+    to authenticated
+    using (public.is_bureau());
+drop policy if exists "saison_insert_auth" on public.saison;
+create policy "saison_insert_auth"
+    on public.saison for insert
+    to authenticated
+    with check (public.is_bureau());
+drop policy if exists "saison_update_auth" on public.saison;
+create policy "saison_update_auth"
+    on public.saison for update
+    to authenticated
+    using (public.is_bureau()) with check (public.is_bureau());
+drop policy if exists "galerie_insert_auth" on storage.objects;
+create policy "galerie_insert_auth"
+    on storage.objects for insert
+    to authenticated
+    with check ( bucket_id = 'galerie' and public.is_bureau() );
+drop policy if exists "galerie_update_auth" on storage.objects;
+create policy "galerie_update_auth"
+    on storage.objects for update
+    to authenticated
+    using ( bucket_id = 'galerie' and public.is_bureau() );
+drop policy if exists "galerie_delete_auth" on storage.objects;
+create policy "galerie_delete_auth"
+    on storage.objects for delete
+    to authenticated
+    using ( bucket_id = 'galerie' and public.is_bureau() );
+drop policy if exists "news_insert_auth" on storage.objects;
+create policy "news_insert_auth"
+    on storage.objects for insert
+    to authenticated
+    with check ( bucket_id = 'news' and public.is_bureau() );
+drop policy if exists "news_update_auth" on storage.objects;
+create policy "news_update_auth"
+    on storage.objects for update
+    to authenticated
+    using ( bucket_id = 'news' and public.is_bureau() );
+drop policy if exists "news_delete_auth" on storage.objects;
+create policy "news_delete_auth"
+    on storage.objects for delete
+    to authenticated
+    using ( bucket_id = 'news' and public.is_bureau() );
 
 
 -- =============================================================================
