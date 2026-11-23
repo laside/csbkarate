@@ -2,7 +2,7 @@
 
 | Champ | Valeur |
 |---|---|
-| Statut | À faire |
+| Statut | **Code intégré (Mistral) — ⏳ garde-fou à rejouer sur DEV** |
 | Lot | 0 — urgence |
 | Type | 🤖 agent |
 | Taille | S |

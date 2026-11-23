@@ -2,7 +2,7 @@
 
 | Champ | Valeur |
 |---|---|
-| Statut | À faire |
+| Statut | **Code intégré (Mistral) — ⏳ créer les variables SUPABASE_PROD_URL / SUPABASE_PROD_PUBLISHABLE_KEY puis lancer à la main** |
 | Lot | 1 — vitrine |
 | Type | 🤖 agent (+ 👤 pour créer les variables du dépôt) |
 | Taille | S |

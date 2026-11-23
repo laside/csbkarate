@@ -2,7 +2,7 @@
 
 | Champ | Valeur |
 |---|---|
-| Statut | À faire |
+| Statut | **Journal créé (Mistral) — ⏳ requête de contrôle 0007→0020 à lancer par le propriétaire** |
 | Lot | 0 |
 | Type | 🤝 mixte (requêtes = humain ; fichier journal = agent) |
 | Taille | S |

@@ -31,3 +31,4 @@ Créé le 2026-11-23 (T-004, partie 🤖) : état de la base **inconnu** à ce s
 | 0018 | | | | `familles.email` + synchro `profiles.email` ON UPDATE |
 | 0019 | | | | RPC `ensure_profile()` + policy INSERT `profiles` |
 | 0020 | | | | Espace Famille : `statut_validation` / `is_new` / `documents_files` / `validation_note` sur `adherents` |
+| 0021 | | 2026-11-23 | propriétaire | Écriture CMS + buckets `news`/`galerie` réservée au bureau (T-101, faille C2) |
