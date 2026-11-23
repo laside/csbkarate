@@ -21,7 +21,7 @@
 -- ⚠️ PRÉ-REQUIS UNIQUE (une seule fois, via l'interface) :
 --    Le compte admin@csbk.com doit EXISTER. S'il n'existe pas, créez-le via
 --    Dashboard > Authentication > Add user (email admin@csbk.com, n'importe quel
---    mot de passe — la SECTION 3 le réinitialisera à « wW4566$ »), puis relancez.
+--    mot de passe — la SECTION 3 le réinitialisera à __A_RENSEIGNER__ (placeholder de la SECTION 3 — voir garde-fou)), puis relancez.
 --    Idem pour « Confirm email » : doit être désactivé (Auth > Providers > Email)
 --    pour que le parcours d'inscription en ligne fonctionne.
 --
@@ -1808,26 +1808,41 @@ where not exists (select 1 from public.cours where saison_id = active.id);
 -- =============================================================
 -- COMPTE DE TEST ADMIN / BUREAU — mot de passe + rôle
 -- =============================================================
--- À exécuter dans Supabase : Dashboard > SQL Editor > New query > Run.
---
 -- BUT : (ré)initialiser le compte de test PARTAGÉ « admin@csbk.com » pour la
 -- recette par le bureau :
---   1) mot de passe = « wW4566$ » (+ email marqué confirmé),
+--   1) mot de passe = __A_RENSEIGNER__ (placeholder à remplacer avant
+--      exécution — voir le garde-fou ci-dessous) + email marqué confirmé,
 --   2) rôle « bureau » (accès complet à l'Espace Bureau + écriture CMS).
 --
 -- ⚠️ Le compte doit déjà exister (créé via Authentication > Add user).
 -- ⚠️ DEV / recette uniquement, compte partagé jetable — ne JAMAIS faire ça
 --    sur un compte personnel.
---
+-- ⚠️ Ne JAMAIS commiter de mot de passe réel dans ce fichier (dépôt public) :
+--    le mot de passe est saisi au moment de l'exécution, une seule fois, ici.
+drop table if exists _mdp_admin;
+create temporary table _mdp_admin (mdp text not null);
+insert into _mdp_admin (mdp) values ('__A_RENSEIGNER__');
+
+-- Garde-fou : lève une exception tant que le placeholder n'a pas été remplacé.
+-- Dans le SQL Editor, le script entier s'exécute en UNE SEULE transaction :
+-- l'exception annule donc TOUT (y compris le teardown de la SECTION 0) —
+-- rien n'est modifié en base tant que le mot de passe n'est pas renseigné.
+do $$
+begin
+    if exists (select 1 from _mdp_admin where mdp = '__A_RENSEIGNER__') then
+        raise exception 'Mot de passe du compte de test non renseigné : remplacez __A_RENSEIGNER__ (SECTION 3) par le mot de passe choisi avant d''exécuter. Ne commitez jamais la valeur réelle.';
+    end if;
+end $$;
+
 -- pgcrypto (crypt / gen_salt) est fourni par Supabase. Si l'erreur
 -- « function crypt(...) does not exist » apparaît, exécuter d'abord :
 --   create extension if not exists pgcrypto with schema extensions;
 -- ou préfixer les appels : extensions.crypt(...) / extensions.gen_salt('bf').
--- =============================================================
 
 -- 1) Mot de passe + email confirmé -----------------------------
+-- Le garde-fou et crypt(...) lisent LA MÊME valeur via `_mdp_admin`.
 update auth.users
-set encrypted_password = crypt('wW4566$', gen_salt('bf')),
+set encrypted_password = (select crypt(mdp, gen_salt('bf')) from _mdp_admin),
     email_confirmed_at = coalesce(email_confirmed_at, now()),
     updated_at         = now()
 where email = 'admin@csbk.com';
