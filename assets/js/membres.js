@@ -864,7 +864,7 @@ document.addEventListener('DOMContentLoaded', () => {
         try {
             // Recherche du compte (email recopié dans profiles par la migration 0008).
             const { data, error } = await sb.from('profiles')
-                .select('user_id, email, role').ilike('email', email).maybeSingle();
+                .select('user_id, email, role').eq('email', email.trim().toLowerCase()).maybeSingle();
             if (error) throw error;
             if (!data) {
                 showMsg("Aucun compte avec cet email. La personne doit d'abord créer un compte via l'inscription en ligne.", false);
