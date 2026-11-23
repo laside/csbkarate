@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion du club | CSB Karaté</title>
+
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <!-- Tailwind : CSS pré-généré (purgé/minifié en CI) pour preview/prod ; CDN (JIT) seulement en local pour le développement -->
+    <link rel="stylesheet" href="./assets/css/tailwind.min.css">
+    <script>
+        if (['localhost', '127.0.0.1'].includes(location.hostname)) {
+            document.write('<script src="https://cdn.tailwindcss.com"><\/script>');
+        }
+    </script>
+    <script src="./assets/js/tailwind.js"></script>
+    <script src="./assets/js/main.js" defer></script>
+
+    <!-- Vercel Web Analytics -->
+    <script>
+        window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    </script>
+    <script defer src="/_vercel/insights/script.js"></script>
+</head>
+
+<body class="bg-csb-washi text-csb-encre font-sans antialiased min-h-screen flex flex-col">
+
+    <div id="header-placeholder"></div>
+
+    <main class="flex-grow pt-28 pb-20 px-4 sm:px-6">
+        <div class="max-w-3xl mx-auto text-center">
+            <span class="font-condensed text-csb-corail uppercase tracking-widest text-xs block mb-2">Gestion du club</span>
+            <h1 class="font-serif text-4xl sm:text-5xl text-csb-encre mb-4">CSB Karaté Brétigny</h1>
+            <p class="text-gray-500 mb-10">Choisissez votre espace de connexion.</p>
+
+            <div class="grid gap-4 sm:grid-cols-2">
+                <a href="./adherent.html"
+                   class="block bg-white rounded-2xl shadow-sm border border-csb-tatami p-8 hover:border-csb-corail transition">
+                    <h2 class="font-condensed text-2xl uppercase tracking-wider text-csb-encre mb-2">Espace Famille</h2>
+                    <p class="text-sm text-gray-500">Suivre le dossier de votre famille, déposer les pièces et télécharger vos documents.</p>
+                </a>
+                <a href="./membres.html"
+                   class="block bg-csb-dojo text-white rounded-2xl shadow-sm p-8 hover:bg-csb-encre transition">
+                    <h2 class="font-condensed text-2xl uppercase tracking-wider mb-2">Espace Bureau</h2>
+                    <p class="text-sm text-white/70">Réservé aux membres du bureau et aux enseignants.</p>
+                </a>
+            </div>
+
+            <p class="mt-8 text-sm">
+                Pas encore inscrit ?
+                <a href="./inscription.html" class="text-csb-corail hover:underline">Inscription en ligne</a>
+            </p>
+        </div>
+    </main>
+
+    <div id="footer-placeholder" class="min-h-[160px]"></div>
+
+</body>
+
+</html>

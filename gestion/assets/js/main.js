@@ -1,20 +1,18 @@
-// --- SYSTÈME DE BLOCAGE DE PAGE (En construction) ---
-// On vérifie si l'utilisateur est sur la page de construction
-const isOnConstructionPage = window.location.pathname.includes('construction.html');
+// --- main.js (appli GESTION) ---
+// Copie de site/assets/js/main.js SANS le verrou « en construction » : la gestion
+// est protégée par l'authentification Supabase, et construction.html n'existe pas ici.
 
-// On vérifie s'il a l'autorisation dans sa session
-const hasAccess = sessionStorage.getItem('csb_access_granted') === 'true';
+// URL de la vitrine publique (appli « site »). Placeholder '/' en attendant T-104
+// (deux projets Vercel) : à renseigner avec l'URL réelle du site à ce moment-là.
+const SITE_URL = '/';
 
-// S'il n'est PAS sur la page de construction ET qu'il n'a PAS l'accès -> Redirection forcée
-// On préserve le hash (#...) de l'URL d'origine : indispensable pour les liens de
-// récupération de mot de passe Supabase (#access_token=...&type=recovery), qui
-// seraient sinon perdus dans ce rebond avant même que supabase.js ne les lise.
-if (!isOnConstructionPage && !hasAccess) {
-    // Mémorise la page d'origine pour que construction.html puisse
-    // y renvoyer l'utilisateur après déverrouillage (indispensable
-    // pour les liens de récupération de mot de passe Supabase).
-    sessionStorage.setItem('csb_redirect_after_unlock', window.location.pathname);
-    window.location.href = 'construction.html' + window.location.hash;
+// Renseigne le href des liens marqués data-site-link vers la vitrine.
+// data-site-link="" -> accueil du site ; data-site-link="mentions-legales.html" -> cette page du site.
+function applySiteLinks() {
+    const base = SITE_URL.replace(/\/?$/, '/');
+    document.querySelectorAll('[data-site-link]').forEach(a => {
+        a.setAttribute('href', base + (a.getAttribute('data-site-link') || ''));
+    });
 }
 // Ce script s'exécute dès que la page HTML a fini de charger
 document.addEventListener("DOMContentLoaded", () => {
@@ -37,6 +35,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 .then(html => {
                     // On remplace la balise vide par le vrai code HTML (Header ou Footer)
                     placeholder.outerHTML = html;
+                    applySiteLinks();
                     if (typeof onLoaded === 'function') onLoaded();
                 })
                 .catch(error => {
@@ -44,6 +43,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 });
         }
     };
+
+    // Liens déjà présents dans la page (hors header/footer injectés)
+    applySiteLinks();
 
     // On lance le chargement des deux composants
     loadComponent("header-placeholder", "./components/header.html", initMobileMenu);
