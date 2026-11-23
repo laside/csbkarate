@@ -385,13 +385,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 nom_referent, adresse, code_postal, ville, telephone_urgence
             }).eq('id', famille.id);
             if (error) throw error;
-            // Synchro profiles (migration 0017) pour le nom/téléphone
-            const { data: { user } } = await sb.auth.getUser();
-            if (user) {
-                await sb.from('profiles').update({
-                    nom: nom_referent, telephone: telephone_urgence
-                }).eq('user_id', user.id);
-            }
+            // Pas d'écriture dans `profiles` : aucune policy RLS ne la permet à un
+            // adhérent (et on ne l'ouvrira pas : il pourrait modifier son rôle).
+            // La source qui fait foi pour le profil famille est `familles`.
             famille.nom_referent = nom_referent;
             famille.adresse = adresse;
             famille.code_postal = code_postal;
@@ -680,7 +676,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const uid = user ? user.id : 'unknown';
             const ext = CSBFiles.extOf(prepared);
             const path = `${uid}/${id}-${key}-${Date.now()}.${ext}`;
-            const { error: upErr } = await sb.storage.from('dossiers').upload(path, prepared, { upsert: true, contentType: prepared.type || undefined });
+            const { error: upErr } = await sb.storage.from('dossiers').upload(path, prepared, { upsert: false, contentType: prepared.type || undefined });
             if (upErr) throw upErr;
 
             // Ancien fichier à nettoyer (best-effort, ne bloque pas).
@@ -940,13 +936,14 @@ document.addEventListener('DOMContentLoaded', () => {
         try {
             // Photo (déjà validée + compressée en amont)
             let photoPath = '';
+            let photoFailed = false;
             if (preparedPhoto) {
                 const { data: { user } } = await sb.auth.getUser();
                 const uid = user ? user.id : 'unknown';
                 const ext = CSBFiles.extOf(preparedPhoto);
                 const path = `${uid}/${Date.now()}-add.${ext}`;
-                const { error: upErr } = await sb.storage.from('dossiers').upload(path, preparedPhoto, { upsert: true, contentType: preparedPhoto.type || undefined });
-                if (upErr) console.warn('Photo non envoyée :', upErr.message);
+                const { error: upErr } = await sb.storage.from('dossiers').upload(path, preparedPhoto, { upsert: false, contentType: preparedPhoto.type || undefined });
+                if (upErr) { console.warn('Photo non envoyée :', upErr.message); photoFailed = true; }
                 else photoPath = path;
             }
 
@@ -977,6 +974,7 @@ document.addEventListener('DOMContentLoaded', () => {
             renderFamilleTotal();
             addFormContainer.classList.add('hidden');
             toast('Adhérent ajouté avec succès. Le bureau validera les pièces justificatives.');
+            if (photoFailed) toast("La photo de " + prenom + " n'a pas pu être envoyée : ajoutez-la depuis la fiche de l'adhérent.", 'error');
 
             // Notifie le bureau (email) — non bloquant.
             if (newRow && newRow.id) notify({ type: 'new_member', adherent_id: newRow.id });

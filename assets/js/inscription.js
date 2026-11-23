@@ -465,6 +465,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const adherents = readAllAdherents();
             const detail = CSBTarifs.computeTarif(adherents, config);
             const rows = [];
+            const photoFailures = []; // prénoms dont la photo n'a pas pu être envoyée
             for (let i = 0; i < adherents.length; i++) {
                 const a = adherents[i];
                 let photoPath = '';
@@ -474,10 +475,10 @@ document.addEventListener('DOMContentLoaded', () => {
                         const ext = CSBFiles.extOf(prepared);
                         const path = `${uid}/${Date.now()}-${i}.${ext}`;
                         const { error: upErr } = await sb.storage.from('dossiers')
-                            .upload(path, prepared, { upsert: true, contentType: prepared.type || undefined });
-                        if (upErr) console.warn('Photo non envoyée :', upErr.message);
+                            .upload(path, prepared, { upsert: false, contentType: prepared.type || undefined });
+                        if (upErr) { console.warn('Photo non envoyée :', upErr.message); photoFailures.push(a.prenom); }
                         else photoPath = path;
-                    } catch (e) { console.warn('Photo ignorée :', e.message); }
+                    } catch (e) { console.warn('Photo ignorée :', e.message); photoFailures.push(a.prenom); }
                 }
                 rows.push({
                     famille_id: familleId,
@@ -523,6 +524,16 @@ document.addEventListener('DOMContentLoaded', () => {
             form.querySelectorAll('[data-step]').forEach((s) => s.classList.add('hidden'));
             navButtons.classList.add('hidden');
             $('#stepper').classList.add('opacity-40');
+            // Avertit des photos perdues (textContent = pas d'injection HTML).
+            const warnBox = $('#success-warnings');
+            if (warnBox && photoFailures.length) {
+                warnBox.replaceChildren(...photoFailures.map((prenom) => {
+                    const p = document.createElement('p');
+                    p.textContent = "La photo de " + prenom + " n'a pas pu être envoyée : ajoutez-la depuis votre Espace Famille.";
+                    return p;
+                }));
+                warnBox.classList.remove('hidden');
+            }
             $('#success-panel').classList.remove('hidden');
             window.scrollTo({ top: 0, behavior: 'smooth' });
 

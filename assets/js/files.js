@@ -39,6 +39,10 @@
     function isPdf(file) {
         return DOC_TYPES.includes(file.type) || DOC_EXT.includes(extName(file.name));
     }
+    // Photos iPhone (HEIC/HEIF) : détectées par extension OU type MIME.
+    function isHeic(file) {
+        return /^image\/hei[cf]$/i.test(file.type || '') || ['heic', 'heif'].includes(extName(file.name));
+    }
     function humanMB(bytes) {
         return (bytes / MB).toFixed(1).replace('.', ',') + ' Mo';
     }
@@ -48,6 +52,9 @@
     function validate(file, opts) {
         const imageOnly = !!(opts && opts.imageOnly);
         if (!file) throw new Error('Aucun fichier sélectionné.');
+        if (isHeic(file)) {
+            throw new Error("Format iPhone (HEIC) non accepté : exportez la photo en JPG ou faites une capture d'écran");
+        }
         if (imageOnly) {
             if (!isImage(file)) {
                 throw new Error('Format non accepté. Formats autorisés : JPG, PNG ou WebP.');
