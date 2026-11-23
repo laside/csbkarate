@@ -76,7 +76,18 @@
             };
         }
 
-        // --- Format legacy (table `tarifs`) ---
+        // --- Config dynamique présente mais type de cours inconnu ---
+        // On NE retombe PAS sur l'ancien barème (il facturerait 0 € un cours
+        // Baby, ou des prix périmés) : ligne marquée `inconnu`, remontée dans
+        // `detail.erreurs` par computeTarif ; les appelants bloquent.
+        if (config.cotisations) {
+            return {
+                montant: 0, partCours: 0, partLicence: 0, inconnu: true,
+                label: LABELS[coursType] || coursType || 'Cours non renseigné'
+            };
+        }
+
+        // --- Format legacy (table `tarifs`) : uniquement sans config dynamique ---
         const montant = {
             'Adulte':       config.cotisation_adulte,
             'Enfant':       config.cotisation_enfant,
@@ -129,9 +140,16 @@
                 label: base.label,
                 montant: base.montant,
                 partCours: base.partCours,
-                partLicence: base.partLicence
+                partLicence: base.partLicence,
+                inconnu: !!base.inconnu
             };
         });
+        // Lignes sans tarif connu : jamais 0 € silencieux, message prêt à afficher.
+        const erreurs = lignes.filter(l => l.inconnu).map(l => ({
+            index: l.index,
+            nom: l.nom,
+            message: `Tarif introuvable pour le cours ${l.label} (${l.nom}) : contactez le club.`
+        }));
         const sousTotal = lignes.reduce((s, l) => s + l.montant, 0);
 
         // 2) Remise famille (sur le nombre d'inscrits).
@@ -152,7 +170,8 @@
             remiseFamille: rFamille,
             nbPassSport,
             remisePassSport: rPassSport,
-            total
+            total,
+            erreurs
         };
     }
 

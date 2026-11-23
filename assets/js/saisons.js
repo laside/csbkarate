@@ -46,6 +46,22 @@
         return m2 ? Number(m2[1]) : null;
     }
 
-    global.CSBSaisons = { loadActive, anneeRentree };
+    // Options de type de cours d'une saison (pure) : une entrée par `cours_type`
+    // (le 1er cours rencontré, trié par `position`), libellé = `libelle` du cours
+    // (à défaut, le type). Les cours sans type sont ignorés. -> [{ value, label }]
+    function typesCours(cours) {
+        const rows = (cours || []).filter(c => c && c.cours_type)
+            .slice().sort((a, b) => (a.position || 0) - (b.position || 0));
+        const seen = {};
+        const out = [];
+        rows.forEach(c => {
+            if (seen[c.cours_type]) return;
+            seen[c.cours_type] = true;
+            out.push({ value: c.cours_type, label: c.libelle || c.cours_type });
+        });
+        return out;
+    }
+
+    global.CSBSaisons = { loadActive, anneeRentree, typesCours };
 
 })(window);

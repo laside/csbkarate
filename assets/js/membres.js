@@ -1513,6 +1513,10 @@ document.addEventListener('DOMContentLoaded', () => {
             passSport: a.pass_sport
         }));
         const detail = CSBTarifs.computeTarif(liste, cfg);
+        if (detail.erreurs.length) {
+            alert(detail.erreurs.map(e => e.message).join('\n') + '\n\nCorrigez le type de cours de l\'adhérent ou la saison active avant de créer le dossier.');
+            return;
+        }
         if (!confirm(`Créer le dossier ${saisonLabel} pour cette famille ?\nTotal calculé : ${fmt(detail.total)}`)) return;
         btn.disabled = true;
         const { data, error } = await sb.from('dossiers').insert({

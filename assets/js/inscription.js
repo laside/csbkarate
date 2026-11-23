@@ -21,6 +21,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // `null` = aucune saison active -> inscriptions fermées.
     let activeSaisonLabel = null;
     let anneeRentree = null;             // âge évalué au 1er sept. de cette année
+    let typesCours = [];                 // [{ value, label }] : cours de la saison active
     const AGE_MIN_SELF = 13;             // self-défense : ≥ 13 ans au 1er sept.
     const AGE_MAJORITE = 18;             // < 18 → autorisation parentale requise
     const MAX_ADHERENTS = 5;
@@ -63,13 +64,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 anneeRentree = CSBSaisons.anneeRentree(res.saison);
                 const dyn = CSBTarifs.configFromCours(res.cours, res.saison.tarif_licence);
                 if (dyn) config = Object.assign({}, config, dyn);
+                typesCours = CSBSaisons.typesCours(res.cours);
             }
         } catch (_) { /* garde DEFAULT_CONFIG */ }
 
-        // Sans saison exploitable (aucune active, ou ni date ni année dans le
-        // libellé), on ferme les inscriptions au lieu de calculer sur une année
+        // Sans saison exploitable (aucune active, ni année déductible, ou aucun
+        // cours typé), on ferme les inscriptions au lieu de calculer sur une année
         // arbitraire. Rien d'autre n'est initialisé : le formulaire est masqué.
-        if (!activeSaisonLabel || anneeRentree === null) {
+        if (!activeSaisonLabel || anneeRentree === null || !typesCours.length) {
             activeSaisonLabel = null;
             anneeRentree = null;
             fermerInscriptions();
@@ -141,6 +143,11 @@ document.addEventListener('DOMContentLoaded', () => {
     function addAdherent() {
         if (countCards() >= MAX_ADHERENTS) return;
         const card = template.content.firstElementChild.cloneNode(true);
+
+        // Options de cours = cours de la saison active (rien n'est écrit en dur).
+        const coursSel = $('[data-field="coursType"]', card);
+        coursSel.innerHTML = '<option value="">—</option>'
+            + typesCours.map(o => `<option value="${esc(o.value)}">${esc(o.label)}</option>`).join('');
 
         // Retirer cette carte
         $('[data-role="remove"]', card).addEventListener('click', () => {
@@ -386,6 +393,9 @@ document.addEventListener('DOMContentLoaded', () => {
                     return `${label} : la self-défense est réservée aux ${AGE_MIN_SELF} ans et plus.`;
                 }
             }
+            // Tarif connu pour chaque cours choisi (jamais de 0 € silencieux).
+            const tarifErr = CSBTarifs.computeTarif(readAllAdherents(), config).erreurs;
+            if (tarifErr.length) return tarifErr[0].message;
             return null;
         }
         if (n === 3) {
@@ -493,6 +503,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const adherents = readAllAdherents();
             const detail = CSBTarifs.computeTarif(adherents, config);
+            if (detail.erreurs.length) throw new Error(detail.erreurs[0].message);
             const rows = [];
             for (let i = 0; i < adherents.length; i++) {
                 const a = adherents[i];
