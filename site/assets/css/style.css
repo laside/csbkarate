@@ -1,0 +1,195 @@
+/* STREAMING_CHUNK:Importation des polices... */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Barlow+Condensed:wght@400;600;700&family=Inter:wght@400;500;600&display=swap');
+
+html {
+scroll-behavior: smooth;
+}
+
+body {
+background-color: #FAF9F6; /* Blanc Washi /
+color: #0D1B2A; / Bleu Encre */
+}
+
+/* STREAMING_CHUNK:Utilitaires typographiques et Bento... */
+.h1-style { font-family: 'Cormorant Garamond', serif; }
+.h2-style { font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: 0.05em; }
+
+.bento-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+gap: 1.5rem;
+}
+
+.bento-card {
+background: white;
+border: 1px solid #E0E1DD;
+border-radius: 12px;
+padding: 2rem;
+transition: all 0.3s ease;
+}
+
+.bento-card:hover {
+transform: translateY(-5px);
+box-shadow: 0 10px 25px rgba(13, 27, 42, 0.05);
+border-color: #E63946;
+}
+
+/* STREAMING_CHUNK:Animations et menus... */
+.nav-link {
+position: relative;
+transition: color 0.3s;
+}
+
+.nav-link::after {
+content: '';
+position: absolute;
+bottom: -4px;
+left: 0;
+width: 0;
+height: 2px;
+background: #E63946;
+transition: width 0.3s;
+}
+
+.nav-link:hover::after {
+width: 100%;
+}
+
+.fade-in {
+animation: fadeIn 0.8s ease-out forwards;
+}
+
+@keyframes fadeIn {
+from { opacity: 0; transform: translateY(20px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+display: none;
+}
+.hide-scrollbar {
+-ms-overflow-style: none;
+scrollbar-width: none;
+}
+
+/* STREAMING_CHUNK:Formulaires (module gestion / inscription)... */
+/* Le CDN Tailwind « Play » ne gère pas @apply dans un .css externe :
+   ces helpers sont donc en CSS pur, mais respectent la charte. */
+
+.lbl {
+display: block;
+font-family: 'Barlow Condensed', sans-serif;
+text-transform: uppercase;
+letter-spacing: 0.05em;
+font-size: 0.875rem;
+color: #0D1B2A; /* encre */
+margin-bottom: 0.25rem;
+}
+
+.inp {
+width: 100%;
+border: 1px solid #E0E1DD; /* tatami */
+border-radius: 0.5rem;
+padding: 0.7rem 0.75rem;
+font-family: 'Inter', sans-serif;
+background: #fff;
+color: #0D1B2A;
+transition: border-color 0.2s, box-shadow 0.2s;
+}
+.inp:focus {
+outline: none;
+border-color: #1B263B; /* dojo */
+box-shadow: 0 0 0 3px rgba(27, 38, 59, 0.12);
+}
+
+/* Ligne de consentement : case à cocher + libellé alignés en haut. */
+.consent {
+display: flex;
+align-items: flex-start;
+gap: 0.6rem;
+font-family: 'Inter', sans-serif;
+font-size: 0.9rem;
+line-height: 1.4;
+color: #0D1B2A;
+cursor: pointer;
+}
+
+.chk {
+flex: 0 0 auto;
+width: 1.15rem;
+height: 1.15rem;
+margin-top: 0.1rem;
+accent-color: #E63946; /* corail */
+cursor: pointer;
+}
+
+/* Stepper : état de la pastille d'étape (piloté par inscription.js). */
+.step-bubble {
+border-color: #E0E1DD;
+color: #9aa1ab;
+background: #fff;
+}
+.step-item.is-active .step-bubble {
+border-color: #E63946;
+color: #E63946;
+}
+.step-item.is-done .step-bubble {
+border-color: #1B263B;
+background: #1B263B;
+color: #fff;
+}
+
+/* STREAMING_CHUNK:Cartes à retournement (disciplines)... */
+/* Flip 3D : Tailwind CDN ne fournit pas preserve-3d / backface-hidden, on
+   centralise donc la mécanique ici. Empilement par grille : les deux faces
+   partagent la même cellule (grid-area 1/1), la carte prend automatiquement
+   la hauteur de la face la plus grande — aucune hauteur codée en dur. */
+.flip-card {
+perspective: 1200px;
+cursor: pointer;
+}
+
+/* Pas de mouvement au survol (ni lift, ni autre transform) : le seul
+   mouvement attendu est la rotation déclenchée par le clic, ci-dessous. */
+
+.flip-card:focus-visible {
+outline: 2px solid #E63946; /* Corail */
+outline-offset: 4px;
+border-radius: 12px;
+}
+
+.flip-card-inner {
+display: grid;
+height: 100%;
+transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+transform-style: preserve-3d;
+-webkit-transform-style: preserve-3d;
+}
+
+.flip-card.is-flipped .flip-card-inner {
+transform: rotateY(180deg);
+}
+
+.flip-card-front,
+.flip-card-back {
+grid-area: 1 / 1; /* empilement : même cellule de grille */
+-webkit-backface-visibility: hidden;
+backface-visibility: hidden;
+}
+
+.flip-card-back {
+transform: rotateY(180deg);
+}
+
+/* Le lift est géré au niveau de .flip-card : on neutralise celui du bento
+   sur chaque face, sinon il casserait le rendu 3D pendant la rotation. */
+.flip-card .bento-card:hover {
+transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+.flip-card,
+.flip-card-inner {
+transition: none;
+}
+}
