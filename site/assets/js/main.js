@@ -1,21 +1,4 @@
-// --- SYSTÈME DE BLOCAGE DE PAGE (En construction) ---
-// On vérifie si l'utilisateur est sur la page de construction
-const isOnConstructionPage = window.location.pathname.includes('construction.html');
-
-// On vérifie s'il a l'autorisation dans sa session
-const hasAccess = sessionStorage.getItem('csb_access_granted') === 'true';
-
-// S'il n'est PAS sur la page de construction ET qu'il n'a PAS l'accès -> Redirection forcée
-// On préserve le hash (#...) de l'URL d'origine : indispensable pour les liens de
-// récupération de mot de passe Supabase (#access_token=...&type=recovery), qui
-// seraient sinon perdus dans ce rebond avant même que supabase.js ne les lise.
-if (!isOnConstructionPage && !hasAccess) {
-    // Mémorise la page d'origine pour que construction.html puisse
-    // y renvoyer l'utilisateur après déverrouillage (indispensable
-    // pour les liens de récupération de mot de passe Supabase).
-    sessionStorage.setItem('csb_redirect_after_unlock', window.location.pathname);
-    window.location.href = 'construction.html' + window.location.hash;
-}
+// Verrou d'accès retiré en T-105 : la vitrine est publique, plus de redirection.
 // Ce script s'exécute dès que la page HTML a fini de charger
 document.addEventListener("DOMContentLoaded", () => {
     

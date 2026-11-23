@@ -5,8 +5,8 @@
 // SAISON ACTIVE (modèle relationnel `saisons` + `cours`, migration 0016, via
 // le loader partagé window.CSBSaisons).
 //
-// L'ÉDITION N'EST PLUS ICI : elle a migré vers l'Espace Bureau (membres.html,
-// onglet « Saisons & Cours »). index.html n'a plus de mode admin. Ce script ne
+// L'ÉDITION N'EST PLUS ICI : elle a migré vers l'application de gestion
+// (onglet « Saisons & Cours »). index.html n'a plus de mode admin. Ce script ne
 // fait que LIRE et afficher.
 //
 // PROGRESSIVE ENHANCEMENT : le HTML statique d'index.html sert de FALLBACK. Si
