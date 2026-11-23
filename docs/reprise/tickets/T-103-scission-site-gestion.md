@@ -2,7 +2,7 @@
 
 | Champ | Valeur |
 |---|---|
-| Statut | À faire — ⏳ attend la validation d'ADR-1 par le propriétaire |
+| Statut | **Code intégré** (ADR-1 validé) — ⏳ merge sur `main` à coordonner avec T-104 (Vercel), recette navigateur à faire |
 | Lot | 1 — vitrine |
 | Type | 🤖 agent (intégrateur recommandé) |
 | Taille | L |
