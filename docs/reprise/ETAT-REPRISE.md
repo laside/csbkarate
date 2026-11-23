@@ -1,6 +1,6 @@
 # État de la reprise — point d'étape
 
-**Mis à jour le :** 24/11/2026 · **Branche d'intégration :** `docs/plan-reprise` (poussée sur origin le 24/11 jusqu'à `cbc58cc` ; T-105 et la suite en local)
+**Mis à jour le :** 24/11/2026 · **Branche d'intégration :** `docs/plan-reprise` (poussée sur origin)
 
 ## Organisation
 - **Claude Code** = architecte, relecteur, intégrateur. Il n'écrit pas le code des tickets.
@@ -28,7 +28,7 @@
 Aucun ticket en cours.
 
 ## Bloquants / décisions du propriétaire
-1. **Email des commits / Vercel** : les commits locaux ont été réécrits avec l'adresse noreply GitHub (protection « Block command line pushes »). Vercel Hobby (dépôt privé) a ensuite bloqué un déploiement (« commit author did not have contributing access »). Décision du propriétaire attendue : revenir au Gmail (décocher la protection GitHub) ou garder noreply. Sauvegarde : branche `backup/avant-reecriture-email`.
+1. **Email des commits / Vercel** ✅ réglé le 24/11 : commits signés avec l'email Gmail du propriétaire (seul reconnu par Vercel Hobby sur dépôt privé), protection GitHub « Block command line pushes » décochée. Trois commits poussés avec l'adresse noreply restent dans l'historique, sans impact.
 2. **T-001** : changer le mot de passe de `admin@csbk.com` (si ce n'est pas fait).
 3. **T-104** : réglages Vercel (2 projets, Root Directory `site` / `gestion`, Ignored Build Step, domaines, Redirect URLs Supabase), à faire au moment du merge sur `main`.
 4. Dépôt passé en **privé** ✅. Variables `CI_GIT_NAME` / `CI_GIT_EMAIL` créées ✅.
