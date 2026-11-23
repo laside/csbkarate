@@ -899,7 +899,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // partir de ces deux axes (cf. computeDossierStatus / refreshStatuts), jamais
     // saisi à la main. Modèle : un dossier par famille et par saison.
     // =========================================================
-    const SAISON = '2026-2027'; // saison active (aligné sur inscription.js)
+    // Libellé de la saison active : lu en base (loadTarifConfig / createDossier), jamais en dur.
 
     // Modes de règlement (alignés sur le CHECK de la migration 0006).
     const MODE_LABEL = { cheque: 'Chèque', espece: 'Espèces', cb: 'CB', ancv: 'Coupon ANCV', caf: 'Bon CAF' };
@@ -958,9 +958,11 @@ document.addEventListener('DOMContentLoaded', () => {
         const dyn = res && res.saison ? CSBTarifs.configFromCours(res.cours, res.saison.tarif_licence) : null;
         if (dyn) {
             tarifConfig = Object.assign({}, CSBTarifs.DEFAULT_CONFIG, dyn);
-        } else {
-            const { data } = await sb.from('tarifs').select('*').eq('saison', SAISON).maybeSingle();
+        } else if (res && res.saison && res.saison.label) {
+            const { data } = await sb.from('tarifs').select('*').eq('saison', res.saison.label).maybeSingle();
             tarifConfig = data || CSBTarifs.DEFAULT_CONFIG;
+        } else {
+            tarifConfig = CSBTarifs.DEFAULT_CONFIG;
         }
         return tarifConfig;
     }
@@ -1496,6 +1498,13 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- Création d'un dossier manquant (ex. adhérent ajouté à la main) ---
     async function createDossier(btn) {
         if (!detailAdherents.length) { alert('Aucun adhérent : impossible de créer un dossier.'); return; }
+        // Saison active lue en base (jamais en dur) : sans elle, pas de dossier.
+        const active = await CSBSaisons.loadActive();
+        const saisonLabel = active && active.saison && active.saison.label;
+        if (!saisonLabel) {
+            alert('Aucune saison active : activez une saison dans l\'onglet « Saisons & Cours » avant de créer un dossier.');
+            return;
+        }
         const cfg = await loadTarifConfig();
         const liste = detailAdherents.map(a => ({
             prenom: a.prenom,
@@ -1504,11 +1513,15 @@ document.addEventListener('DOMContentLoaded', () => {
             passSport: a.pass_sport
         }));
         const detail = CSBTarifs.computeTarif(liste, cfg);
-        if (!confirm(`Créer le dossier ${SAISON} pour cette famille ?\nTotal calculé : ${fmt(detail.total)}`)) return;
+        if (detail.erreurs.length) {
+            alert(detail.erreurs.map(e => e.message).join('\n') + '\n\nCorrigez le type de cours de l\'adhérent ou la saison active avant de créer le dossier.');
+            return;
+        }
+        if (!confirm(`Créer le dossier ${saisonLabel} pour cette famille ?\nTotal calculé : ${fmt(detail.total)}`)) return;
         btn.disabled = true;
         const { data, error } = await sb.from('dossiers').insert({
             famille_id: detailFamille.id,
-            saison: SAISON,
+            saison: saisonLabel,
             montant_total: detail.total,
             detail_calcul: Object.assign({}, detail, { modePaiement: 'au_club', source: 'bureau' }),
             mode_paiement: 'au_club',

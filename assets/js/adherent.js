@@ -48,10 +48,28 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Config tarifaire de la saison active (mêmes prix que l'inscription en ligne).
     let tarifConfig = null;
+
+    // Saison active (mise en cache) : année de rentrée pour l'âge au 1er sept.
+    // `anneeRentree` reste null tant que la saison n'est pas chargée ou si aucune
+    // n'est active -> les ajouts/modifs d'adhérent sont alors refusés.
+    let saisonActive = null;
+    let saisonLoaded = false;
+    let anneeRentree = null;
+    async function ensureSaison() {
+        if (saisonLoaded) return saisonActive;
+        try {
+            saisonActive = await CSBSaisons.loadActive();
+            anneeRentree = saisonActive ? CSBSaisons.anneeRentree(saisonActive.saison) : null;
+            saisonLoaded = true;
+        } catch (_) { saisonActive = null; anneeRentree = null; }
+        return saisonActive;
+    }
+    const MSG_SAISON_FERMEE = 'Aucune saison n\'est active : ajout et modification d\'adhérent indisponibles. Contactez le club.';
+
     async function loadTarifConfig() {
         if (tarifConfig) return tarifConfig;
         try {
-            const res = await CSBSaisons.loadActive();
+            const res = await ensureSaison();
             const dyn = res && res.saison ? CSBTarifs.configFromCours(res.cours, res.saison.tarif_licence) : null;
             tarifConfig = dyn ? Object.assign({}, CSBTarifs.DEFAULT_CONFIG, dyn) : CSBTarifs.DEFAULT_CONFIG;
         } catch (_) {
@@ -461,12 +479,12 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Âge au 1er septembre de l'année de rentrée (pour la règle Self-Défense ≥ 13 ans).
-    const ANNEE_RENTREE = 2026;
     function ageSept(dateStr) {
         if (!dateStr) return null;
         const d = new Date(dateStr);
         if (isNaN(d)) return null;
-        const ref = new Date(ANNEE_RENTREE, 8, 1); // 1er septembre
+        if (anneeRentree === null) return null;
+        const ref = new Date(anneeRentree, 8, 1); // 1er septembre
         let age = ref.getFullYear() - d.getFullYear();
         if (ref.getMonth() < d.getMonth() || (ref.getMonth() === d.getMonth() && ref.getDate() < d.getDate())) age--;
         return age;
@@ -599,6 +617,12 @@ document.addEventListener('DOMContentLoaded', () => {
             membreBureau: a.membre_bureau, passSport: a.pass_sport
         }));
         const d = CSBTarifs.computeTarif(liste, cfg);
+        if (d.erreurs.length) {
+            // Un cours n'existe plus dans la saison active : pas d'estimation trompeuse.
+            el.innerHTML = '<div class="rounded-2xl border border-csb-corail bg-white p-4 text-sm text-csb-corail font-bold">'
+                + d.erreurs.map(e => esc(e.message)).join('<br>') + '</div>';
+            return;
+        }
 
         const lignes = d.lignes.map(l => `
             <div class="flex justify-between text-sm py-1">
@@ -735,12 +759,13 @@ document.addEventListener('DOMContentLoaded', () => {
         'Ceinture Blanche', 'Ceinture Jaune', 'Ceinture Orange', 'Ceinture Verte',
         'Ceinture Bleue', 'Ceinture Marron', '1er Dan', '2e Dan', '3e Dan'
     ];
-    function openEditAdherent(id) {
+    async function openEditAdherent(id) {
+        await ensureSaison();
         const a = adherents.find(x => x.id === id);
         const panel = adherentsGrid.querySelector(`[data-edit-panel="${id}"]`);
         if (!a || !panel) return;
         if (!panel.classList.contains('hidden')) { panel.classList.add('hidden'); panel.innerHTML = ''; return; }
-        const coursOpts = COURS_OPTIONS.map(o => `<option value="${o.value}" ${o.value === a.cours_type ? 'selected' : ''}>${esc(o.label)}</option>`).join('');
+        const coursOpts = coursOptions(a.cours_type).map(o => `<option value="${o.value}" ${o.value === a.cours_type ? 'selected' : ''}>${esc(o.label)}</option>`).join('');
         const gradeOpts = GRADES_LIST.map(g => `<option ${g === a.grade_actuel ? 'selected' : ''}>${esc(g)}</option>`).join('');
         panel.innerHTML = `
             <div class="grid sm:grid-cols-2 gap-3">
@@ -765,6 +790,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const val = (k) => panel.querySelector(`[data-e="${k}"]`).value;
         const coursType = val('cours_type');
         const naissance = val('date_naissance');
+        await ensureSaison(); // l'âge au 1er sept. dépend de la saison active
+        if (anneeRentree === null) { toast(MSG_SAISON_FERMEE, 'error'); return; }
         if (coursType === 'Self-Defense') {
             const age = ageSept(naissance);
             if (age !== null && age < 13) { toast('La self-défense est réservée aux 13 ans et plus.', 'error'); return; }
@@ -814,13 +841,17 @@ document.addEventListener('DOMContentLoaded', () => {
     const addFormContainer = $('#add-adherent-form');
     const btnAddAdherent = $('#btn-add-adherent');
 
-    const COURS_OPTIONS = [
-        { value: '', label: '— Choisir —' },
-        { value: 'Baby', label: 'Baby Karaté' },
-        { value: 'Enfant', label: 'Enfant' },
-        { value: 'Adulte', label: 'Adulte' },
-        { value: 'Self-Defense', label: 'Self-défense' }
-    ];
+    // Options de cours = cours de la saison active (chargée via ensureSaison).
+    // `current` : type déjà porté par l'adhérent édité, conservé même s'il a
+    // disparu de la saison (sinon la sauvegarde l'effacerait en silence).
+    function coursOptions(current) {
+        const types = saisonActive ? CSBSaisons.typesCours(saisonActive.cours) : [];
+        const opts = [{ value: '', label: '— Choisir —' }].concat(types);
+        if (current && !types.some(t => t.value === current)) {
+            opts.push({ value: current, label: current + ' (hors saison active)' });
+        }
+        return opts;
+    }
 
     btnAddAdherent && btnAddAdherent.addEventListener('click', () => {
         if (!famille) return;
@@ -829,9 +860,10 @@ document.addEventListener('DOMContentLoaded', () => {
         else addFormContainer.classList.add('hidden');
     });
 
-    function showAddForm() {
+    async function showAddForm() {
         if (!addFormContainer) return;
-        const opts = COURS_OPTIONS.map(o => `<option value="${o.value}">${esc(o.label)}</option>`).join('');
+        await ensureSaison();
+        const opts = coursOptions().map(o => `<option value="${o.value}">${esc(o.label)}</option>`).join('');
         addFormContainer.innerHTML = `
             <div class="flex items-center justify-between mb-4">
                 <h3 class="font-condensed text-lg uppercase tracking-wider text-csb-encre">Nouvel adhérent</h3>
@@ -901,6 +933,8 @@ document.addEventListener('DOMContentLoaded', () => {
     async function submitAddAdherent() {
         const fb = $('#add-feedback');
         const btn = $('#btn-submit-add');
+        await ensureSaison(); // l'âge au 1er sept. dépend de la saison active
+        if (anneeRentree === null) { fb.textContent = MSG_SAISON_FERMEE; fb.className = 'text-sm text-csb-corail font-bold'; return; }
         const prenom = $('#add-prenom').value.trim();
         const nom = $('#add-nom').value.trim();
         const naissance = $('#add-naissance').value;
