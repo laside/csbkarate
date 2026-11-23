@@ -30,6 +30,21 @@
 --    Le reste du script reste valide.
 -- #############################################################################
 
+-- =============================================================================
+-- GARDE-FOU D'ENVIRONNEMENT (T-107) — NE PAS RETIRER
+-- =============================================================================
+-- Script réservé à une base marquée DEV : public.app_env doit exister et
+-- contenir 'dev' (marquage fait une fois par projet via supabase/ops/mark_env.sql).
+-- Le SQL Editor exécute le script entier en UNE SEULE transaction : l'exception
+-- ci-dessous stoppe donc tout AVANT toute modification.
+do $$
+begin
+    if to_regclass('public.app_env') is null
+       or not exists (select 1 from public.app_env where env = 'dev') then
+        raise exception 'Script réservé à une base marquée DEV (cf. supabase/ops/mark_env.sql) : public.app_env est absente ou ne contient pas ''dev'' — aucune modification effectuée.';
+    end if;
+end $$;
+
 
 -- =============================================================================
 -- SECTION 0 — TEARDOWN (remise à zéro)
