@@ -1,0 +1,49 @@
+name: Keepalive Supabase PROD
+
+# Ping régulier de l'API REST de Supabase PROD : un projet gratuit se met en
+# pause après ~7 jours sans requête, la vitrine retomberait alors sur son
+# contenu statique de secours et le module gestion serait inutilisable.
+# Vercel Cron demanderait un vercel.json (interdit sans accord) : on passe par
+# GitHub Actions, déjà utilisé pour la CSS (build-css.yml, non modifié ici).
+#
+# ⚠️ GitHub désactive les workflows PLANIFIÉS après 60 jours sans activité sur
+#    le dépôt : surveiller l'email d'avertissement de GitHub et réactiver le
+#    workflow (onglet Actions) si besoin. Le lancement manuel (workflow_dispatch)
+#    n'est pas concerné par cette désactivation.
+#
+# 🔑 Aucune clé en dur dans ce fichier. Les valeurs viennent des VARIABLES de
+#    dépôt (Settings > Secrets and variables > Actions > Variables), à créer
+#    côté humain (👤) AVANT le premier lancement :
+#      - SUPABASE_PROD_URL              (ex. https://xxxx.supabase.co, sans slash final)
+#      - SUPABASE_PROD_PUBLISHABLE_KEY  (clé publique anon/publishable — JAMAIS la service_role)
+#
+# La table `saisons` est en lecture publique (RLS) : un simple GET suffit.
+
+on:
+  schedule:
+    # Tous les 3 jours à 06:00 UTC.
+    - cron: '0 6 */3 * *'
+  # Lancement manuel (onglet Actions > « Run workflow »).
+  workflow_dispatch:
+
+# Ce workflow ne pousse rien : permissions minimales.
+permissions: {}
+
+jobs:
+  keepalive:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping REST Supabase PROD (lecture publique sur `saisons`)
+        # Les variables passent par `env:` (contexte `vars` sûr) et non par
+        # `${{ }}` directement dans le script shell.
+        env:
+          SUPABASE_PROD_URL: ${{ vars.SUPABASE_PROD_URL }}
+          SUPABASE_PROD_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PROD_PUBLISHABLE_KEY }}
+        run: |
+          # curl -f : code de sortie non nul si la réponse n'est PAS 200
+          # (timeout aussi) -> le job échoue et GitHub prévient le propriétaire
+          # du dépôt par email.
+          curl -fsS --max-time 30 -o /dev/null -w "HTTP %{http_code}\n" \
+            -H "apikey: ${SUPABASE_PROD_PUBLISHABLE_KEY}" \
+            -H "Authorization: Bearer ${SUPABASE_PROD_PUBLISHABLE_KEY}" \
+            "${SUPABASE_PROD_URL%/}/rest/v1/saisons?select=id&limit=1"
