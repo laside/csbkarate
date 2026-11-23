@@ -5,7 +5,7 @@
 --
 -- BUT : (ré)initialiser le compte de test PARTAGÉ « admin@csbk.com » pour la
 -- recette par le bureau :
---   1) mot de passe = « wW4566$ » (+ email marqué confirmé),
+--   1) mot de passe = __A_RENSEIGNER__ (placeholder à remplacer avant exécution — voir le garde-fou de la section 1) (+ email marqué confirmé),
 --   2) rôle « bureau » (accès complet à l'Espace Bureau + écriture CMS).
 --
 -- ⚠️ Le compte doit déjà exister (créé via Authentication > Add user).
@@ -19,8 +19,26 @@
 -- =============================================================
 
 -- 1) Mot de passe + email confirmé -----------------------------
+-- Le mot de passe du compte de test est déclaré UNE SEULE FOIS ici, dans la
+-- table temporaire `_mdp_admin` d'une ligne : remplacez le placeholder
+-- __A_RENSEIGNER__ par le mot de passe choisi AVANT d'exécuter ce script
+-- (ne JAMAIS commiter la valeur réelle — dépôt public). Le garde-fou et
+-- l'appel à crypt(...) ci-dessous lisent LA MÊME valeur via cette table.
+drop table if exists _mdp_admin;
+create temporary table _mdp_admin (mdp text not null);
+insert into _mdp_admin (mdp) values ('__A_RENSEIGNER__');
+
+-- Garde-fou : lève une exception (qui annule tout le script) tant que le
+-- placeholder n'a pas été remplacé => rien n'est modifié en base.
+do $$
+begin
+    if exists (select 1 from _mdp_admin where mdp = '__A_RENSEIGNER__') then
+        raise exception 'Mot de passe du compte de test non renseigné : remplacez __A_RENSEIGNER__ par le mot de passe choisi avant d''exécuter ce script — ne commitez jamais la valeur réelle.';
+    end if;
+end $$;
+
 update auth.users
-set encrypted_password = crypt('wW4566$', gen_salt('bf')),
+set encrypted_password = (select crypt(mdp, gen_salt('bf')) from _mdp_admin),
     email_confirmed_at = coalesce(email_confirmed_at, now()),
     updated_at         = now()
 where email = 'admin@csbk.com';
@@ -39,3 +57,6 @@ select u.email, p.role
 from auth.users u
 join public.profiles p on p.user_id = u.id
 where u.email = 'admin@csbk.com';
+
+-- Nettoyage de la table temporaire (fin de session SQL Editor).
+drop table if exists _mdp_admin;
