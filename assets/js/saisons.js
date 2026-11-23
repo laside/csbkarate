@@ -35,6 +35,17 @@
         return { saison, cours: cours || [] };
     }
 
-    global.CSBSaisons = { loadActive };
+    // Année de rentrée d'une saison (pure, sans accès réseau) : sert à évaluer
+    // l'âge au 1er septembre. Priorité à `date_debut` (YYYY-MM-DD), sinon le
+    // premier nombre à 4 chiffres du libellé (« 2027-2028 » -> 2027), sinon null.
+    function anneeRentree(saison) {
+        if (!saison) return null;
+        const m1 = /^(\d{4})-\d{2}-\d{2}/.exec(String(saison.date_debut || ''));
+        if (m1) return Number(m1[1]);
+        const m2 = /\b(\d{4})\b/.exec(String(saison.label || ''));
+        return m2 ? Number(m2[1]) : null;
+    }
+
+    global.CSBSaisons = { loadActive, anneeRentree };
 
 })(window);

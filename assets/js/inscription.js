@@ -17,9 +17,10 @@ document.addEventListener('DOMContentLoaded', () => {
     'use strict';
 
     // --- Constantes métier ---
-    const SAISON = '2026-2027';          // libellé de repli si aucune saison active en base
-    let activeSaisonLabel = SAISON;      // remplacé par le libellé de la saison active
-    const ANNEE_RENTREE = 2026;          // âge évalué au 1er sept. de cette année
+    // Saison active : renseignée par initInscription() (aucune valeur en dur).
+    // `null` = aucune saison active -> inscriptions fermées.
+    let activeSaisonLabel = null;
+    let anneeRentree = null;             // âge évalué au 1er sept. de cette année
     const AGE_MIN_SELF = 13;             // self-défense : ≥ 13 ans au 1er sept.
     const AGE_MAJORITE = 18;             // < 18 → autorisation parentale requise
     const MAX_ADHERENTS = 5;
@@ -58,11 +59,22 @@ document.addEventListener('DOMContentLoaded', () => {
         try {
             const res = await CSBSaisons.loadActive();
             if (res && res.saison) {
-                if (res.saison.label) activeSaisonLabel = res.saison.label;
+                activeSaisonLabel = res.saison.label || null;
+                anneeRentree = CSBSaisons.anneeRentree(res.saison);
                 const dyn = CSBTarifs.configFromCours(res.cours, res.saison.tarif_licence);
                 if (dyn) config = Object.assign({}, config, dyn);
             }
         } catch (_) { /* garde DEFAULT_CONFIG */ }
+
+        // Sans saison exploitable (aucune active, ou ni date ni année dans le
+        // libellé), on ferme les inscriptions au lieu de calculer sur une année
+        // arbitraire. Rien d'autre n'est initialisé : le formulaire est masqué.
+        if (!activeSaisonLabel || anneeRentree === null) {
+            activeSaisonLabel = null;
+            anneeRentree = null;
+            fermerInscriptions();
+            return;
+        }
 
         // 2) Détection session existante → skip étape 1
         try {
@@ -105,6 +117,18 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (s === 1) li.classList.add('is-done');
             });
         }
+    }
+
+    // Affiche « Inscriptions fermées » à la place du formulaire (aucune saison active).
+    function fermerInscriptions() {
+        form.classList.add('hidden');
+        if (document.getElementById('inscriptions-fermees')) return;
+        const box = document.createElement('div');
+        box.id = 'inscriptions-fermees';
+        box.className = 'lg:col-span-2 bg-white border border-csb-tatami rounded-2xl p-6 text-center';
+        box.innerHTML = '<h2 class="font-condensed text-2xl uppercase tracking-wider text-csb-encre mb-2">Inscriptions fermées</h2>'
+            + '<p class="text-sm text-gray-600">Les inscriptions en ligne ne sont pas ouvertes pour le moment. Contactez le club pour plus d\'informations.</p>';
+        form.parentNode.insertBefore(box, form);
     }
 
     initInscription();
@@ -163,7 +187,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!dateStr) return null;
         const d = new Date(dateStr);
         if (isNaN(d)) return null;
-        const ref = new Date(ANNEE_RENTREE, 8, 1); // mois 8 = septembre
+        if (anneeRentree === null) return null;
+        const ref = new Date(anneeRentree, 8, 1); // mois 8 = septembre
         let age = ref.getFullYear() - d.getFullYear();
         const m = ref.getMonth() - d.getMonth();
         if (m < 0 || (m === 0 && ref.getDate() < d.getDate())) age--;
@@ -389,6 +414,10 @@ document.addEventListener('DOMContentLoaded', () => {
     // =========================================================
     form.addEventListener('submit', async (e) => {
         e.preventDefault();
+        if (!activeSaisonLabel || anneeRentree === null) {
+            alert('Les inscriptions sont fermées : aucune saison n\'est active.');
+            return;
+        }
         // Re-valider les étapes 1→3 ; sauter à la première en erreur.
         for (let n = 1; n <= 3; n++) {
             const err = validateStep(n);

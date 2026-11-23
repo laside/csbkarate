@@ -48,10 +48,28 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Config tarifaire de la saison active (mêmes prix que l'inscription en ligne).
     let tarifConfig = null;
+
+    // Saison active (mise en cache) : année de rentrée pour l'âge au 1er sept.
+    // `anneeRentree` reste null tant que la saison n'est pas chargée ou si aucune
+    // n'est active -> les ajouts/modifs d'adhérent sont alors refusés.
+    let saisonActive = null;
+    let saisonLoaded = false;
+    let anneeRentree = null;
+    async function ensureSaison() {
+        if (saisonLoaded) return saisonActive;
+        try {
+            saisonActive = await CSBSaisons.loadActive();
+            anneeRentree = saisonActive ? CSBSaisons.anneeRentree(saisonActive.saison) : null;
+            saisonLoaded = true;
+        } catch (_) { saisonActive = null; anneeRentree = null; }
+        return saisonActive;
+    }
+    const MSG_SAISON_FERMEE = 'Aucune saison n\'est active : ajout et modification d\'adhérent indisponibles. Contactez le club.';
+
     async function loadTarifConfig() {
         if (tarifConfig) return tarifConfig;
         try {
-            const res = await CSBSaisons.loadActive();
+            const res = await ensureSaison();
             const dyn = res && res.saison ? CSBTarifs.configFromCours(res.cours, res.saison.tarif_licence) : null;
             tarifConfig = dyn ? Object.assign({}, CSBTarifs.DEFAULT_CONFIG, dyn) : CSBTarifs.DEFAULT_CONFIG;
         } catch (_) {
@@ -465,12 +483,12 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Âge au 1er septembre de l'année de rentrée (pour la règle Self-Défense ≥ 13 ans).
-    const ANNEE_RENTREE = 2026;
     function ageSept(dateStr) {
         if (!dateStr) return null;
         const d = new Date(dateStr);
         if (isNaN(d)) return null;
-        const ref = new Date(ANNEE_RENTREE, 8, 1); // 1er septembre
+        if (anneeRentree === null) return null;
+        const ref = new Date(anneeRentree, 8, 1); // 1er septembre
         let age = ref.getFullYear() - d.getFullYear();
         if (ref.getMonth() < d.getMonth() || (ref.getMonth() === d.getMonth() && ref.getDate() < d.getDate())) age--;
         return age;
@@ -769,6 +787,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const val = (k) => panel.querySelector(`[data-e="${k}"]`).value;
         const coursType = val('cours_type');
         const naissance = val('date_naissance');
+        await ensureSaison(); // l'âge au 1er sept. dépend de la saison active
+        if (anneeRentree === null) { toast(MSG_SAISON_FERMEE, 'error'); return; }
         if (coursType === 'Self-Defense') {
             const age = ageSept(naissance);
             if (age !== null && age < 13) { toast('La self-défense est réservée aux 13 ans et plus.', 'error'); return; }
@@ -905,6 +925,8 @@ document.addEventListener('DOMContentLoaded', () => {
     async function submitAddAdherent() {
         const fb = $('#add-feedback');
         const btn = $('#btn-submit-add');
+        await ensureSaison(); // l'âge au 1er sept. dépend de la saison active
+        if (anneeRentree === null) { fb.textContent = MSG_SAISON_FERMEE; fb.className = 'text-sm text-csb-corail font-bold'; return; }
         const prenom = $('#add-prenom').value.trim();
         const nom = $('#add-nom').value.trim();
         const naissance = $('#add-naissance').value;
