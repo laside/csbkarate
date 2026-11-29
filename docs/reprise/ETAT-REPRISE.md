@@ -20,7 +20,7 @@
 | T-205 | Petits correctifs gestion | Recette navigateur |
 | T-002 | Secrets retirés des scripts SQL (Mistral) | Rejouer le garde-fou sur DEV |
 | T-112 | Cron keep-alive Supabase (Mistral) | Créer les variables `SUPABASE_PROD_URL` / `SUPABASE_PROD_PUBLISHABLE_KEY`, lancer à la main |
-| T-004 | Journal des migrations (Mistral) | Lancer la requête de contrôle 0007→0020 |
+| T-004 | Journal des migrations (Mistral) | ✅ relevé PROD fait le 24/11 via connecteur Supabase (lecture seule) : 0001–0021 toutes présentes, `saisons_actives=1`, journal rempli, 62 policies exportées dans `supabase/ops/releve-policies-prod-2026-11-24.txt` |
 | T-107 | Sélection DEV/PROD + `app_env` (Mistral) | Lancer `supabase/ops/mark_env.sql` ('prod') ; remplir `ENVS.dev` (T-106) et `PROD_HOSTS` (T-104) **avant le merge sur `main`** (sinon badge corail en prod) |
 | T-105 | Vitrine publique, verrou retiré (Mistral) | Fiche PDF 2026-2027, contacts (T-111), recette navigateur |
 
@@ -29,7 +29,7 @@ Aucun ticket en cours.
 
 ## Bloquants / décisions du propriétaire
 1. **Email des commits / Vercel** ✅ réglé le 24/11 : commits signés avec l'email Gmail du propriétaire (seul reconnu par Vercel Hobby sur dépôt privé), protection GitHub « Block command line pushes » décochée. Trois commits poussés avec l'adresse noreply restent dans l'historique, sans impact.
-2. **T-001** : changer le mot de passe de `admin@csbk.com` (si ce n'est pas fait).
+2. **T-001** ✅ fait le 24/11 : mot de passe `admin@csbk.com` changé en SQL, ancien (`wW4566$`, exposé dans l'historique public) inactif. Aucun compte privilégié inconnu, aucune alerte dans les logs. À noter pour T-106 : 9 comptes de test non-seed (juin-juillet 2026) + 20 comptes `@seed.test` à purger en PROD.
 3. **T-104** : réglages Vercel (2 projets, Root Directory `site` / `gestion`, Ignored Build Step, domaines, Redirect URLs Supabase), à faire au moment du merge sur `main`.
 4. Dépôt passé en **privé** ✅. Variables `CI_GIT_NAME` / `CI_GIT_EMAIL` créées ✅.
 

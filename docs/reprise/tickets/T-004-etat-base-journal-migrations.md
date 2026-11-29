@@ -2,7 +2,7 @@
 
 | Champ | Valeur |
 |---|---|
-| Statut | **Journal créé (Mistral) — ⏳ requête de contrôle 0007→0020 à lancer par le propriétaire** |
+| Statut | **Fait — 24/11/2026** : relevé PROD fait en lecture seule via le connecteur Supabase (projet `xeagkreeuhppcrqtppfd`, ACTIVE_HEALTHY — pas en pause). Toutes les migrations 0001–0021 présentes (marqueurs de contrôle tous `true`, `saisons_actives = 1`), journal rempli, policies exportées |
 | Lot | 0 |
 | Type | 🤝 mixte (requêtes = humain ; fichier journal = agent) |
 | Taille | S |
@@ -37,6 +37,6 @@ Les migrations `supabase/migrations/0001…0020` sont exécutées **à la main**
 5. 🤖 Créer `supabase/MIGRATIONS_LOG.md` : un tableau `Migration | DEV (date) | PROD (date) | Exécuté par | Remarque`, une ligne par migration de 0001 à 0020, rempli d'après le résultat. Ajouter en tête la règle : « toute exécution en DEV ou en PROD ajoute une ligne ou une date ici ».
 
 ## Critères d'acceptation
-- [ ] Toutes les colonnes de la requête valent `true` et `saisons_actives = 1`.
-- [ ] `supabase/MIGRATIONS_LOG.md` existe et reflète l'état réel de PROD. La colonne DEV reste vide tant que DEV n'existe pas (T-106).
-- [ ] La liste des policies est jointe à la PR.
+- [x] Toutes les colonnes de la requête valent `true` et `saisons_actives = 1`. ✅ 24/11/2026 — requête de contrôle exécutée via le connecteur (m0007 testait `passsport` ; la vraie colonne est `pass_sport`, bien présente avec `pass_sport_code`/`passeport_sportif`/`numero_passeport`)
+- [x] `supabase/MIGRATIONS_LOG.md` existe et reflète l'état réel de PROD. ✅ rempli le 24/11/2026 (0001–0020 constatées ≤ 2026-07-01, 0021 le 2026-11-23). La colonne DEV reste vide tant que DEV n'existe pas (T-106).
+- [x] La liste des policies est jointe à la PR. ✅ `supabase/ops/releve-policies-prod-2026-11-24.txt` (62 policies, schémas `public` + `storage`)

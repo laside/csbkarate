@@ -30,6 +30,7 @@ Le mode admin du CMS (`site/assets/js/admin.js`, présent sur news, competitions
 3. « Mot de passe oublié » : utiliser l'email saisi (champ obligatoire, avec message s'il est vide) au lieu de la constante.
 4. Supprimer `ADMIN_EMAIL` / `CSB_ADMIN_EMAIL` de `supabase.js`, et la ligne de pré-remplissage de `membres.js`.
 5. Mettre à jour le commentaire d'en-tête d'`admin.js`.
+6. **Nom d'utilisateur (demande propriétaire, 24/11)** : prévoir un login par **username** en complément de l'email — colonne `username` dans `public.profiles` (unique), connexion par username via une RPC qui mappe username → email, et à terme désactiver la connexion par simple email (ADR-5). Ne bloque pas T-108 : email + mdp d'abord, username en évolution juste après.
 
 ## Critères d'acceptation
 - [ ] `grep -rn CSB_ADMIN_EMAIL site gestion` ne renvoie rien.
