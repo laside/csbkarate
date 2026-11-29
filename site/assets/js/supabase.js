@@ -30,7 +30,11 @@
 // ⚠️ Ne JAMAIS coller ici la clé `service_role` / `secret`.
 // =============================================================
 
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+// T-109 : version épinglée (2.119.2, dernière 2.x au 29/11/2026) — plus de tag flottant « @2 ».
+// Pas de SRI possible ici : esm.sh sert un module ES qui réimporte des sous-modules
+// (leurs propres URLs internes ne porteraient pas notre empreinte) → l'épinglage
+// de version est le contrôle d'intégrité retenu.
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.119.2';
 
 // --- Configuration des deux projets Supabase (valeurs publiques) ---
 // prod : projet actuel (valeurs historiques du site ; la clé `publishable`

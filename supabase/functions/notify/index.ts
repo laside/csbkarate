@@ -32,7 +32,9 @@
 //   4) Laisser « Verify JWT » ACTIVÉ (défaut) : la fonction lit le token appelant.
 // =============================================================
 
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+// T-109 : version épinglée (2.119.2) — esm.sh en module ES ne permet pas de SRI
+// fiable (sous-imports internes), l'épinglage de version fait office de contrôle.
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.119.2';
 
 const CORS = {
     'Access-Control-Allow-Origin': '*',
