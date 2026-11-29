@@ -2,7 +2,7 @@
 
 | Champ | Valeur |
 |---|---|
-| Statut | À faire |
+| Statut | Partiel — 29/11/2026 : `mark_env.sql` 'prod' exécuté en PROD via connecteur (`app_env='prod'`, 0 ligne visible en rôle anon) ; `PROD_HOSTS` rempli (`csbkarate.com`, `csbkarate.vercel.app`) ; `ENVS.dev` = placeholders en attente de T-106-E (projet DEV) |
 | Lot | 1 — vitrine |
 | Type | 🤖 agent |
 | Taille | M |

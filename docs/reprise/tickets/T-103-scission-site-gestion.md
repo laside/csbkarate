@@ -2,7 +2,7 @@
 
 | Champ | Valeur |
 |---|---|
-| Statut | **Code intégré** (ADR-1 validé) — ⏳ merge sur `main` à coordonner avec T-104 (Vercel), recette navigateur à faire |
+| Statut | **Fait — mergé sur `main` le 29/11/2026 (PR #39, commit `5adc336`)** ; CI réparée et vérifiée sur `main` (run Build CSS success, génère `site/` + `gestion/`) ; recette navigateur reste à faire |
 | Lot | 1 — vitrine |
 | Type | 🤖 agent (intégrateur recommandé) |
 | Taille | L |

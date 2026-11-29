@@ -2,7 +2,7 @@
 
 | Champ | Valeur |
 |---|---|
-| Statut | À faire |
+| Statut | En cours — 29/11/2026 : merge T-103 fait (`main` = `5adc336`) ; reste : config Vercel des 2 projets (UI), Redirect URLs Supabase, et ajouter `gestion.csbkarate.com` à `PROD_HOSTS` |
 | Lot | 1 — vitrine |
 | Type | 👤 humain (dashboards Vercel + Supabase) |
 | Taille | S |
