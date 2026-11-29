@@ -53,8 +53,8 @@ const ENVS = {
 // Tels que renvoyés par window.location.hostname : sans protocole, sans
 // chemin, sans port. Les placeholders ne correspondent à aucun vrai hôte.
 const PROD_HOSTS = [
-    '__DOMAINE_VITRINE__',
-    '__DOMAINE_GESTION__'
+    'csbkarate.com',
+    'csbkarate.vercel.app'
 ];
 
 // --- Sélection de l'environnement selon le nom d'hôte ---
