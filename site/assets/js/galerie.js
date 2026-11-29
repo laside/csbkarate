@@ -198,7 +198,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div class="mb-12">
                     <div class="flex items-center gap-4 mb-5">
                         <h3 class="font-condensed text-2xl uppercase tracking-wider text-csb-encre">${esc(stage.nom)}</h3>
-                        <span class="font-sans text-xs text-gray-400">${(stage.photos || []).length} photo(s)</span>
+                        <span class="font-sans text-xs text-gray-500">${(stage.photos || []).length} photo(s)</span>
                         <span class="flex-grow h-px bg-csb-tatami"></span>
                     </div>
                     <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
@@ -307,7 +307,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!adminPhotoList) return;
         const arr = currentPhotoArray();
         if (!arr || arr.length === 0) {
-            adminPhotoList.innerHTML = '<p class="text-sm text-gray-400">Aucune photo.</p>';
+            adminPhotoList.innerHTML = '<p class="text-sm text-gray-500">Aucune photo.</p>';
             return;
         }
         adminPhotoList.innerHTML = arr.map((f, i) => {
@@ -413,14 +413,14 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!adminStageList) return;
         const stages = galleryData.sections.stages || [];
         if (stages.length === 0) {
-            adminStageList.innerHTML = '<p class="text-sm text-gray-400">Aucun stage.</p>';
+            adminStageList.innerHTML = '<p class="text-sm text-gray-500">Aucun stage.</p>';
             return;
         }
         adminStageList.innerHTML = stages.map((s, i) => `
             <div class="flex justify-between items-center gap-3 bg-white border border-csb-tatami rounded px-3 py-2">
                 <div class="truncate">
                     <span class="text-sm font-bold text-csb-dojo">${esc(s.nom)}</span>
-                    <span class="block text-[10px] text-gray-400">${esc(s.dossier)} · ${(s.photos || []).length} photo(s)</span>
+                    <span class="block text-[10px] text-gray-500">${esc(s.dossier)} · ${(s.photos || []).length} photo(s)</span>
                 </div>
                 <button type="button" class="btn-del-stage px-2 py-1 bg-red-100 text-csb-corail rounded hover:bg-csb-corail hover:text-white transition text-xs" data-index="${i}">Suppr.</button>
             </div>`).join('');

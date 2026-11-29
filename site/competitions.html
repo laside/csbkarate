@@ -98,7 +98,7 @@
         <!-- 1. Modale de Connexion -->
         <div id="modal-login" class="fixed inset-0 bg-csb-encre/90 z-50 flex items-center justify-center hidden opacity-0 transition-opacity">
             <div class="bg-white p-8 rounded-xl shadow-2xl max-w-sm w-full relative">
-                <button id="btn-close-login" class="absolute top-4 right-4 text-gray-400 hover:text-csb-corail">✕</button>
+                <button id="btn-close-login" class="absolute top-4 right-4 text-gray-500 hover:text-csb-corail">✕</button>
                 <h3 class="font-condensed text-2xl uppercase tracking-wider mb-4">Accès Bureau</h3>
                 <input type="email" id="admin-email" placeholder="Email du compte bureau" autocomplete="username" required class="w-full border border-csb-tatami rounded p-3 mb-4 font-sans focus:outline-none focus:border-csb-dojo">
                 <input type="password" id="admin-password" placeholder="Mot de passe" autocomplete="current-password" required class="w-full border border-csb-tatami rounded p-3 mb-4 font-sans focus:outline-none focus:border-csb-dojo">
@@ -143,7 +143,7 @@
 
                         <label class="block text-xs font-bold text-gray-500 mb-1">Images (séparées par des virgules)</label>
                         <input type="text" id="comp-image" placeholder="ex: podium1.jpg, combat.jpg" class="w-full border border-csb-tatami rounded p-2 mb-1 text-sm focus:border-csb-corail outline-none">
-                        <p class="text-[10px] text-gray-400 mb-4">L'image doit être dans <code class="bg-gray-100 px-1">assets/photos/</code>.</p>
+                        <p class="text-[10px] text-gray-500 mb-4">L'image doit être dans <code class="bg-gray-100 px-1">assets/photos/</code>.</p>
 
                         <label class="block text-xs font-bold text-gray-500 mb-1">Palmarès (1 par ligne)</label>
                         <textarea id="comp-results" rows="5" placeholder="Minime (-40kg) : Jack Bonneau (3ème)" class="w-full border border-csb-tatami rounded p-2 mb-4 text-sm focus:border-csb-corail outline-none" required></textarea>
@@ -319,7 +319,7 @@
 
                         const carouselInner = images.map(img => `
                             <div class="w-full shrink-0 snap-center h-64 md:h-80 relative">
-                                <img src="./assets/photos/${esc(img)}" alt="Podium ${esc(comp.title)}" class="w-full h-full object-cover rounded-xl shadow-md bg-csb-tatami" onerror="this.style.display='none'">
+                                <img src="./assets/photos/${esc(img)}" alt="Podium ${esc(comp.title)}" loading="lazy" class="w-full h-full object-cover rounded-xl shadow-md bg-csb-tatami" onerror="this.style.display='none'">
                             </div>
                         `).join('');
 

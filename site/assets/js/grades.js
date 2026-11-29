@@ -59,7 +59,7 @@ document.addEventListener('DOMContentLoaded', () => {
         let body;
         if (items.length === 0) {
             if (!emptyText) return '';
-            body = `<p class="text-sm text-gray-400 italic">${esc(emptyText)}</p>`;
+            body = `<p class="text-sm text-gray-500 italic">${esc(emptyText)}</p>`;
         } else {
             body = `<ul class="space-y-1">${items.map(i =>
                 `<li class="flex items-baseline gap-2 text-sm text-gray-700"><span class="text-csb-corail leading-none">▸</span><span>${esc(i)}</span></li>`
@@ -108,7 +108,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     ${beltSwatch(g.couleurHex)}
                     <div>
                         <h3 class="font-condensed text-2xl uppercase tracking-wider text-csb-encre leading-none group-hover:text-csb-corail transition">${esc(g.grade)}</h3>
-                        <span class="font-condensed uppercase tracking-widest text-[11px] text-gray-400">Ceinture ${esc(g.ceinture)}</span>
+                        <span class="font-condensed uppercase tracking-widest text-[11px] text-gray-500">Ceinture ${esc(g.ceinture)}</span>
                     </div>
                 </header>
                 ${techBlock('Katas à maîtriser', g.katas)}
@@ -123,7 +123,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!danGrid) return;
         const list = gradesData.grades.filter(g => g.type === 'dan' && !g.hidden);
         if (list.length === 0) {
-            danGrid.innerHTML = '<p class="text-gray-400 font-sans col-span-full text-center py-10">Aucun grade Dan publié.</p>';
+            danGrid.innerHTML = '<p class="text-gray-500 font-sans col-span-full text-center py-10">Aucun grade Dan publié.</p>';
             return;
         }
         danGrid.innerHTML = list.map(g => `
@@ -132,7 +132,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     ${beltSwatch(g.couleurHex)}
                     <div>
                         <h3 class="font-condensed text-2xl uppercase tracking-wider text-csb-encre leading-none group-hover:text-csb-corail transition">${esc(g.grade)}</h3>
-                        <span class="font-condensed uppercase tracking-widest text-[11px] text-gray-400">Ceinture ${esc(g.ceinture)}</span>
+                        <span class="font-condensed uppercase tracking-widest text-[11px] text-gray-500">Ceinture ${esc(g.ceinture)}</span>
                     </div>
                 </header>
                 <dl class="grid grid-cols-1 gap-2 mb-4 text-sm">
@@ -285,7 +285,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function renderAdminList() {
         if (!adminGradeList) return;
         if (gradesData.grades.length === 0) {
-            adminGradeList.innerHTML = '<p class="text-sm text-gray-400">Aucun grade.</p>';
+            adminGradeList.innerHTML = '<p class="text-sm text-gray-500">Aucun grade.</p>';
             return;
         }
         adminGradeList.innerHTML = gradesData.grades.map(g => `
@@ -293,8 +293,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div class="flex items-center gap-3 flex-grow min-w-0">
                     <span class="block w-6 h-6 rounded border border-black/15 shrink-0" style="background:${esc(g.couleurHex)}"></span>
                     <div class="min-w-0">
-                        <span class="text-[10px] font-bold uppercase tracking-wider text-gray-400">${g.type === 'dan' ? 'Dan' : 'Kyu'}${g.hidden ? ' · masqué' : ''}</span>
-                        <h4 class="font-bold text-csb-dojo truncate">${esc(g.grade)} <span class="font-normal text-gray-400 text-sm">— ${esc(g.ceinture)}</span></h4>
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-gray-500">${g.type === 'dan' ? 'Dan' : 'Kyu'}${g.hidden ? ' · masqué' : ''}</span>
+                        <h4 class="font-bold text-csb-dojo truncate">${esc(g.grade)} <span class="font-normal text-gray-500 text-sm">— ${esc(g.ceinture)}</span></h4>
                     </div>
                 </div>
                 <div class="flex gap-2 shrink-0">
