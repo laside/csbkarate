@@ -152,6 +152,12 @@ L'ordre compte. **T-103 (scission) se fait seul**, avec gel des autres branches,
 | [T-401](tickets/T-401-grades-enseignant.md) | Phase 5 : validation des grades par l'enseignant | 🤖 | M | T-201 |
 | [T-402](tickets/T-402-helloasso.md) | Phase 3 : paiement HelloAsso (spécification puis réalisation) | 🤝 | L | T-202, T-304 |
 | [T-403](tickets/T-403-reouverture-inscriptions.md) | Rouvrir les inscriptions en ligne (go-live gestion) | 👤 | S | lot 2 complet |
+| [T-404](tickets/T-404-jauge-places.md) | Jauge de places disponibles à l'inscription (retour bureau 26/06) | 🤖 (+ 👤 capacités à renseigner) | M | T-203 ; `cours.capacite_max` renseigné | 
+| [T-405](tickets/T-405-reglement-interieur-en-ligne.md) | Règlement intérieur en ligne (retour 27/06) | 🤝 | S | validation bureau du document |
+| [T-406](tickets/T-406-procedure-photos-recentes.md) | Procédure photos récentes / galerie (retours 26/06) | 🤖 doc | S | — |
+| [T-407](tickets/T-407-grades-qualifications-bureau.md) | Grades & qualifications des membres du bureau (retours 20/07, 21/07, 17/08) | 🤖 | S | T-201 | 
+
+> Analyse détaillée des 15 retours (26/06 → 17/08/2026) : [ANALYSE-RETOURS.md](ANALYSE-RETOURS.md).
 
 ---
 

@@ -55,7 +55,8 @@ Ne jamais choisir un numéro soi-même : prendre celui que le ticket indique.
 | 0024 | T-207 — limites du bucket `dossiers` |
 | 0025 | T-305 — remises configurables par saison |
 | 0026 | T-209 — purge RGPD |
-| 0027+ | à attribuer par l'intégrateur |
+| 0027 | T-407 — colonne `adherents.qualification` |
+| 0028+ | à attribuer par l'intégrateur |
 
 ---
 
