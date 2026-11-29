@@ -2,6 +2,15 @@
 
 Site du club **CSB Karaté Brétigny** (association, Wado-ryu). HTML + Tailwind + **Vanilla JS**, données dans **Supabase** (Postgres + RLS, Auth, Storage), hébergement **Vercel**.
 
+## Structure du dépôt (depuis la scission T-103)
+
+- `site/` — **vitrine publique** (projet Vercel `csbkarate` → csbkarate.com), lecture seule.
+- `gestion/` — **application de gestion** (projet Vercel `csbkarate-gestion` → gestion.csbkarate.com) : Espace Bureau, Espace Famille, inscription.
+- `supabase/` — migrations SQL versionnées, scripts DEV, Edge Functions.
+- `docs/reprise/` — plan, méthode, tickets. `docs/archive/` — rapports historiques.
+- `archive/` — fichiers historiques non servis.
+- Quelques fichiers sont **dupliqués à l'identique** dans `site/` et `gestion/` (miroirs : `assets/js/supabase.js`, `saisons.js`, `files.js`, `tailwind.js`, `tailwind.config.js`) : une CI vérifie qu'ils restent identiques — les modifier des deux côtés.
+
 ## À lire avant d'écrire une ligne
 
 1. [CLAUDE.md](CLAUDE.md) : règles du projet (stack, charte graphique, interdits). Elles s'appliquent à **toutes** les IA, pas seulement à Claude.

@@ -1,26 +1,25 @@
-# CSB Karaté - Plateforme Web
+# CSB Karaté Brétigny — site web du club
 
-[![Déploiement Vercel](https://img.shields.io/badge/Déploiement-Vercel-black?logo=vercel)](#)
-[![Base de données](https://img.shields.io/badge/Backend-Supabase-3ECF8E?logo=supabase)](#)
+Site officiel du **CSB Karaté Brétigny** (association loi 1901, karaté Wadō-Ryū, Brétigny-sur-Orge) : une **vitrine publique** et une **application de gestion** séparées, dans un même dépôt.
 
-Site web officiel du club CSB Karaté et interface d'administration intégrée. Ce projet est une Single Page Application (SPA) optimisée pour les performances et la facilité de maintenance.
+- **Vitrine** — `https://csbkarate.com` (projet Vercel `csbkarate`, racine `site/`) : accueil, Wadō-Ryū, club, actualités, compétitions, galerie, grades, mentions légales. Lecture seule pour le public.
+- **Gestion** — `https://gestion.csbkarate.com` (projet Vercel `csbkarate-gestion`, racine `gestion/`) : Espace Bureau, Espace Famille, inscription en ligne. Accès protégé (Supabase Auth + rôles), pages en `noindex`.
 
-## 🛠 Stack Technique
+## Stack
 
-- **Front-End :** HTML5, Vanilla JS (ES6), CSS3
-- **Styling :** Tailwind CSS (via CDN)
-- **Backend & Auth :** Supabase (PostgreSQL)
-- **Hébergement :** Vercel
-- **Architecture :** Design System modulaire ("Architecture Bento")
+HTML5 sémantique + Tailwind CSS + **Vanilla JS ES6+** (aucun framework, aucun build local, aucun npm). Données : **Supabase** (Postgres + RLS + Auth + Storage). Hébergement : **Vercel** (config zéro, déploiement auto sur push `main`).
 
-## ⚙️ Fonctionnalités Principales
+Le CSS Tailwind purgé/minifié est généré par la CI GitHub Actions (`.github/workflows/build-css.yml`) ; le CDN Tailwind n'est chargé qu'en local (`localhost`).
 
-- Interface publique : Actualités, Galerie, Grades, Boutique.
-- Espace Administration sécurisé (Supabase Auth).
-- Gestion dynamique du contenu sans rechargement de page.
+## Lancer en local
 
-## 🚀 Installation & Déploiement Local
+Ouvrir `site/` (ou `gestion/`) avec **Live Server** (extension VS Code) → `http://localhost:5500`. Hors domaines de production, l'appli se connecte automatiquement à la base Supabase **DEV** (badge « DEV » en bas à gauche).
 
-1. Cloner le dépôt :
-```bash
-   git clone [https://github.com/ton-username/csbkarate.git](https://github.com/ton-username/csbkarate.git)
+## Documentation
+
+- [CLAUDE.md](CLAUDE.md) — règles du projet (stack, charte graphique, interdits, sécurité).
+- [AGENTS.md](AGENTS.md) — briefing pour toute IA travaillant sur le dépôt.
+- [docs/reprise/PLAN-REPRISE.md](docs/reprise/PLAN-REPRISE.md) — architecture cible et feuille de route par lots.
+- [docs/reprise/WORKFLOW.md](docs/reprise/WORKFLOW.md) — méthode de travail multi-IA (branches, PR obligatoires, tickets).
+- [docs/reprise/tickets/](docs/reprise/tickets/) — tickets en cours.
+- [docs/archive/](docs/archive/) — rapports historiques.
