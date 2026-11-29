@@ -8,3 +8,6 @@
 # Système
 .DS_Store
 Thumbs.db
+
+# Réglages Claude Code personnels (non commités)
+.claude/settings.local.json

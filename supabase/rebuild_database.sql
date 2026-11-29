@@ -9,7 +9,7 @@
 --               du projet + les comptes de test « @seed.test ». (Les vrais
 --               comptes, dont admin@csbk.com et marsella.lorenzo@gmail.com,
 --               sont CONSERVÉS pour garder la possibilité de se connecter.)
---   SECTION 1 — SCHÉMA : rejoue les migrations 0001 → 0019 (recrée tout propre).
+--   SECTION 1 — SCHÉMA : rejoue les migrations 0001 → 0021 (recrée tout propre).
 --   SECTION 2 — SEED SAISON V2.0 : réécrit la saison AVEC `coursType` + `tarifLicence`
 --               (sinon l'inscription en ligne retombe sur les prix codés en dur).
 --   SECTION 3 — COMPTE ADMIN DE TEST (admin@csbk.com).
@@ -21,7 +21,7 @@
 -- ⚠️ PRÉ-REQUIS UNIQUE (une seule fois, via l'interface) :
 --    Le compte admin@csbk.com doit EXISTER. S'il n'existe pas, créez-le via
 --    Dashboard > Authentication > Add user (email admin@csbk.com, n'importe quel
---    mot de passe — la SECTION 3 le réinitialisera à « wW4566$ »), puis relancez.
+--    mot de passe — la SECTION 3 le réinitialisera à __A_RENSEIGNER__ (placeholder de la SECTION 3 — voir garde-fou)), puis relancez.
 --    Idem pour « Confirm email » : doit être désactivé (Auth > Providers > Email)
 --    pour que le parcours d'inscription en ligne fonctionne.
 --
@@ -29,6 +29,21 @@
 --    gérez ces policies via Dashboard > Storage > Policies (mêmes conditions).
 --    Le reste du script reste valide.
 -- #############################################################################
+
+-- =============================================================================
+-- GARDE-FOU D'ENVIRONNEMENT (T-107) — NE PAS RETIRER
+-- =============================================================================
+-- Script réservé à une base marquée DEV : public.app_env doit exister et
+-- contenir 'dev' (marquage fait une fois par projet via supabase/ops/mark_env.sql).
+-- Le SQL Editor exécute le script entier en UNE SEULE transaction : l'exception
+-- ci-dessous stoppe donc tout AVANT toute modification.
+do $$
+begin
+    if to_regclass('public.app_env') is null
+       or not exists (select 1 from public.app_env where env = 'dev') then
+        raise exception 'Script réservé à une base marquée DEV (cf. supabase/ops/mark_env.sql) : public.app_env est absente ou ne contient pas ''dev'' — aucune modification effectuée.';
+    end if;
+end $$;
 
 
 -- =============================================================================
@@ -98,7 +113,7 @@ delete from auth.users where email like '%@seed.test';
 
 
 -- =============================================================================
--- SECTION 1 — SCHEMA (migrations 0001 -> 0019, rejouees dans l ordre)
+-- SECTION 1 — SCHEMA (migrations 0001 -> 0021, rejouees dans l ordre)
 -- =============================================================================
 
 
@@ -1663,6 +1678,118 @@ alter table public.adherents
 
 update public.adherents set is_new = false where is_new is null;
 
+-- -----------------------------------------------------------------------------
+-- >>> migration 0021_rls_cms_bureau
+-- -----------------------------------------------------------------------------
+-- Écriture du contenu public (news, competitions, galerie, grades, saison) et des
+-- buckets Storage news/galerie réservée au rôle bureau (faille C2). Grades masqués
+-- visibles du bureau seulement ; non masqués lisibles par anon ET authenticated.
+drop policy if exists "news_insert_auth" on public.news;
+create policy "news_insert_auth"
+    on public.news for insert
+    to authenticated
+    with check (public.is_bureau());
+drop policy if exists "news_update_auth" on public.news;
+create policy "news_update_auth"
+    on public.news for update
+    to authenticated
+    using (public.is_bureau()) with check (public.is_bureau());
+drop policy if exists "news_delete_auth" on public.news;
+create policy "news_delete_auth"
+    on public.news for delete
+    to authenticated
+    using (public.is_bureau());
+drop policy if exists "competitions_insert_auth" on public.competitions;
+create policy "competitions_insert_auth"
+    on public.competitions for insert
+    to authenticated
+    with check (public.is_bureau());
+drop policy if exists "competitions_update_auth" on public.competitions;
+create policy "competitions_update_auth"
+    on public.competitions for update
+    to authenticated
+    using (public.is_bureau()) with check (public.is_bureau());
+drop policy if exists "competitions_delete_auth" on public.competitions;
+create policy "competitions_delete_auth"
+    on public.competitions for delete
+    to authenticated
+    using (public.is_bureau());
+drop policy if exists "galerie_insert_auth" on public.galerie;
+create policy "galerie_insert_auth"
+    on public.galerie for insert
+    to authenticated
+    with check (public.is_bureau());
+drop policy if exists "galerie_update_auth" on public.galerie;
+create policy "galerie_update_auth"
+    on public.galerie for update
+    to authenticated
+    using (public.is_bureau()) with check (public.is_bureau());
+drop policy if exists "grades_select_auth" on public.grades;
+create policy "grades_select_auth"
+    on public.grades for select
+    to authenticated
+    using (public.is_bureau());
+drop policy if exists "grades_select_public" on public.grades;
+create policy "grades_select_public"
+    on public.grades for select
+    to anon, authenticated
+    using (hidden = false);
+drop policy if exists "grades_insert_auth" on public.grades;
+create policy "grades_insert_auth"
+    on public.grades for insert
+    to authenticated
+    with check (public.is_bureau());
+drop policy if exists "grades_update_auth" on public.grades;
+create policy "grades_update_auth"
+    on public.grades for update
+    to authenticated
+    using (public.is_bureau()) with check (public.is_bureau());
+drop policy if exists "grades_delete_auth" on public.grades;
+create policy "grades_delete_auth"
+    on public.grades for delete
+    to authenticated
+    using (public.is_bureau());
+drop policy if exists "saison_insert_auth" on public.saison;
+create policy "saison_insert_auth"
+    on public.saison for insert
+    to authenticated
+    with check (public.is_bureau());
+drop policy if exists "saison_update_auth" on public.saison;
+create policy "saison_update_auth"
+    on public.saison for update
+    to authenticated
+    using (public.is_bureau()) with check (public.is_bureau());
+drop policy if exists "galerie_insert_auth" on storage.objects;
+create policy "galerie_insert_auth"
+    on storage.objects for insert
+    to authenticated
+    with check ( bucket_id = 'galerie' and public.is_bureau() );
+drop policy if exists "galerie_update_auth" on storage.objects;
+create policy "galerie_update_auth"
+    on storage.objects for update
+    to authenticated
+    using ( bucket_id = 'galerie' and public.is_bureau() );
+drop policy if exists "galerie_delete_auth" on storage.objects;
+create policy "galerie_delete_auth"
+    on storage.objects for delete
+    to authenticated
+    using ( bucket_id = 'galerie' and public.is_bureau() );
+drop policy if exists "news_insert_auth" on storage.objects;
+create policy "news_insert_auth"
+    on storage.objects for insert
+    to authenticated
+    with check ( bucket_id = 'news' and public.is_bureau() );
+drop policy if exists "news_update_auth" on storage.objects;
+create policy "news_update_auth"
+    on storage.objects for update
+    to authenticated
+    using ( bucket_id = 'news' and public.is_bureau() );
+drop policy if exists "news_delete_auth" on storage.objects;
+create policy "news_delete_auth"
+    on storage.objects for delete
+    to authenticated
+    using ( bucket_id = 'news' and public.is_bureau() );
+
 
 -- =============================================================================
 -- SECTION 2 — SEED SAISON ACTIVE (tables `saisons` + `cours`, migration 0016)
@@ -1696,26 +1823,41 @@ where not exists (select 1 from public.cours where saison_id = active.id);
 -- =============================================================
 -- COMPTE DE TEST ADMIN / BUREAU — mot de passe + rôle
 -- =============================================================
--- À exécuter dans Supabase : Dashboard > SQL Editor > New query > Run.
---
 -- BUT : (ré)initialiser le compte de test PARTAGÉ « admin@csbk.com » pour la
 -- recette par le bureau :
---   1) mot de passe = « wW4566$ » (+ email marqué confirmé),
+--   1) mot de passe = __A_RENSEIGNER__ (placeholder à remplacer avant
+--      exécution — voir le garde-fou ci-dessous) + email marqué confirmé,
 --   2) rôle « bureau » (accès complet à l'Espace Bureau + écriture CMS).
 --
 -- ⚠️ Le compte doit déjà exister (créé via Authentication > Add user).
 -- ⚠️ DEV / recette uniquement, compte partagé jetable — ne JAMAIS faire ça
 --    sur un compte personnel.
---
+-- ⚠️ Ne JAMAIS commiter de mot de passe réel dans ce fichier (dépôt public) :
+--    le mot de passe est saisi au moment de l'exécution, une seule fois, ici.
+drop table if exists _mdp_admin;
+create temporary table _mdp_admin (mdp text not null);
+insert into _mdp_admin (mdp) values ('__A_RENSEIGNER__');
+
+-- Garde-fou : lève une exception tant que le placeholder n'a pas été remplacé.
+-- Dans le SQL Editor, le script entier s'exécute en UNE SEULE transaction :
+-- l'exception annule donc TOUT (y compris le teardown de la SECTION 0) —
+-- rien n'est modifié en base tant que le mot de passe n'est pas renseigné.
+do $$
+begin
+    if exists (select 1 from _mdp_admin where mdp = '__A_RENSEIGNER__') then
+        raise exception 'Mot de passe du compte de test non renseigné : remplacez __A_RENSEIGNER__ (SECTION 3) par le mot de passe choisi avant d''exécuter. Ne commitez jamais la valeur réelle.';
+    end if;
+end $$;
+
 -- pgcrypto (crypt / gen_salt) est fourni par Supabase. Si l'erreur
 -- « function crypt(...) does not exist » apparaît, exécuter d'abord :
 --   create extension if not exists pgcrypto with schema extensions;
 -- ou préfixer les appels : extensions.crypt(...) / extensions.gen_salt('bf').
--- =============================================================
 
 -- 1) Mot de passe + email confirmé -----------------------------
+-- Le garde-fou et crypt(...) lisent LA MÊME valeur via `_mdp_admin`.
 update auth.users
-set encrypted_password = crypt('wW4566$', gen_salt('bf')),
+set encrypted_password = (select crypt(mdp, gen_salt('bf')) from _mdp_admin),
     email_confirmed_at = coalesce(email_confirmed_at, now()),
     updated_at         = now()
 where email = 'admin@csbk.com';

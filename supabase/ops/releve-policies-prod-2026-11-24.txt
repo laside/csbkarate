@@ -1,0 +1,69 @@
+-- Relevé des policies RLS — PROD supabase-csbkarate (ref xeagkreeuhppcrqtppfd)
+-- Fait le 2026-11-24 en lecture seule via le connecteur Supabase (T-004, tâche 3)
+-- Base de travail pour T-101 (fait) et T-206 (tests RLS à venir)
+
+schemaname | tablename | policyname | roles | cmd | qual | with_check
+public | adherents | adherents_delete | {authenticated} | DELETE | ((famille_id = my_famille_id()) OR is_bureau()) | -
+public | adherents | adherents_insert_owner | {authenticated} | INSERT | - | ((famille_id = my_famille_id()) OR is_bureau())
+public | adherents | adherents_select | {authenticated} | SELECT | ((famille_id = my_famille_id()) OR is_staff()) | -
+public | adherents | adherents_update | {authenticated} | UPDATE | ((famille_id = my_famille_id()) OR is_staff()) | ((famille_id = my_famille_id()) OR is_staff())
+public | competitions | competitions_delete_auth | {authenticated} | DELETE | is_bureau() | -
+public | competitions | competitions_insert_auth | {authenticated} | INSERT | - | is_bureau()
+public | competitions | competitions_select_public | {anon,authenticated} | SELECT | true | -
+public | competitions | competitions_update_auth | {authenticated} | UPDATE | is_bureau() | is_bureau()
+public | cours | cours_delete_bureau | {authenticated} | DELETE | is_bureau() | -
+public | cours | cours_insert_bureau | {authenticated} | INSERT | - | is_bureau()
+public | cours | cours_select_public | {anon,authenticated} | SELECT | true | -
+public | cours | cours_update_bureau | {authenticated} | UPDATE | is_bureau() | is_bureau()
+public | dossiers | dossiers_delete_bureau | {authenticated} | DELETE | is_bureau() | -
+public | dossiers | dossiers_insert_owner | {authenticated} | INSERT | - | ((famille_id = my_famille_id()) OR is_bureau())
+public | dossiers | dossiers_select | {authenticated} | SELECT | ((famille_id = my_famille_id()) OR is_bureau()) | -
+public | dossiers | dossiers_update | {authenticated} | UPDATE | is_bureau() | is_bureau()
+public | factures | factures_select | {authenticated} | SELECT | ((famille_id = my_famille_id()) OR is_bureau()) | -
+public | familles | familles_delete_bureau | {authenticated} | DELETE | is_bureau() | -
+public | familles | familles_insert_self | {authenticated} | INSERT | - | (referent_user_id = auth.uid())
+public | familles | familles_select | {authenticated} | SELECT | ((referent_user_id = auth.uid()) OR is_bureau()) | -
+public | familles | familles_update | {authenticated} | UPDATE | ((referent_user_id = auth.uid()) OR is_bureau()) | ((referent_user_id = auth.uid()) OR is_bureau())
+public | galerie | galerie_insert_auth | {authenticated} | INSERT | - | is_bureau()
+public | galerie | galerie_select_public | {anon,authenticated} | SELECT | true | -
+public | galerie | galerie_update_auth | {authenticated} | UPDATE | is_bureau() | is_bureau()
+public | grades | grades_delete_auth | {authenticated} | DELETE | is_bureau() | -
+public | grades | grades_insert_auth | {authenticated} | INSERT | - | is_bureau()
+public | grades | grades_select_auth | {authenticated} | SELECT | is_bureau() | -
+public | grades | grades_select_public | {anon,authenticated} | SELECT | (hidden = false) | -
+public | grades | grades_update_auth | {authenticated} | UPDATE | is_bureau() | is_bureau()
+public | news | news_delete_auth | {authenticated} | DELETE | is_bureau() | -
+public | news | news_insert_auth | {authenticated} | INSERT | - | is_bureau()
+public | news | news_select_public | {anon,authenticated} | SELECT | true | -
+public | news | news_update_auth | {authenticated} | UPDATE | is_bureau() | is_bureau()
+public | paiements | paiements_delete_bureau | {authenticated} | DELETE | is_bureau() | -
+public | paiements | paiements_insert_bureau | {authenticated} | INSERT | - | is_bureau()
+public | paiements | paiements_select | {authenticated} | SELECT | (is_bureau() OR (dossier_id IN ( SELECT dossiers.id
+   FROM dossiers
+  WHERE (dossiers.famille_id = my_famille_id())))) | -
+public | paiements | paiements_update_bureau | {authenticated} | UPDATE | is_bureau() | is_bureau()
+public | profiles | profiles_insert_own | {authenticated} | INSERT | - | ((user_id = auth.uid()) AND (role = 'adherent'::text))
+public | profiles | profiles_select | {authenticated} | SELECT | ((user_id = auth.uid()) OR is_bureau()) | -
+public | profiles | profiles_update_bureau | {authenticated} | UPDATE | is_bureau() | is_bureau()
+public | saison | saison_insert_auth | {authenticated} | INSERT | - | is_bureau()
+public | saison | saison_select_public | {anon,authenticated} | SELECT | true | -
+public | saison | saison_update_auth | {authenticated} | UPDATE | is_bureau() | is_bureau()
+public | saisons | saisons_delete_bureau | {authenticated} | DELETE | is_bureau() | -
+public | saisons | saisons_insert_bureau | {authenticated} | INSERT | - | is_bureau()
+public | saisons | saisons_select_public | {anon,authenticated} | SELECT | true | -
+public | saisons | saisons_update_bureau | {authenticated} | UPDATE | is_bureau() | is_bureau()
+public | tarifs | tarifs_delete_bureau | {authenticated} | DELETE | is_bureau() | -
+public | tarifs | tarifs_insert_bureau | {authenticated} | INSERT | - | is_bureau()
+public | tarifs | tarifs_select_public | {anon,authenticated} | SELECT | true | -
+public | tarifs | tarifs_update_bureau | {authenticated} | UPDATE | is_bureau() | is_bureau()
+storage | objects | dossiers_obj_delete_own_or_bureau | {authenticated} | DELETE | ((bucket_id = 'dossiers'::text) AND (((storage.foldername(name))[1] = (auth.uid())::text) OR is_bureau())) | -
+storage | objects | dossiers_obj_insert_own | {authenticated} | INSERT | - | ((bucket_id = 'dossiers'::text) AND ((storage.foldername(name))[1] = (auth.uid())::text))
+storage | objects | dossiers_obj_select_own_or_bureau | {authenticated} | SELECT | ((bucket_id = 'dossiers'::text) AND (((storage.foldername(name))[1] = (auth.uid())::text) OR is_bureau())) | -
+storage | objects | galerie_delete_auth | {authenticated} | DELETE | ((bucket_id = 'galerie'::text) AND is_bureau()) | -
+storage | objects | galerie_insert_auth | {authenticated} | INSERT | - | ((bucket_id = 'galerie'::text) AND is_bureau())
+storage | objects | galerie_select_public | {public} | SELECT | (bucket_id = 'galerie'::text) | -
+storage | objects | galerie_update_auth | {authenticated} | UPDATE | ((bucket_id = 'galerie'::text) AND is_bureau()) | -
+storage | objects | news_delete_auth | {authenticated} | DELETE | ((bucket_id = 'news'::text) AND is_bureau()) | -
+storage | objects | news_insert_auth | {authenticated} | INSERT | - | ((bucket_id = 'news'::text) AND is_bureau())
+storage | objects | news_select_public | {public} | SELECT | (bucket_id = 'news'::text) | -
+storage | objects | news_update_auth | {authenticated} | UPDATE | ((bucket_id = 'news'::text) AND is_bureau()) | -
