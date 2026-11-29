@@ -78,7 +78,7 @@ Une étape de CI vérifie qu'ils restent identiques (cf. T-103). C'est assumé :
 | ADR-3 | **Inscriptions publiques fermées en V1** : l'option Supabase « Allow new users to sign up » est désactivée, et on garde le dossier papier et le contact | ✅ Recommandé (supprime toute la surface d'attaque « compte inconnu ») | Propriétaire |
 | ADR-4 | Projet actuel = **PROD**, nouveau projet = **DEV** | ✅ Recommandé | Propriétaire |
 | ADR-5 | **Comptes bureau nominatifs** : on supprime le compte partagé `admin@csbk.com`, et le login CMS demande email et mot de passe | ✅ Recommandé | Propriétaire |
-| ADR-6 | Dépôt GitHub **privé** ? Il est public aujourd'hui, avec un mot de passe dans l'historique | ⏳ Ouvert : le passer en privé réduit l'exposition, mais **ne dispense pas** de changer le mot de passe | Propriétaire |
+| ADR-6 | Dépôt GitHub **public** (décidé 24/11 — Vercel Hobby + simplicité ; le privé n'aurait pas dispensé de changer le mot de passe de toute façon) | ✅ Décidé : **public**. Compensations : mdp `admin@csbk.com` rotated (T-001 ✅), secret scanning + push protection + ruleset `main` (T-003), purge de l'historique à étudier | Propriétaire |
 | ADR-7 | Modèle de dossier : **un dossier par famille et par saison**, recalculé à chaque ajout (F3) | ⏳ Ouvert (lot 3) | Propriétaire + bureau |
 | ADR-8 | En-têtes de sécurité HTTP (CSP…) : il faut un `vercel.json`, sinon on se contente de `<meta>` | ⏳ Ouvert (lot 3, optionnel) | Propriétaire |
 
