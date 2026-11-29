@@ -72,16 +72,6 @@ if (CSB_ENV === 'dev' && (ENVS.dev.url.startsWith('__') || ENVS.dev.key.startsWi
     envConfig = ENVS.prod;
     console.warn('[CSB] Base DEV non configurée : connexion à la PROD');
 }
-
-// Email du compte admin du CMS (boutons « Admin » : l'admin ne saisit que
-// son mot de passe, l'email est constant). Utilisé aussi comme identifiant
-// pré-rempli de l'Espace Bureau.
-// ⚠️ PHASE DE RECETTE : pointé sur le compte de TEST partagé `admin@csbk.com`
-// (mot de passe géré par supabase/setup_test_admin_account.sql), pour que le
-// bureau teste sans utiliser de compte personnel. À repasser sur l'email
-// définitif du club après la phase de test.
-const ADMIN_EMAIL = 'admin@csbk.com';
-
 // --- Client partagé ---
 const client = createClient(envConfig.url, envConfig.key);
 
@@ -89,7 +79,6 @@ const client = createClient(envConfig.url, envConfig.key);
 window.sb = client;
 window.CSB_ENV = CSB_ENV; // environnement demandé par l'hôte ('prod' | 'dev')
 window.CSB_DB = CSB_DB;   // base réellement utilisée ('prod' | 'dev')
-window.CSB_ADMIN_EMAIL = ADMIN_EMAIL;
 
 // --- Badge « DEV » hors production ---
 // Avertit testeurs et IA sur la base réellement utilisée. Classes Tailwind

@@ -158,8 +158,6 @@ document.addEventListener('DOMContentLoaded', () => {
         boot.classList.add('hidden');
         dashboard.classList.add('hidden');
         gate.classList.remove('hidden');
-        // Pré-remplissage de confort (compte bureau historique), modifiable.
-        if (!gateEmail.value && window.CSB_ADMIN_EMAIL) gateEmail.value = window.CSB_ADMIN_EMAIL;
         gatePwd.focus();
     }
 

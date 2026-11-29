@@ -196,7 +196,8 @@
             <div class="bg-white p-8 rounded-xl shadow-2xl max-w-sm w-full relative">
                 <button id="btn-close-login" class="absolute top-4 right-4 text-gray-400 hover:text-csb-corail">✕</button>
                 <h3 class="font-condensed text-2xl uppercase tracking-wider mb-4">Accès Bureau</h3>
-                <input type="password" id="admin-password" placeholder="Mot de passe" class="w-full border border-csb-tatami rounded p-3 mb-4 font-sans focus:outline-none focus:border-csb-dojo">
+                <input type="email" id="admin-email" placeholder="Email du compte bureau" autocomplete="username" required class="w-full border border-csb-tatami rounded p-3 mb-4 font-sans focus:outline-none focus:border-csb-dojo">
+                <input type="password" id="admin-password" placeholder="Mot de passe" autocomplete="current-password" required class="w-full border border-csb-tatami rounded p-3 mb-4 font-sans focus:outline-none focus:border-csb-dojo">
                 <button id="btn-login" class="w-full bg-csb-dojo text-white font-bold py-3 rounded hover:bg-csb-corail transition">Se connecter</button>
                 <p id="login-error" class="text-csb-corail text-sm mt-2 hidden">Mot de passe incorrect.</p>
                 <a href="#" id="btn-forgot-password" class="text-sm text-gray-500 hover:text-csb-corail block text-center mt-4">Mot de passe oublié ?</a>
