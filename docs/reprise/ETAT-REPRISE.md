@@ -21,7 +21,8 @@
 | T-002 | Secrets retirés des scripts SQL (Mistral) | Rejouer le garde-fou sur DEV |
 | T-112 | Cron keep-alive Supabase (Mistral) | Créer les variables `SUPABASE_PROD_URL` / `SUPABASE_PROD_PUBLISHABLE_KEY`, lancer à la main |
 | T-004 | Journal des migrations (Mistral) | ✅ relevé PROD fait le 24/11 via connecteur Supabase (lecture seule) : 0001–0021 toutes présentes, `saisons_actives=1`, journal rempli, 62 policies exportées dans `supabase/ops/releve-policies-prod-2026-11-24.txt` |
-| T-107 | Sélection DEV/PROD + `app_env` (Mistral) | ✅ `mark_env.sql` 'prod' exécuté en PROD le 29/11 (via connecteur) ; ✅ `PROD_HOSTS` rempli (`csbkarate.com`, `csbkarate.vercel.app`) ; `ENVS.dev` placeholders en attente de T-106-E |
+| T-107 | Sélection DEV/PROD + `app_env` (Mistral) | ✅ fait le 29/11 : `mark_env.sql` 'prod' en PROD + 'dev' en DEV, `PROD_HOSTS` = csbkarate.com / csbkarate.vercel.app / gestion.csbkarate.com, `ENVS.dev` rempli (projet `jmvkfaiowhirkwijzpph`) |
+| T-106 | Inscriptions fermées + purge PROD + DEV | ✅ A/B/C/E faits le 29/11 (signUp 422 ✅, backup JSON, purge PROD : 2 users restants, DEV créé et seedé). Reste D (comptes nominatifs) après T-108 + 5 objets storage orphelins à supprimer (dashboard) |
 | T-105 | Vitrine publique, verrou retiré (Mistral) | Fiche PDF 2026-2027, contacts (T-111), recette navigateur |
 
 ## En cours au moment de la pause
