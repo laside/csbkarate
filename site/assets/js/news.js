@@ -54,7 +54,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const imgUrl = news.image.startsWith('http') ? esc(news.image) : `./assets/photos/${esc(news.image)}`;
                 imageHTML = `
                     <div class="h-48 w-full mb-4 rounded-lg overflow-hidden bg-csb-tatami">
-                        <img src="${imgUrl}" alt="Illustration" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.style.display='none'">
+                        <img src="${imgUrl}" alt="${esc(news.title)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.style.display='none'">
                     </div>
                 `;
             }
@@ -63,7 +63,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <article class="bento-card border-t-4 ${borderColor} flex flex-col group">
                     <div class="flex-grow">
                         ${imageHTML}
-                        <time class="font-condensed text-sm text-gray-400 uppercase tracking-widest mb-3 block">${esc(news.date)}</time>
+                        <time class="font-condensed text-sm text-gray-500 uppercase tracking-widest mb-3 block">${esc(news.date)}</time>
                         <span class="px-2 py-1 bg-csb-washi text-csb-dojo text-[10px] font-bold uppercase rounded mb-3 inline-block font-sans">${esc(news.category)}</span>
                         <h3 class="font-condensed text-2xl uppercase tracking-wider text-csb-encre mb-4 group-hover:text-csb-corail transition">${esc(news.title)}</h3>
                         <p class="text-gray-600 font-sans text-sm leading-relaxed mb-6">${esc(news.excerpt)}</p>
@@ -83,7 +83,7 @@ document.addEventListener('DOMContentLoaded', () => {
         adminNewsList.innerHTML = newsData.map(news => `
             <div class="bg-white p-4 rounded-xl border border-csb-tatami flex justify-between items-center gap-4">
                 <div class="flex-grow">
-                    <span class="text-xs text-gray-400 font-bold">${esc(news.date)} | ${esc(news.category)}</span>
+                    <span class="text-xs text-gray-500 font-bold">${esc(news.date)} | ${esc(news.category)}</span>
                     <h4 class="font-bold text-csb-dojo">${esc(news.title)}</h4>
                 </div>
                 <div class="flex gap-2">
@@ -125,7 +125,7 @@ document.addEventListener('DOMContentLoaded', () => {
         
         if (news.image && news.image.trim() !== '') {
             const displayName = news.image.startsWith('http') ? news.image.split('/').pop() : news.image;
-            currentImagePreview.innerHTML = `Image actuelle : <strong class="text-csb-dojo">${esc(displayName)}</strong><br><span class="text-xs text-gray-400">(Laissez vide pour conserver)</span>`;
+            currentImagePreview.innerHTML = `Image actuelle : <strong class="text-csb-dojo">${esc(displayName)}</strong><br><span class="text-xs text-gray-500">(Laissez vide pour conserver)</span>`;
             currentImagePreview.classList.remove('hidden');
         } else {
             currentImagePreview.classList.add('hidden');

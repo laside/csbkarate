@@ -68,8 +68,9 @@
                         <!-- Portrait du fondateur (Wikimedia Commons, CC BY-SA 4.0) -->
                         <figure class="m-0">
                             <div class="bg-csb-tatami aspect-[4/5] flex items-center justify-center">
-                                <img src="./assets/photos/hironori-otsuka.png"
+                                <img src="./assets/photos/hironori-otsuka.webp"
                                      alt="Portrait de Maître Hironori Ōtsuka, fondateur du Wadō-Ryū"
+                                     width="362" height="540"
                                      loading="lazy"
                                      class="w-full h-full object-cover"
                                      onerror="this.closest('figure').querySelector('.img-fallback').classList.remove('hidden'); this.remove();">
@@ -123,8 +124,9 @@
                         <!-- Mini-portrait du maître d'Okinawa : Funakoshi (Wikimedia, domaine public) -->
                         <figure class="bg-csb-washi border border-csb-tatami rounded-xl p-6 mb-10 flex items-center gap-5">
                             <div class="bg-csb-tatami w-24 h-24 rounded-lg overflow-hidden shrink-0 flex items-center justify-center">
-                                <img src="./assets/photos/gichin-funakoshi.jpg"
+                                <img src="./assets/photos/gichin-funakoshi.webp"
                                      alt="Gichin Funakoshi, maître d'Okinawa et professeur d'Ōtsuka"
+                                     width="192" height="192"
                                      loading="lazy" class="w-full h-full object-cover"
                                      onerror="this.nextElementSibling.classList.remove('hidden'); this.remove();">
                                 <span class="hidden font-serif text-3xl text-csb-encre/20">空</span>
@@ -301,7 +303,7 @@
                                     </div>
                                     <div class="bg-white/5 border border-white/10 rounded-2xl p-6 text-center">
                                         <div id="combatMetric" class="font-condensed font-bold text-csb-corail text-6xl mb-1">10</div>
-                                        <div id="combatSub" class="text-xs uppercase tracking-widest text-gray-400 font-condensed">Enchaînements fondamentaux</div>
+                                        <div id="combatSub" class="text-xs uppercase tracking-widest text-gray-500 font-condensed">Enchaînements fondamentaux</div>
                                     </div>
                                 </div>
                             </div>
@@ -332,7 +334,7 @@
                     </article>
 
                     <!-- Crédits iconographiques (obligatoire pour la licence CC BY-SA) -->
-                    <aside class="text-xs text-gray-400 border-t border-csb-tatami pt-6">
+                    <aside class="text-xs text-gray-500 border-t border-csb-tatami pt-6">
                         <p class="font-condensed uppercase tracking-widest text-gray-500 mb-2">Crédits iconographiques</p>
                         <ul class="space-y-1">
                             <li>Portrait d'Hironori Ōtsuka — <a href="https://commons.wikimedia.org/wiki/File:Hironori_Otsuka.png" target="_blank" rel="noopener" class="underline hover:text-csb-corail">Wikimedia Commons</a>, par HistoryTuan, licence <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener" class="underline hover:text-csb-corail">CC BY-SA 4.0</a>.</li>
@@ -438,9 +440,9 @@
             document.getElementById("combatList").innerHTML = d.points
                 .map(p => `<li class="flex items-center gap-2"><span class="text-csb-corail">▸</span> ${p}</li>`).join("");
             combatTabs.forEach(t => t.classList.remove("text-white", "border-b-2", "border-csb-corail"));
-            combatTabs.forEach(t => t.classList.add("text-gray-400"));
+            combatTabs.forEach(t => t.classList.add("text-gray-500"));
             btn.classList.add("text-white", "border-b-2", "border-csb-corail");
-            btn.classList.remove("text-gray-400");
+            btn.classList.remove("text-gray-500");
         };
         combatTabs.forEach(btn => btn.addEventListener("click", () => setCombat(btn.dataset.tab, btn)));
         setCombat("kihon", document.querySelector('.combat-tab[data-tab="kihon"]'));
