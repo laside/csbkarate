@@ -2,7 +2,7 @@
 
 | Champ | Valeur |
 |---|---|
-| Statut | **Code livré** — branche `t-110-seo`, commit `723adef` (meta/OG/Twitter uniques 8 pages, favicon + apple-touch + og-image 1200×630, robots/sitemap site, noindex + robots.txt gestion, JSON-LD accueil), rapport dans `docs/reprise/pr/T-110.md`. Reste : PR + recette (aperçu OG, Lighthouse SEO ≥ 90, preview Vercel) |
+| Statut | **Fait — mergé sur `main` le 29/11/2026 (PR #52, merge `58da543`)** : meta/OG/Twitter uniques 8 pages, favicon + apple-touch + og-image, robots/sitemap site, noindex gestion, JSON-LD accueil. Vérifié en prod : sitemap/robots 200, noindex servi sur gestion.csbkarate.com. Rapport : `docs/reprise/pr/T-110.md`. Reste : recette Lighthouse preview |
 | Lot | 1 — vitrine |
 | Type | 🤖 agent |
 | Taille | M |
