@@ -2,7 +2,7 @@
 
 | Champ | Valeur |
 |---|---|
-| Statut | À faire |
+| Statut | **Fait — intégré sur `main`** (vérifié le 29/11/2026 : plus de `construction.html`, plus de `csb_access_granted` dans `site/` ; bloc « Nous rejoindre » avec fiche PDF + placeholders contact T-111 sur l'accueil) |
 | Lot | 1 — vitrine |
 | Type | 🤖 agent |
 | Taille | M |

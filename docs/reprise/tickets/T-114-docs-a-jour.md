@@ -2,7 +2,7 @@
 
 | Champ | Valeur |
 |---|---|
-| Statut | À faire |
+| Statut | **Code livré** — branche `t-114-docs` (29/11/2026) : CLAUDE.md réécrit à jour (structure site//gestion/, 2 projets Vercel, DEV/PROD, PR obligatoire, états périmés corrigés), README réécrit, AGENTS.md complété (structure + miroirs), RAPPORT-*.md archivés dans `docs/archive/` + ancien CLAUDE.md dans `docs/archive/ancien-claude.md`, statuts T-105/T-109/T-110 mis à jour. Reste : PR |
 | Lot | 1 — vitrine |
 | Type | 🤖 agent — **réservé à l'intégrateur** (fichiers partagés) |
 | Taille | S |
