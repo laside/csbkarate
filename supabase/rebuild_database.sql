@@ -1812,7 +1812,7 @@ from active, (values
     ('Baby',         'Baby Karaté',           'Denis Didier', 15,  'Mardi et Jeudi',    '18h30 - 19h30', 'Gymnase Auguste Delaune', 'dojo',   18300, 0),
     ('Enfant',       'Enfants',               'Denis Didier', 25,  'Mardi et Jeudi',    '18h30 - 19h30', 'Gymnase Auguste Delaune', 'dojo',   20300, 1),
     ('Adulte',       'Ados / Adultes',        'Denis Didier', 30,  'Mardi et Jeudi',    '19h30 - 21h00', 'Gymnase Auguste Delaune', 'dojo',   23300, 2),
-    ('Self-Defense', 'Self-Défense Féminine', 'Leshen',       20,  'Dimanche',          '11h00 - 12h30', 'Gymnase Auguste Delaune', 'corail', 13300, 3)
+    ('Self-Defense', 'Self-Défense Féminine', 'Lehsen',       20,  'Dimanche',          '11h00 - 12h30', 'Gymnase Auguste Delaune', 'corail', 13300, 3)
 ) as v(cours_type, libelle, professeur, capacite_max, jours, heures, lieu, accent, prix, position)
 where not exists (select 1 from public.cours where saison_id = active.id);
 
