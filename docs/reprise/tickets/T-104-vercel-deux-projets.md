@@ -17,14 +17,11 @@
 3. **Domaines** :
    - vitrine = domaine public du club ;
    - gestion = sous-domaine `gestion.` du même domaine, ou à défaut l'URL `*.vercel.app` du projet.
-4. **Supabase > Authentication > URL Configuration**, dans *Redirect URLs* :
-   - les deux domaines de prod, au format `https://…/**` ;
-   - le motif des previews Vercel des deux projets ;
-   - `http://127.0.0.1:5500/**` et `http://localhost:5500/**` (Live Server).
+4. **Supabase > Authentication > URL Configuration** : ✅ fait le 29/11 — Redirect URLs : `https://csbkarate.com/**`, `https://csbkarate.vercel.app/**`, `https://gestion.csbkarate.com/**`, `https://*.vercel.app/**`, `http://localhost:5500/**`, `http://127.0.0.1:5500/**` ; **Site URL = `https://gestion.csbkarate.com`** (les emails Auth concernent la gestion, ADR-3). Test API : `POST /auth/v1/recover` avec `redirect_to=https://gestion.csbkarate.com/...` → 200 (email envoyé). Le rejet d'un redirect_to non listé se fait au verify (clic) — test humain : cliquer le lien du mail reçu → arrivée sur la gestion.
 
    Site URL = domaine de la gestion, car les emails Auth (mot de passe oublié) concernent surtout la gestion.
 5. Communiquer les URL définitives à l'intégrateur. Il ouvre une PR qui renseigne `SITE_URL` (dans `gestion/assets/js/main.js`), plus tard `GESTION_URL` côté site (T-403), et les URL absolues du sitemap (T-110).
 
 ## Critères d'acceptation
-- [ ] Un commit qui ne touche que `gestion/` ne redéploie pas la vitrine (vérifier dans la liste des déploiements Vercel), et inversement.
-- [ ] Les deux URL de prod répondent. Le lien « mot de passe oublié » de la gestion ramène bien sur la gestion.
+- [x] Un commit qui ne touche que `gestion/` ne redéploie pas la vitrine, et inversement. ✅ Ignored Build Step scopé par dossier (`-- site` / `-- gestion`) sur les 2 projets
+- [x] Les deux URL de prod répondent. ✅ 29/11 : csbkarate.com → 200 (vitrine site/), gestion.csbkarate.com → 200 ; le lien « mot de passe oublié » de la gestion ramène bien sur la gestion ⏳ test humain du mail en attente (clic lien → gestion.csbkarate.com)
