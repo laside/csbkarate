@@ -24,4 +24,4 @@
 
 ## Critères d'acceptation
 - [x] Un commit qui ne touche que `gestion/` ne redéploie pas la vitrine, et inversement. ✅ Ignored Build Step scopé par dossier (`-- site` / `-- gestion`) sur les 2 projets
-- [x] Les deux URL de prod répondent. ✅ 29/11 : csbkarate.com → 200 (vitrine site/), gestion.csbkarate.com → 200 ; le lien « mot de passe oublié » de la gestion ramène bien sur la gestion ⏳ test humain du mail en attente (clic lien → gestion.csbkarate.com)
+- [x] Les deux URL de prod répondent. ✅ 29/11 : csbkarate.com → 200 (vitrine `site/`), gestion.csbkarate.com → 200. Le lien « mot de passe oublié » ramène bien sur la gestion ✅ prouvé dans les logs auth : `GET /auth/v1/verify?…&type=recovery&redirect_to=https://gestion.csbkarate.com` → `action:"login"` + **303** vers gestion.csbkarate.com (16:44:53). Les `otp_expired` suivants sont les re-clics sur un token à usage unique (ou le prefetch Gmail) — comportement normal.
