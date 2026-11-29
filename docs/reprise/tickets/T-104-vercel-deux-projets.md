@@ -2,7 +2,7 @@
 
 | Champ | Valeur |
 |---|---|
-| Statut | En cours — 29/11/2026 : merge T-103 fait (`main` = `5adc336`) ; reste : config Vercel des 2 projets (UI), Redirect URLs Supabase, et ajouter `gestion.csbkarate.com` à `PROD_HOSTS` |
+| Statut | **Fait — 29/11/2026** (via MCP Vercel) : projet `csbkarate` = vitrine (Root Directory `site`, Ignored Build Step `git diff HEAD^ HEAD --quiet -- site`, domaines csbkarate.com + csbkarate.vercel.app vérifiés) ; nouveau projet `csbkarate-gestion` (Root Directory `gestion`, même Ignored Build Step, domaine `gestion.csbkarate.com` vérifié) ; redéploiement prod fait → csbkarate.com et gestion.csbkarate.com répondent 200 |
 | Lot | 1 — vitrine |
 | Type | 👤 humain (dashboards Vercel + Supabase) |
 | Taille | S |
