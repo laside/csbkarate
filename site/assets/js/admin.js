@@ -8,14 +8,15 @@
 //
 //   Admin.init({ onUnlock, onCloseAdmin })
 //
-// AUTHENTIFICATION : vraie Auth Supabase (signInWithPassword). Le compte
-// admin est unique : l'email est constant (window.CSB_ADMIN_EMAIL, défini
-// dans supabase.js) et l'admin ne saisit que son mot de passe. C'est la
-// session Auth qui autorise ensuite les écritures en base (RLS).
+// AUTHENTIFICATION (T-108) : login NOMINATIF — l'admin saisit son email
+// (champ #admin-email) et son mot de passe (#admin-password), puis on
+// vérifie que le compte a bien le rôle « bureau » dans public.profiles ;
+// sinon la session est immédiatement fermée et un message est affiché.
+// C'est ensuite la session Auth qui autorise les écritures en base (RLS).
 // Le client Supabase est fourni par supabase.js (window.sb).
 //
 // Les pages partagent EXACTEMENT les mêmes IDs (#btn-open-login,
-// #modal-login, #btn-login, #admin-password, #login-error,
+// #modal-login, #btn-login, #admin-email, #admin-password, #login-error,
 // #modal-admin, #btn-close-admin), donc le helper les récupère
 // lui-même. Chaque page ne fournit que 2 callbacks :
 //   - onUnlock     : après connexion réussie (peupler la liste,
@@ -38,6 +39,7 @@
         modalLogin: 'modal-login',
         closeLogin: 'btn-close-login',
         login: 'btn-login',
+        email: 'admin-email',
         password: 'admin-password',
         loginError: 'login-error',
         forgotPassword: 'btn-forgot-password',
@@ -55,6 +57,12 @@
     function hide(modal) {
         modal.classList.add('opacity-0');
         setTimeout(() => modal.classList.add('hidden'), 300);
+    }
+
+    function showLoginError(el, message) {
+        if (!el.loginError) return;
+        el.loginError.textContent = message;
+        el.loginError.classList.remove('hidden');
     }
 
     /**
@@ -78,17 +86,38 @@
             el.closeLogin.addEventListener('click', () => hide(el.modalLogin));
         }
 
-        // Tenter la connexion (Supabase Auth).
+        // Tenter la connexion (Supabase Auth + vérification du rôle bureau).
         if (el.login) {
             el.login.addEventListener('click', async () => {
                 if (el.loginError) el.loginError.classList.add('hidden');
+
+                const email = el.email ? el.email.value.trim() : '';
+                if (!email) {
+                    showLoginError(el, 'Saisissez l’email du compte bureau.');
+                    if (el.email) el.email.focus();
+                    return;
+                }
+
                 el.login.disabled = true;
                 try {
-                    const { error } = await global.sb.auth.signInWithPassword({
-                        email: global.CSB_ADMIN_EMAIL,
+                    const { data, error } = await global.sb.auth.signInWithPassword({
+                        email: email,
                         password: el.password.value
                     });
                     if (error) throw error;
+
+                    // T-108 : seul un compte « bureau » peut éditer le contenu public.
+                    const uid = data && data.session && data.session.user && data.session.user.id;
+                    const { data: profil, error: errProfil } = await global.sb
+                        .from('profiles')
+                        .select('role')
+                        .eq('user_id', uid)
+                        .maybeSingle();
+                    if (errProfil) throw errProfil;
+                    if (!profil || profil.role !== 'bureau') {
+                        await global.sb.auth.signOut();
+                        throw new Error('Ce compte n’a pas les droits d’édition.');
+                    }
 
                     el.password.value = '';
                     el.modalLogin.classList.add('hidden', 'opacity-0');
@@ -96,7 +125,7 @@
                     if (typeof hooks.onUnlock === 'function') hooks.onUnlock();
                 } catch (err) {
                     console.error(err);
-                    if (el.loginError) el.loginError.classList.remove('hidden');
+                    showLoginError(el, (err && err.message) ? err.message : 'Connexion refusée.');
                 } finally {
                     el.login.disabled = false;
                 }
@@ -120,14 +149,20 @@
         if (el.forgotPassword) {
             el.forgotPassword.addEventListener('click', async (e) => {
                 e.preventDefault();
-                if (!confirm("Voulez-vous recevoir un e-mail pour réinitialiser le mot de passe administrateur ?")) return;
-                
+                const email = el.email ? el.email.value.trim() : '';
+                if (!email) {
+                    alert('Saisissez d’abord votre email dans le formulaire de connexion.');
+                    if (el.email) el.email.focus();
+                    return;
+                }
+                if (!confirm("Voulez-vous recevoir un e-mail pour réinitialiser le mot de passe de " + email + " ?")) return;
+
                 try {
-                    const { error } = await global.sb.auth.resetPasswordForEmail(global.CSB_ADMIN_EMAIL, {
+                    const { error } = await global.sb.auth.resetPasswordForEmail(email, {
                         redirectTo: window.location.origin
                     });
                     if (error) throw error;
-                    alert("Un e-mail de réinitialisation a été envoyé à l'adresse de l'administrateur.");
+                    alert("Un e-mail de réinitialisation a été envoyé à " + email + ".");
                     hide(el.modalLogin); // On peut fermer la modale
                 } catch (err) {
                     console.error(err);
