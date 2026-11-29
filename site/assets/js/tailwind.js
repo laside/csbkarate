@@ -1,3 +1,6 @@
+// En production le CDN Tailwind n'est pas chargé : sans ce guard,
+// « tailwind is not defined » plantait ce script (erreur console sur chaque page).
+window.tailwind = window.tailwind || {};
 tailwind.config = {
     theme: {
         extend: {
