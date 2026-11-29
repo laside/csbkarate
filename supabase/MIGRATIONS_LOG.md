@@ -32,3 +32,9 @@ Créé le 2026-11-23 (T-004, partie 🤖). **Relevé PROD fait le 2026-11-24** e
 | 0019 | 2026-11-29 | ≤ 2026-07-01 (constaté 2026-11-24) | équipe projet (historique) | RPC `ensure_profile()` (fonction présente) + policy INSERT `profiles` |
 | 0020 | 2026-11-29 | ≤ 2026-07-01 (constaté 2026-11-24) | équipe projet (historique) | Espace Famille : `statut_validation` présent sur `adherents` |
 | 0021 | 2026-11-29 | 2026-11-23 | propriétaire | Écriture CMS + buckets `news`/`galerie` réservée au bureau (T-101, faille C2) — vérifié 2026-11-24 : toutes les policies d'écriture passent par `is_bureau()` |
+
+## Opérations de contenu (hors migrations)
+
+| Opération | DEV (date) | PROD (date) | Exécuté par | Remarque |
+|---|---|---|---|---|
+| ops `photos_webp.sql` + galerie (T-113) | 2026-11-29 | 2026-11-29 | intégrateur (via connecteur, sur instruction propriétaire) | Renommage des refs d'images relatives en `.webp` (news, competitions, collection galerie) après merge PR #50 ; 99 refs galerie + news/competitions mises à jour en PROD, URLs Storage conservées ; vérifié : 0 ref jpg/png restante hors http |

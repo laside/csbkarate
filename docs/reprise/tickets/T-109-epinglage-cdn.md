@@ -2,7 +2,7 @@
 
 | Champ | Valeur |
 |---|---|
-| Statut | **Code livré** — branche `t-109-cdn-epingle`, commit `1354e1d` (supabase-js@2.119.2 ×3, chart.js@4.6.2 + SRI, jsPDF 2.5.1 + SRI), rapport dans `docs/reprise/pr/T-109.md`. Reste : PR + recette navigateur (radar, console, PDF en DEV) |
+| Statut | **Fait — mergé sur `main` le 29/11/2026 (PR #49, merge `b7e1986`)** : supabase-js@2.119.2 ×3, chart.js@4.6.2 + SRI, jsPDF 2.5.1 + SRI. Rapport : `docs/reprise/pr/T-109.md`. Reste : recette navigateur (radar, console, PDF DEV) à l'occasion |
 | Lot | 1 — vitrine (et gestion) |
 | Type | 🤖 agent |
 | Taille | S |

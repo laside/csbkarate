@@ -2,7 +2,7 @@
 
 | Champ | Valeur |
 |---|---|
-| Statut | À faire |
+| Statut | **Fait — mergé sur `main` le 29/11/2026 (PR #50, merge `7f49ad5`)** : 112 images en WebP (photos 17,2→6,03 Mo, −65 %), attributs img, contraste AA. Ops PROD exécutés juste après le merge (photos_webp.sql + galerie, voir MIGRATIONS_LOG) ; prod sert les .webp (200). Rapport : `docs/reprise/pr/T-113.md`. Reste : Lighthouse sur preview Vercel avant T-115 |
 | Lot | 1 — vitrine |
 | Type | 🤖 agent |
 | Taille | M |
