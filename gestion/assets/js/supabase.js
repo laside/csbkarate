@@ -54,7 +54,8 @@ const ENVS = {
 // chemin, sans port. Les placeholders ne correspondent à aucun vrai hôte.
 const PROD_HOSTS = [
     'csbkarate.com',
-    'csbkarate.vercel.app'
+    'csbkarate.vercel.app',
+    'gestion.csbkarate.com'
 ];
 
 // --- Sélection de l'environnement selon le nom d'hôte ---
