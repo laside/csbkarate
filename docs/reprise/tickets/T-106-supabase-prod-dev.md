@@ -2,7 +2,7 @@
 
 | Champ | Valeur |
 |---|---|
-| Statut | À faire |
+| Statut | Fait (A/B/C/E) — 29/11/2026 : inscriptions fermées (test signUp → 422 ✅), backup JSON dans `D:\4-CSBKARATE\backups\prod-2026-11-29`, purge PROD via connecteur (reste 2 users, 0 seed, 1 famille, 2 adhérents, 1 dossier), 5 objets storage orphelins à supprimer via dashboard Storage, projet DEV créé (`jmvkfaiowhirkwijzpph`, env=dev, rebuild+seeds OK : 15 tables, 21 users, 20 adhérents), `ENVS.dev` rempli. Reste D (comptes nominatifs + suppression admin@csbk.com) après T-108 |
 | Lot | 1 — vitrine |
 | Type | 🤝 mixte (dashboards et exécution = 👤 ; script de purge = 🤖) |
 | Taille | M |
@@ -45,6 +45,6 @@ Le projet Supabase actuel contient le vrai contenu (actualités, galerie, images
 9. Mettre à jour `supabase/MIGRATIONS_LOG.md` (colonne DEV).
 
 ## Critères d'acceptation
-- [ ] En PROD, un `signUp` lancé depuis la console du navigateur renvoie une erreur « Signups not allowed ».
-- [ ] En PROD, `select count(*) from auth.users where email like '%@seed.test'` = 0, et le compte `admin@csbk.com` n'existe plus.
-- [ ] Le projet DEV est opérationnel, avec ses comptes de test.
+- [x] En PROD, un `signUp` renvoie « Signups not allowed ». ✅ 29/11 — 422 `signup_disabled` via API
+- [~] En PROD, `select count(*) from auth.users where email like '%@seed.test'` = 0 ✅ (purge faite). Le compte `admin@csbk.com` n'existe plus ⏳ étape D, après T-108 (comptes nominatifs)
+- [x] Le projet DEV est opérationnel, avec ses comptes de test. ✅ 29/11 — `csbkarate-dev` (`jmvkfaiowhirkwijzpph`), env=dev, 15 tables, admin@csbk.com + 20 seeds

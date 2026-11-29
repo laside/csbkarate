@@ -44,8 +44,8 @@ const ENVS = {
         key: 'sb_publishable_XdUwPKwx_RwEJXReduSuwA_o4vTYIM6'
     },
     dev: {
-        url: '__DEV_SUPABASE_URL__',
-        key: '__DEV_SUPABASE_PUBLISHABLE_KEY__'
+        url: 'https://jmvkfaiowhirkwijzpph.supabase.co',
+        key: 'sb_publishable_H6XHLQqscDYIRp8vVsh22A_Dy2Ef3eX'
     }
 };
 
