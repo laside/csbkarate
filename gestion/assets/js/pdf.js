@@ -53,7 +53,11 @@
         if (jsPdfPromise) return jsPdfPromise;
         jsPdfPromise = new Promise((resolve, reject) => {
             const s = document.createElement('script');
+            // T-109 : version épinglée 2.5.1 + SRI (empreinte sha384 calculée sur le
+            // fichier servi par cdnjs, identique à celle de jsDelivr).
             s.src = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+            s.integrity = 'sha384-JcnsjUPPylna1s1fvi1u12X5qjY5OL56iySh75FdtrwhO/SWXgMjoVqcKyIIWOLk';
+            s.crossOrigin = 'anonymous';
             s.onload = () => (global.jspdf && global.jspdf.jsPDF)
                 ? resolve(global.jspdf.jsPDF)
                 : reject(new Error('jsPDF indisponible après chargement.'));

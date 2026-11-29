@@ -16,8 +16,11 @@
         }
     </script>
     <script src="./assets/js/tailwind.js"></script>
-    <!-- Chart.js (CDN, déjà utilisé dans la charte) pour le radar comparatif -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Chart.js (CDN) pour le radar comparatif — T-109 : version épinglée 4.6.2 + SRI
+         (empreinte sha384 calculée sur le fichier servi par jsDelivr, croisée avec cdnjs) -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.2/dist/chart.umd.min.js"
+            integrity="sha384-wFIO1nJgUOP2XDesMi2Xqyej8+jLnzOfBrJbdvz7Pp+UI88xOiL08fKFupi2KqR0"
+            crossorigin="anonymous"></script>
     <!-- Injection header/footer + animations globales -->
     <script src="./assets/js/main.js" defer></script>
 
