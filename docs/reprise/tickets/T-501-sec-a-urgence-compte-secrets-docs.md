@@ -2,7 +2,7 @@
 
 | Champ | Valeur |
 |---|---|
-| Statut | En cours — sessions PROD révoquées le 2026-11-30 (0/0 vérifié) ; reste 👤 + rédaction docs |
+| Statut | En cours — sessions PROD révoquées 2026-11-30 ✔ (0/0) ; doc audit mergée (PR #59, tag v1.2) ; reste 👤 : Leaked Password Protection + min 10 (Auth PROD/DEV), 2e compte bureau, rédiger l'ancien mdp des docs |
 | Lot | 5 — sécurité post-audit V1 |
 | Type | 👤 humain (dashboard) + 🤖 (rédaction docs) |
 | Taille | S |

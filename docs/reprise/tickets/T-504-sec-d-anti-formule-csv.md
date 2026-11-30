@@ -2,7 +2,7 @@
 
 | Champ | Valeur |
 |---|---|
-| Statut | À faire |
+| Statut | Fait — 2026-11-30 (PR #58 mergée, tag v1.2) |
 | Lot | 5 — sécurité post-audit V1 |
 | Type | 🤖 agent |
 | Taille | S (< 2 h) |
