@@ -1,19 +1,53 @@
-<footer class="py-12 bg-white border-t border-csb-tatami mt-auto">
-    <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
-        <div class="text-center md:text-left flex items-center gap-4">
-            <img src="./logo-wadoryu.png" alt="Logo CSB" width="48" height="48" class="w-12 h-12 grayscale opacity-50" onerror="this.style.display='none'">
+<footer class="bg-csb-encre text-csb-washi mt-auto relative overflow-hidden">
+    <!-- Filigrane dojo (道) : rappel du motif des pages sombres -->
+    <span class="kanji-mark kanji-mark--light text-[22rem] -right-10 -bottom-24 hidden md:block" aria-hidden="true">道</span>
+
+    <div class="max-w-7xl mx-auto px-6 pt-16 pb-8 relative">
+        <div class="grid md:grid-cols-3 gap-12 md:gap-8 pb-12 border-b border-csb-washi/10">
+            <!-- Identité -->
             <div>
-                <p class="font-condensed uppercase tracking-widest font-bold text-lg text-csb-encre">CSB Karaté Brétigny</p>
-                <p class="text-sm text-gray-500 font-sans">© <script>document.write(new Date().getFullYear())</script> - Affilié à la FFK</p>
+                <a href="./index.html" class="flex items-center gap-3 group w-fit">
+                    <img src="./logo-wadoryu.png" alt="Logo CSB Karaté" width="44" height="44" class="w-11 h-11 object-contain opacity-90 group-hover:opacity-100 transition" onerror="this.style.display='none'">
+                    <span class="font-condensed text-xl font-bold tracking-widest uppercase">CSB <span class="text-csb-corail">Karaté</span></span>
+                </a>
+                <p class="text-sm text-csb-washi/60 font-sans mt-4 max-w-xs leading-relaxed">
+                    Club de karaté Wadō-Ryū et de self-défense féminine à Brétigny-sur-Orge. Association loi 1901, affiliée à la FFK.
+                </p>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="font-condensed uppercase tracking-widest text-sm" aria-label="Navigation de pied de page">
+                <p class="kicker !text-csb-washi/40 !text-[10px] mb-4 [&::before]:bg-csb-corail">Le club</p>
+                <ul class="space-y-2.5">
+                    <li><a href="./club.html" class="text-csb-washi/75 hover:text-csb-corail transition">Découvrir le club</a></li>
+                    <li><a href="./wadoryu.html" class="text-csb-washi/75 hover:text-csb-corail transition">Le Wado-Ryu</a></li>
+                    <li><a href="./grades.html" class="text-csb-washi/75 hover:text-csb-corail transition">Passage de grade</a></li>
+                    <li><a href="./galerie.html" class="text-csb-washi/75 hover:text-csb-corail transition">Galerie</a></li>
+                    <li><a href="./news.html" class="text-csb-washi/75 hover:text-csb-corail transition">Actualités &amp; News</a></li>
+                </ul>
+            </nav>
+
+            <!-- Contact -->
+            <div>
+                <p class="kicker !text-csb-washi/40 !text-[10px] mb-4 [&::before]:bg-csb-corail">Contact</p>
+                <ul class="space-y-3 font-sans text-sm text-csb-washi/75">
+                    <li>
+                        <a href="mailto:csbkarate@outlook.fr" class="hover:text-csb-corail transition break-all">csbkarate@outlook.fr</a>
+                    </li>
+                    <li>
+                        <a href="tel:0623525913" class="hover:text-csb-corail transition">06 23 52 59 13</a>
+                    </li>
+                    <li class="text-csb-washi/50">Gymnase Auguste Delaune<br>91220 Brétigny-sur-Orge</li>
+                </ul>
             </div>
         </div>
-        <div class="flex flex-col sm:flex-row items-center gap-2 sm:gap-6 text-sm font-sans text-gray-500">
-            <a href="mailto:csbkarate@outlook.fr" class="hover:text-csb-corail transition break-all">csbkarate@outlook.fr</a>
-            <a href="tel:0623525913" class="hover:text-csb-corail transition">06 23 52 59 13</a>
-        </div>
-        <div class="flex space-x-6 font-condensed text-sm uppercase tracking-widest text-csb-encre">
-            <a href="./mentions-legales.html" class="hover:text-csb-corail transition">Mentions Légales</a>
-            <a href="./index.html#infos" class="hover:text-csb-corail transition">Contact</a>
+
+        <div class="flex flex-col sm:flex-row justify-between items-center gap-3 pt-8 text-xs font-sans text-csb-washi/40">
+            <p>© <span id="footer-year">2026</span> CSB Karaté Brétigny — Tous droits réservés</p>
+            <div class="flex items-center gap-6 font-condensed uppercase tracking-widest">
+                <a href="./mentions-legales.html" class="hover:text-csb-corail transition">Mentions légales</a>
+                <a href="./index.html#infos" class="hover:text-csb-corail transition">Nous rejoindre</a>
+            </div>
         </div>
     </div>
 </footer>
