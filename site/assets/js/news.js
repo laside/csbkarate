@@ -46,25 +46,23 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         grid.innerHTML = newsData.map((news, index) => {
-            const borderColor = index % 2 === 0 ? 'border-t-csb-corail' : 'border-t-csb-dojo';
-            
             // Gestion de l'image optionnelle
             let imageHTML = '';
             if (news.image && news.image.trim() !== '') {
                 const imgUrl = news.image.startsWith('http') ? esc(news.image) : `./assets/photos/${esc(news.image)}`;
                 imageHTML = `
-                    <div class="h-48 w-full mb-4 rounded-lg overflow-hidden bg-csb-tatami">
+                    <div class="media-frame h-48 w-full mb-4">
                         <img src="${imgUrl}" alt="${esc(news.title)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.style.display='none'">
                     </div>
                 `;
             }
 
             return `
-                <article class="bento-card border-t-4 ${borderColor} flex flex-col group">
+                <article class="bento-card flex flex-col group">
                     <div class="flex-grow">
                         ${imageHTML}
                         <time class="font-condensed text-sm text-gray-500 uppercase tracking-widest mb-3 block">${esc(news.date)}</time>
-                        <span class="px-2 py-1 bg-csb-washi text-csb-dojo text-[10px] font-bold uppercase rounded mb-3 inline-block font-sans">${esc(news.category)}</span>
+                        <span class="px-2.5 py-1 bg-csb-washi text-csb-dojo text-[10px] font-bold uppercase tracking-wider rounded-full mb-3 inline-block font-sans">${esc(news.category)}</span>
                         <h3 class="font-condensed text-2xl uppercase tracking-wider text-csb-encre mb-4 group-hover:text-csb-corail transition">${esc(news.title)}</h3>
                         <p class="text-gray-600 font-sans text-sm leading-relaxed mb-6">${esc(news.excerpt)}</p>
                     </div>

@@ -1,75 +1,264 @@
 /* STREAMING_CHUNK:Importation des polices... */
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Barlow+Condensed:wght@400;600;700&family=Inter:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Barlow+Condensed:wght@400;600;700&family=Inter:wght@400;500;600&display=swap');
+
+/* ------------------------------------------------------------------
+   Design system vitrine — charte CSB (couleurs & polices inchangées)
+   Tokens : washi #FAF9F6 · encre #0D1B2A · dojo #1B263B ·
+            corail #E63946 · tatami #E0E1DD
+   ------------------------------------------------------------------ */
+:root {
+    --washi: #FAF9F6;
+    --encre: #0D1B2A;
+    --dojo: #1B263B;
+    --corail: #E63946;
+    --tatami: #E0E1DD;
+    --ease-out-soft: cubic-bezier(0.22, 0.61, 0.21, 1);
+}
 
 html {
-scroll-behavior: smooth;
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
 }
 
 body {
-background-color: #FAF9F6; /* Blanc Washi /
-color: #0D1B2A; / Bleu Encre */
+    background-color: var(--washi);
+    color: var(--encre);
+    -webkit-font-smoothing: antialiased;
 }
 
-/* STREAMING_CHUNK:Utilitaires typographiques et Bento... */
-.h1-style { font-family: 'Cormorant Garamond', serif; }
-.h2-style { font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: 0.05em; }
+::selection {
+    background: var(--corail);
+    color: #fff;
+}
 
+:focus-visible {
+    outline: 2px solid var(--corail);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+/* STREAMING_CHUNK:Typographie éditoriale... */
+/* Sur-titre « kicker » : Barlow Condensed, capitales, filet corail. */
+.kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: .75rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: .28em;
+    font-size: .8125rem;
+    font-weight: 600;
+    color: var(--corail);
+}
+.kicker::before {
+    content: '';
+    width: 2rem;
+    height: 1px;
+    background: var(--corail);
+    flex: 0 0 auto;
+}
+/* Variante centrée : filet de chaque côté. */
+.kicker--center::after {
+    content: '';
+    width: 2rem;
+    height: 1px;
+    background: var(--corail);
+    flex: 0 0 auto;
+}
+
+/* Titre display : Cormorant Garamond (H1), mot accentué en italique corail. */
+.display-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+}
+.display-em {
+    font-style: italic;
+    color: var(--corail);
+}
+
+/* Filigrane kanji : décor monumental, neutre pour la lecture. */
+.kanji-mark {
+    position: absolute;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    line-height: .8;
+    color: rgba(13, 27, 42, 0.04);
+    user-select: none;
+    pointer-events: none;
+    z-index: 0;
+}
+.kanji-mark--light {
+    color: rgba(250, 249, 246, 0.05);
+}
+
+/* STREAMING_CHUNK:Grille Bento et cartes... */
 .bento-grid {
-display: grid;
-grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-gap: 1.5rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
 }
 
+/* Carte : bord fine tatami, filet corail révélé au survol, ombre douce. */
 .bento-card {
-background: white;
-border: 1px solid #E0E1DD;
-border-radius: 12px;
-padding: 2rem;
-transition: all 0.3s ease;
+    position: relative;
+    background: #fff;
+    border: 1px solid var(--tatami);
+    border-radius: 1rem;
+    padding: 2rem;
+    transition: transform .35s var(--ease-out-soft),
+                box-shadow .35s var(--ease-out-soft),
+                border-color .35s var(--ease-out-soft);
 }
-
+.bento-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--corail);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .45s var(--ease-out-soft);
+    border-radius: 1rem 1rem 0 0;
+}
 .bento-card:hover {
-transform: translateY(-5px);
-box-shadow: 0 10px 25px rgba(13, 27, 42, 0.05);
-border-color: #E63946;
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px -20px rgba(13, 27, 42, .28);
+}
+.bento-card:hover::before {
+    transform: scaleX(1);
 }
 
-/* STREAMING_CHUNK:Animations et menus... */
+/* Photo : cadre dojo, zoom très discret au survol. */
+.media-frame {
+    position: relative;
+    overflow: hidden;
+    border-radius: 1rem;
+    background: var(--dojo);
+}
+.media-frame img {
+    transition: transform .6s var(--ease-out-soft), filter .6s var(--ease-out-soft);
+}
+.media-frame:hover img {
+    transform: scale(1.03);
+}
+
+/* STREAMING_CHUNK:Boutons... */
+/* Trois variantes cohérentes sur tout le site (remplace les pills ad hoc). */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .6rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    font-weight: 700;
+    font-size: .9375rem;
+    padding: .9rem 1.75rem;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    transition: transform .25s var(--ease-out-soft),
+                background-color .25s, color .25s, border-color .25s, box-shadow .25s;
+}
+.btn:active {
+    transform: translateY(1px);
+}
+.btn-solid {
+    background: var(--corail);
+    color: #fff;
+}
+.btn-solid:hover {
+    background: #cf2f3d;
+    box-shadow: 0 12px 24px -12px rgba(230, 57, 70, .55);
+    transform: translateY(-2px);
+}
+.btn-ghost {
+    background: transparent;
+    color: var(--encre);
+    border-color: var(--tatami);
+}
+.btn-ghost:hover {
+    border-color: var(--corail);
+    color: var(--corail);
+    transform: translateY(-2px);
+}
+/* Lien d'action : filet bas + flèche qui glisse. */
+.link-arrow {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: .14em;
+    font-weight: 700;
+    font-size: .875rem;
+    color: var(--encre);
+    padding-bottom: .2rem;
+    border-bottom: 1px solid var(--corail);
+    transition: color .25s, gap .25s var(--ease-out-soft);
+}
+.link-arrow:hover {
+    color: var(--corail);
+    gap: .9rem;
+}
+
+/* STREAMING_CHUNK:Navigation... */
 .nav-link {
-position: relative;
-transition: color 0.3s;
+    position: relative;
+    transition: color .3s;
 }
-
 .nav-link::after {
-content: '';
-position: absolute;
-bottom: -4px;
-left: 0;
-width: 0;
-height: 2px;
-background: #E63946;
-transition: width 0.3s;
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--corail);
+    transition: width .3s var(--ease-out-soft);
+}
+.nav-link:hover::after,
+.nav-link[aria-current="page"]::after {
+    width: 100%;
+}
+.nav-link[aria-current="page"] {
+    color: var(--corail);
 }
 
-.nav-link:hover::after {
-width: 100%;
+/* Panneau déroulant « Le club » : accessible au clavier (focus-within). */
+.drop-panel {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(6px);
+    transition: opacity .25s, transform .25s var(--ease-out-soft), visibility .25s;
+}
+.group:hover .drop-panel,
+.group:focus-within .drop-panel {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
 }
 
+/* STREAMING_CHUNK:Animations... */
 .fade-in {
-animation: fadeIn 0.8s ease-out forwards;
+    animation: fadeIn .8s var(--ease-out-soft) both;
 }
 
 @keyframes fadeIn {
-from { opacity: 0; transform: translateY(20px); }
-to { opacity: 1; transform: translateY(0); }
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
 .hide-scrollbar::-webkit-scrollbar {
-display: none;
+    display: none;
 }
 .hide-scrollbar {
--ms-overflow-style: none;
-scrollbar-width: none;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
 }
 
 /* STREAMING_CHUNK:Formulaires (module gestion / inscription)... */
@@ -77,66 +266,66 @@ scrollbar-width: none;
    ces helpers sont donc en CSS pur, mais respectent la charte. */
 
 .lbl {
-display: block;
-font-family: 'Barlow Condensed', sans-serif;
-text-transform: uppercase;
-letter-spacing: 0.05em;
-font-size: 0.875rem;
-color: #0D1B2A; /* encre */
-margin-bottom: 0.25rem;
+    display: block;
+    font-family: 'Barlow Condensed', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-size: 0.875rem;
+    color: #0D1B2A; /* encre */
+    margin-bottom: 0.25rem;
 }
 
 .inp {
-width: 100%;
-border: 1px solid #E0E1DD; /* tatami */
-border-radius: 0.5rem;
-padding: 0.7rem 0.75rem;
-font-family: 'Inter', sans-serif;
-background: #fff;
-color: #0D1B2A;
-transition: border-color 0.2s, box-shadow 0.2s;
+    width: 100%;
+    border: 1px solid #E0E1DD; /* tatami */
+    border-radius: 0.5rem;
+    padding: 0.7rem 0.75rem;
+    font-family: 'Inter', sans-serif;
+    background: #fff;
+    color: #0D1B2A;
+    transition: border-color 0.2s, box-shadow 0.2s;
 }
 .inp:focus {
-outline: none;
-border-color: #1B263B; /* dojo */
-box-shadow: 0 0 0 3px rgba(27, 38, 59, 0.12);
+    outline: none;
+    border-color: #1B263B; /* dojo */
+    box-shadow: 0 0 0 3px rgba(27, 38, 59, 0.12);
 }
 
 /* Ligne de consentement : case à cocher + libellé alignés en haut. */
 .consent {
-display: flex;
-align-items: flex-start;
-gap: 0.6rem;
-font-family: 'Inter', sans-serif;
-font-size: 0.9rem;
-line-height: 1.4;
-color: #0D1B2A;
-cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    color: #0D1B2A;
+    cursor: pointer;
 }
 
 .chk {
-flex: 0 0 auto;
-width: 1.15rem;
-height: 1.15rem;
-margin-top: 0.1rem;
-accent-color: #E63946; /* corail */
-cursor: pointer;
+    flex: 0 0 auto;
+    width: 1.15rem;
+    height: 1.15rem;
+    margin-top: 0.1rem;
+    accent-color: #E63946; /* corail */
+    cursor: pointer;
 }
 
 /* Stepper : état de la pastille d'étape (piloté par inscription.js). */
 .step-bubble {
-border-color: #E0E1DD;
-color: #9aa1ab;
-background: #fff;
+    border-color: #E0E1DD;
+    color: #9aa1ab;
+    background: #fff;
 }
 .step-item.is-active .step-bubble {
-border-color: #E63946;
-color: #E63946;
+    border-color: #E63946;
+    color: #E63946;
 }
 .step-item.is-done .step-bubble {
-border-color: #1B263B;
-background: #1B263B;
-color: #fff;
+    border-color: #1B263B;
+    background: #1B263B;
+    color: #fff;
 }
 
 /* STREAMING_CHUNK:Cartes à retournement (disciplines)... */
@@ -145,51 +334,61 @@ color: #fff;
    partagent la même cellule (grid-area 1/1), la carte prend automatiquement
    la hauteur de la face la plus grande — aucune hauteur codée en dur. */
 .flip-card {
-perspective: 1200px;
-cursor: pointer;
+    perspective: 1200px;
+    cursor: pointer;
+    transition: transform .35s var(--ease-out-soft);
+}
+.flip-card:hover {
+    transform: translateY(-4px);
 }
 
-/* Pas de mouvement au survol (ni lift, ni autre transform) : le seul
-   mouvement attendu est la rotation déclenchée par le clic, ci-dessous. */
-
 .flip-card:focus-visible {
-outline: 2px solid #E63946; /* Corail */
-outline-offset: 4px;
-border-radius: 12px;
+    outline: 2px solid #E63946; /* Corail */
+    outline-offset: 4px;
+    border-radius: 12px;
 }
 
 .flip-card-inner {
-display: grid;
-height: 100%;
-transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
-transform-style: preserve-3d;
--webkit-transform-style: preserve-3d;
+    display: grid;
+    height: 100%;
+    transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+    transform-style: preserve-3d;
+    -webkit-transform-style: preserve-3d;
 }
 
 .flip-card.is-flipped .flip-card-inner {
-transform: rotateY(180deg);
+    transform: rotateY(180deg);
 }
 
 .flip-card-front,
 .flip-card-back {
-grid-area: 1 / 1; /* empilement : même cellule de grille */
--webkit-backface-visibility: hidden;
-backface-visibility: hidden;
+    grid-area: 1 / 1; /* empilement : même cellule de grille */
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
 }
 
 .flip-card-back {
-transform: rotateY(180deg);
+    transform: rotateY(180deg);
 }
 
 /* Le lift est géré au niveau de .flip-card : on neutralise celui du bento
    sur chaque face, sinon il casserait le rendu 3D pendant la rotation. */
 .flip-card .bento-card:hover {
-transform: none;
+    transform: none;
+    box-shadow: none;
 }
 
+/* STREAMING_CHUNK:Respect du mouvement réduit... */
 @media (prefers-reduced-motion: reduce) {
-.flip-card,
-.flip-card-inner {
-transition: none;
-}
+    html { scroll-behavior: auto; }
+    .fade-in { animation: none; }
+    .bento-card,
+    .bento-card::before,
+    .flip-card,
+    .flip-card-inner,
+    .media-frame img,
+    .btn,
+    .link-arrow {
+        transition: none;
+    }
 }

@@ -29,8 +29,23 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
     // On lance le chargement des deux composants
-    loadComponent("header-placeholder", "./components/header.html", initMobileMenu);
-    loadComponent("footer-placeholder", "./components/footer.html");
+    loadComponent("header-placeholder", "./components/header.html", () => {
+        initMobileMenu();
+        markCurrentPage();
+    });
+    loadComponent("footer-placeholder", "./components/footer.html", () => {
+        // Les <script> injectés ne s'exécutent pas : l'année du footer est posée ici.
+        const year = document.getElementById('footer-year');
+        if (year) year.textContent = String(new Date().getFullYear());
+    });
+
+    // Marque le lien de navigation pointant vers la page courante (état actif).
+    function markCurrentPage() {
+        const page = location.pathname.split('/').pop() || 'index.html';
+        document.querySelectorAll('header nav a[href="./' + page + '"], header nav a[href="./' + page + '#accueil"]').forEach(link => {
+            link.setAttribute('aria-current', 'page');
+        });
+    }
 
     // Gestion du menu hamburger (mobile / tablette).
     function initMobileMenu() {
