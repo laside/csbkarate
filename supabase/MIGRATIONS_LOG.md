@@ -32,6 +32,7 @@ Créé le 2026-11-23 (T-004, partie 🤖). **Relevé PROD fait le 2026-11-24** e
 | 0019 | 2026-11-29 | ≤ 2026-07-01 (constaté 2026-11-24) | équipe projet (historique) | RPC `ensure_profile()` (fonction présente) + policy INSERT `profiles` |
 | 0020 | 2026-11-29 | ≤ 2026-07-01 (constaté 2026-11-24) | équipe projet (historique) | Espace Famille : `statut_validation` présent sur `adherents` |
 | 0021 | 2026-11-29 | 2026-11-23 | propriétaire | Écriture CMS + buckets `news`/`galerie` réservée au bureau (T-101, faille C2) — vérifié 2026-11-24 : toutes les policies d'écriture passent par `is_bureau()` |
+| 0029 | 2026-11-30 | 2026-11-30 | agent Vibe (autorisé par le propriétaire) | T-502 (audit sécurité) : CHECK `grades.couleur_hex` #RRGGBB + policies Storage `galerie` limitées aux préfixes autorisés. Scénarios testés DEV+PROD (transactions annulées) : couleur invalide et `../../news/x.webp` REFUSÉS, préfixe autorisé et hex valide ACCEPTÉS |
 
 ## Opérations de contenu (hors migrations)
 
