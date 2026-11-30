@@ -2033,6 +2033,40 @@ where s.statut in ('Validé', 'En attente justificatifs');
 commit;
 
 -- =============================================================
+-- =============================================================
+-- 0029 — Contraintes contenu vitrine (T-502, audit sécurité 2026-11-30)
+-- =============================================================
+update public.grades set couleur_hex = '#E63946' where couleur_hex !~ '^#[0-9a-fA-F]{6}
+--
+--   delete from auth.users where email like '%@seed.test';
+--
+-- =============================================================
+
+-- #############################################################################
+-- ##  FIN — base reconstruite + comptes de test prets.  #######################
+-- #############################################################################
+;
+alter table public.grades drop constraint if exists grades_couleur_hex_format;
+alter table public.grades add constraint grades_couleur_hex_format check (couleur_hex ~ '^#[0-9a-fA-F]{6}
+--
+--   delete from auth.users where email like '%@seed.test';
+--
+-- =============================================================
+
+-- #############################################################################
+-- ##  FIN — base reconstruite + comptes de test prets.  #######################
+-- #############################################################################
+);
+
+drop policy if exists "galerie_insert_auth" on storage.objects;
+create policy "galerie_insert_auth" on storage.objects for insert to authenticated
+    with check (bucket_id = 'galerie' and public.is_bureau() and name ~ '^(le club|competitions|entrainements|stages/[a-z0-9-]+)/');
+drop policy if exists "galerie_update_auth" on storage.objects;
+create policy "galerie_update_auth" on storage.objects for update to authenticated
+    using (bucket_id = 'galerie' and public.is_bureau() and name ~ '^(le club|competitions|entrainements|stages/[a-z0-9-]+)/')
+    with check (bucket_id = 'galerie' and public.is_bureau() and name ~ '^(le club|competitions|entrainements|stages/[a-z0-9-]+)/');
+
+-- =============================================================
 -- NETTOYAGE (à exécuter pour tout supprimer — cascade complète) :
 --
 --   delete from auth.users where email like '%@seed.test';

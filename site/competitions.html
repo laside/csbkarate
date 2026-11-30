@@ -324,14 +324,14 @@
                         `).join('');
 
                         const carouselControls = images.length > 1 ? `
-                            <button onclick="scrollCarousel('carousel-${comp.id}', -1)" class="absolute left-2 top-1/2 -translate-y-1/2 bg-white/90 text-csb-encre w-8 h-8 flex items-center justify-center rounded-full shadow-lg hover:bg-white z-10 opacity-0 group-hover:opacity-100 transition-opacity focus:outline-none">◀</button>
-                            <button onclick="scrollCarousel('carousel-${comp.id}', 1)" class="absolute right-2 top-1/2 -translate-y-1/2 bg-white/90 text-csb-encre w-8 h-8 flex items-center justify-center rounded-full shadow-lg hover:bg-white z-10 opacity-0 group-hover:opacity-100 transition-opacity focus:outline-none">▶</button>
+                            <button onclick="scrollCarousel('carousel-${esc(comp.id)}', -1)" class="absolute left-2 top-1/2 -translate-y-1/2 bg-white/90 text-csb-encre w-8 h-8 flex items-center justify-center rounded-full shadow-lg hover:bg-white z-10 opacity-0 group-hover:opacity-100 transition-opacity focus:outline-none">◀</button>
+                            <button onclick="scrollCarousel('carousel-${esc(comp.id)}', 1)" class="absolute right-2 top-1/2 -translate-y-1/2 bg-white/90 text-csb-encre w-8 h-8 flex items-center justify-center rounded-full shadow-lg hover:bg-white z-10 opacity-0 group-hover:opacity-100 transition-opacity focus:outline-none">▶</button>
                         ` : '';
 
                         const carouselHTML = `
                             <div class="w-full md:w-1/2 relative mt-6 md:mt-0 ${carouselSpacing}">
                                 <div class="relative rounded-xl overflow-hidden group shadow-lg border border-csb-tatami">
-                                    <div id="carousel-${comp.id}" class="flex overflow-x-auto snap-x snap-mandatory no-scrollbar w-full h-full scroll-smooth">
+                                    <div id="carousel-${esc(comp.id)}" class="flex overflow-x-auto snap-x snap-mandatory no-scrollbar w-full h-full scroll-smooth">
                                         ${carouselInner}
                                     </div>
                                     ${carouselControls}

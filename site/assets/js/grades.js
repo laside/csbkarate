@@ -48,9 +48,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const esc = (str) => String(str ?? '').replace(/[&<>"']/g, c =>
         ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+    // T-502 (AUD-11) : une couleur de ceinture est toujours un hex valide (#RRGGBB), jamais du CSS injecté.
+    const HEX_RE = /^#[0-9a-fA-F]{6}$/;
+    const safeHex = (v) => HEX_RE.test(v || '') ? v : '#E63946';
+
     // Pastille couleur réelle de la ceinture (le seul élément hors charte, piloté par les données).
     function beltSwatch(hex) {
-        return `<span class="block w-9 h-9 rounded-lg border border-black/15 shadow-inner shrink-0" style="background:${esc(hex)}"></span>`;
+        return `<span class="block w-9 h-9 rounded-lg border border-black/15 shadow-inner shrink-0" style="background:${esc(safeHex(hex))}"></span>`;
     }
 
     // Bloc technique « titre + liste » réutilisable. emptyText affiché si la liste est vide.
@@ -103,7 +107,7 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
         kyuGrid.innerHTML = list.map(g => `
-            <article class="bento-card flex flex-col group" style="border-left:6px solid ${esc(g.couleurHex)}">
+            <article class="bento-card flex flex-col group" style="border-left:6px solid ${esc(safeHex(g.couleurHex))}">
                 <header class="flex items-center gap-3 mb-4 pb-4 border-b border-csb-tatami">
                     ${beltSwatch(g.couleurHex)}
                     <div>
@@ -127,7 +131,7 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
         danGrid.innerHTML = list.map(g => `
-            <article class="bento-card flex flex-col group bg-white" style="border-left:6px solid ${esc(g.couleurHex)}">
+            <article class="bento-card flex flex-col group bg-white" style="border-left:6px solid ${esc(safeHex(g.couleurHex))}">
                 <header class="flex items-center gap-3 mb-4 pb-4 border-b border-csb-tatami">
                     ${beltSwatch(g.couleurHex)}
                     <div>
@@ -291,7 +295,7 @@ document.addEventListener('DOMContentLoaded', () => {
         adminGradeList.innerHTML = gradesData.grades.map(g => `
             <div class="bg-white p-4 rounded-xl border border-csb-tatami flex justify-between items-center gap-4 ${g.hidden ? 'opacity-50' : ''}">
                 <div class="flex items-center gap-3 flex-grow min-w-0">
-                    <span class="block w-6 h-6 rounded border border-black/15 shrink-0" style="background:${esc(g.couleurHex)}"></span>
+                    <span class="block w-6 h-6 rounded border border-black/15 shrink-0" style="background:${esc(safeHex(g.couleurHex))}"></span>
                     <div class="min-w-0">
                         <span class="text-[10px] font-bold uppercase tracking-wider text-gray-500">${g.type === 'dan' ? 'Dan' : 'Kyu'}${g.hidden ? ' · masqué' : ''}</span>
                         <h4 class="font-bold text-csb-dojo truncate">${esc(g.grade)} <span class="font-normal text-gray-500 text-sm">— ${esc(g.ceinture)}</span></h4>
