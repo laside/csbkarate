@@ -15,20 +15,19 @@
     'use strict';
 
     // -------------------------------------------------------------
-    // Identité légale du club — À COMPLÉTER par le bureau.
+    // Identité légale du club.
     // -------------------------------------------------------------
     // Centralisée ici (un seul endroit) car réutilisée par les deux documents.
-    // Les valeurs « [À REMPLIR] » doivent être renseignées avant toute émission
-    // de facture réelle (obligations légales : émetteur identifiable).
     const CLUB = {
         nom:        'CSB Karaté Brétigny',
         statut:     'Association loi 1901',
-        adresse:    '[À REMPLIR — adresse]',
-        codePostal: '[CP]',
+        adresse:    '44 rue de la Mairie',
+        codePostal: '91220',
         ville:      'Brétigny-sur-Orge',
-        email:      '[À REMPLIR — email]',
-        telephone:  '[À REMPLIR — téléphone]',
-        siret:      '',  // facultatif (laisser vide si l'association n'en a pas)
+        email:      'csbkarate@outlook.fr',
+        telephone:  '06 23 52 59 13',
+        siret:      '411 079 809 00025',
+        rna:        'W913003292',
         // Mention TVA : la plupart des associations sportives ne sont pas
         // assujetties (franchise en base). Adapter si la situation diffère.
         mentionTva: 'TVA non applicable, art. 293 B du CGI'
@@ -100,7 +99,7 @@
             CLUB.statut,
             `${CLUB.adresse}, ${CLUB.codePostal} ${CLUB.ville}`,
             [CLUB.email, CLUB.telephone].filter(Boolean).join(' · '),
-            CLUB.siret ? `SIRET ${CLUB.siret}` : ''
+            [CLUB.siret && `SIRET ${CLUB.siret}`, CLUB.rna && `RNA ${CLUB.rna}`].filter(Boolean).join(' · ')
         ].filter(Boolean);
         doc.text(lignes, M, 28);
 
