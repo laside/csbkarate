@@ -56,7 +56,12 @@ Ne jamais choisir un numéro soi-même : prendre celui que le ticket indique.
 | 0025 | T-305 — remises configurables par saison |
 | 0026 | T-209 — purge RGPD |
 | 0027 | T-407 — colonne `adherents.qualification` |
-| 0028+ | à attribuer par l'intégrateur |
+| 0028 | T-505 — hardening : REVOKE EXECUTE fonctions + email `profiles` contraint |
+| 0029 | T-502 — contraintes contenu vitrine (CHECK `couleur_hex`, préfixes Storage `galerie`) |
+| 0030 | T-510 — limites MIME/taille buckets `news`/`galerie` (+ rappel `dossiers`) |
+| 0031 | T-511 — table `notify_log` (rate-limit Edge Function `notify`) |
+
+| 0032+ | à attribuer par l'intégrateur |
 
 ---
 

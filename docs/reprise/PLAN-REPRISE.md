@@ -78,9 +78,9 @@ Une étape de CI vérifie qu'ils restent identiques (cf. T-103). C'est assumé :
 | ADR-3 | **Inscriptions publiques fermées en V1** : l'option Supabase « Allow new users to sign up » est désactivée, et on garde le dossier papier et le contact | ✅ Recommandé (supprime toute la surface d'attaque « compte inconnu ») | Propriétaire |
 | ADR-4 | Projet actuel = **PROD**, nouveau projet = **DEV** | ✅ Recommandé | Propriétaire |
 | ADR-5 | **Comptes bureau nominatifs** : on supprime le compte partagé `admin@csbk.com`, et le login CMS demande email et mot de passe | ✅ Recommandé | Propriétaire |
-| ADR-6 | Dépôt GitHub **public** (décidé 24/11 — Vercel Hobby + simplicité ; le privé n'aurait pas dispensé de changer le mot de passe de toute façon) | ✅ Décidé : **public**. Compensations : mdp `admin@csbk.com` rotated (T-001 ✅), secret scanning + push protection + ruleset `main` (T-003), purge de l'historique à étudier | Propriétaire |
+| ADR-6 | Dépôt GitHub **public** (décidé 24/11 — Vercel Hobby + simplicité ; le privé n'aurait pas dispensé de changer le mot de passe de toute façon) | ✅ Décidé : **public**, confirmé le 30/11/2026 (contrainte Vercel free). Compensations : mdp `admin@csbk.com` rotated (T-001 ✅), secret scanning + push protection + ruleset `main` (T-003), sessions PROD révoquées le 30/11 ✅, purge de l'historique + données perso du dépôt → **T-509** | Propriétaire |
 | ADR-7 | Modèle de dossier : **un dossier par famille et par saison**, recalculé à chaque ajout (F3) | ⏳ Ouvert (lot 3) | Propriétaire + bureau |
-| ADR-8 | En-têtes de sécurité HTTP (CSP…) : il faut un `vercel.json`, sinon on se contente de `<meta>` | ⏳ Ouvert (lot 3, optionnel) | Propriétaire |
+| ADR-8 | En-têtes de sécurité HTTP (CSP…) : il faut un `vercel.json`, sinon on se contente de `<meta>` | ✅ Tranché le 30/11/2026 : **pas de `vercel.json`** → CSP en `<meta http-equiv>` sur les 12 pages, Report-Only d'abord sur preview puis enforcement → **T-512** (les vrais en-têtes HTTP restent hors scope) | Propriétaire |
 
 ---
 
@@ -158,6 +158,27 @@ L'ordre compte. **T-103 (scission) se fait seul**, avec gel des autres branches,
 | [T-407](tickets/T-407-grades-qualifications-bureau.md) | Grades & qualifications des membres du bureau (retours 20/07, 21/07, 17/08) | 🤖 | S | T-201 | 
 
 > Analyse détaillée des 15 retours (26/06 → 17/08/2026) : [ANALYSE-RETOURS.md](ANALYSE-RETOURS.md).
+
+### Lot 5 — Sécurité post-audit V1 (audit complet du 30/11/2026)
+
+Rapport : [AUDIT-SECURITE-2026-11-30.md](AUDIT-SECURITE-2026-11-30.md) · décisions actées : [AUDIT-SECURITE-DECISIONS-2026-11-30.md](AUDIT-SECURITE-DECISIONS-2026-11-30.md) (dépôt public confirmé, sessions PROD révoquées ✔, ADR-8 = CSP meta, sign-up OFF confirmé).
+
+| Ticket | Titre | Type | Taille | Dépend de |
+|---|---|---|---|---|
+| [T-501](tickets/T-501-sec-a-urgence-compte-secrets-docs.md) | SEC-A urgence compte & secrets docs (sessions PROD révoquées 30/11 ✔ ; leaked-password + min 10, 2e compte bureau 👤) | 👤+🤖 | S | — |
+| [T-502](tickets/T-502-sec-b-xss-assainissement-vitrine.md) | SEC-B XSS galerie + assainissement vitrine (migration 0029) | 🤖 👤PROD | M | — |
+| [T-503](tickets/T-503-sec-c-session-erreurs-mdp-front.md) | SEC-C sessionStorage + erreurs génériques + mdp front | 🤖 | S | T-501 |
+| [T-504](tickets/T-504-sec-d-anti-formule-csv.md) | SEC-D anti-injection formules CSV | 🤖 | S | — |
+| [T-505](tickets/T-505-sec-e-hardening-sql.md) | SEC-E hardening SQL : REVOKE EXECUTE + email profiles (migration 0028) | 🤖 👤PROD | S | — |
+| [T-506](tickets/T-506-sec-f-vendor-cdn-sri.md) | SEC-F vendoriser supabase-js + SRI + épingler les derniers CDN | 🤖 | M | T-512 |
+| [T-507](tickets/T-507-sec-g-ci-hygiene-depot.md) | SEC-G hardening CI + hygiène dépôt (FTP, .gitignore, .vscode) | 🤖+👤 | M | T-506 |
+| [T-508](tickets/T-508-sec-h-garde-fous-sql.md) | SEC-H garde-fous scripts SQL (BEGIN/COMMIT, ops/) | 🤖 | S | — |
+| [T-509](tickets/T-509-sec-i-conformite-rgpd.md) | SEC-I conformité RGPD (données perso du dépôt public, registre, backup chiffré) | 👤+🤖 | L | T-501, T-111 |
+| [T-510](tickets/T-510-complement-t-207-buckets-publics.md) | Complément T-207 : limites buckets publics `news`/`galerie` + validation client (migration 0030) | 🤖 👤PROD | S | T-207 |
+| [T-511](tickets/T-511-complement-t-208-rate-limit-notify.md) | Complément T-208 : rate-limit + sujet assaini `notify` (migration 0031) | 🤝 | S | T-208 |
+| [T-512](tickets/T-512-complement-t-307-csp-meta.md) | Complément T-307 : CSP en `<meta>` (ADR-8 tranché) | 🤖 | M | T-506, T-502 |
+
+**Règle maintenue :** T-403 (réouverture des inscriptions) reste bloquée tant que T-201 + T-202 + T-207 (+T-510) + T-206 ne sont pas livrés **et exécutés en PROD**.
 
 ---
 
