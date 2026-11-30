@@ -116,7 +116,7 @@
                     if (errProfil) throw errProfil;
                     if (!profil || profil.role !== 'bureau') {
                         await global.sb.auth.signOut();
-                        throw new Error('Ce compte n’a pas les droits d’édition.');
+                        throw new Error('Identifiants invalides ou compte non autorisé.');
                     }
 
                     el.password.value = '';
@@ -125,7 +125,8 @@
                     if (typeof hooks.onUnlock === 'function') hooks.onUnlock();
                 } catch (err) {
                     console.error(err);
-                    showLoginError(el, (err && err.message) ? err.message : 'Connexion refusée.');
+                    // AUD-08 : message unique, err.message de Supabase jamais affiché (énumération de comptes)
+                    showLoginError(el, 'Identifiants invalides ou compte non autorisé.');
                 } finally {
                     el.login.disabled = false;
                 }

@@ -77,7 +77,15 @@ if (CSB_ENV === 'dev' && (ENVS.dev.url.startsWith('__') || ENVS.dev.key.startsWi
     console.warn('[CSB] Base DEV non configurée : connexion à la PROD');
 }
 // --- Client partagé ---
-const client = createClient(envConfig.url, envConfig.key);
+// T-503 (AUD-05) : session en sessionStorage — un XSS ne peut plus lire le token hors de l'onglet courant.
+const client = createClient(envConfig.url, envConfig.key, {
+    auth: {
+        storage: window.sessionStorage,
+        persistSession: true,
+        autoRefreshToken: true,
+        detectSessionInUrl: true
+    }
+});
 
 // Exposition globale pour les scripts classiques (store.js, admin.js).
 window.sb = client;

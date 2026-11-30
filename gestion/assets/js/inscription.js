@@ -373,7 +373,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!get('nomReferent')) return 'Indiquez le nom du référent.';
             const email = get('email');
             if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return 'Email invalide.';
-            if (get('password').length < 6) return 'Le mot de passe doit faire au moins 6 caractères.';
+            if (get('password').length < 10) return 'Le mot de passe doit faire au moins 10 caractères.';
             if (get('password') !== get('password2')) return 'Les deux mots de passe ne correspondent pas.';
             if (!get('telephone')) return 'Indiquez un téléphone d\'urgence.';
             return null;
@@ -589,9 +589,9 @@ document.addEventListener('DOMContentLoaded', () => {
     // Messages d'erreur Auth plus clairs en français.
     function traduireAuthErreur(msg) {
         if (/already registered|already been registered|exists/i.test(msg)) {
-            return 'Un compte existe déjà avec cet email. Connectez-vous depuis votre espace pour ajouter des adhérents.';
+            return 'Création du compte impossible. Si cet email est déjà inscrit, utilisez « Mot de passe oublié » depuis votre espace.';
         }
-        if (/password/i.test(msg)) return 'Mot de passe trop faible (6 caractères minimum).';
+        if (/password/i.test(msg)) return 'Mot de passe trop faible (10 caractères minimum).';
         return msg;
     }
 
