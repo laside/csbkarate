@@ -407,7 +407,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 a.familles?.nom_referent || '',
                 statutOf(a) || ''
             ].map(v => {
-                const s = String(v).replace(/"/g, '""');
+                let s = String(v).replace(/"/g, '""');
+                // Anti-formule Excel/LibreOffice (AUD-09) : neutralise = + - @ tab CR en debut de cellule
+                const c0 = s.charAt(0); const cc0 = c0.charCodeAt(0);
+                if (c0 === '=' || c0 === '+' || c0 === '-' || c0 === '@' || cc0 === 9 || cc0 === 13) s = "'" + s;
                 return /[;\n"]/.test(s) ? `"${s}"` : s;
             });
             csvRows.push(row.join(';'));
