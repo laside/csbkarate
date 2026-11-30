@@ -68,6 +68,12 @@ document.addEventListener('DOMContentLoaded', () => {
     Store.loadCollection('galerie')
         .then(data => {
             if (data && data.sections) galleryData = data;
+            // Onglet par défaut : la section la plus fournie (ex. « Le Club » peut être vide).
+            const poids = (s) => s === 'stages'
+                ? (galleryData.sections.stages || []).reduce((n, st) => n + (st.photos || []).length, 0)
+                : (galleryData.sections[s] || []).length;
+            activeSection = ['club', 'competitions', 'entrainement', 'stages']
+                .reduce((best, s) => (poids(s) > poids(best) ? s : best), 'club');
             renderTabs();
             renderSection(activeSection);
         })
@@ -315,7 +321,7 @@ document.addEventListener('DOMContentLoaded', () => {
             return `
             <div class="flex justify-between items-center gap-3 bg-white border border-csb-tatami rounded px-3 py-2">
                 <span class="text-sm text-csb-dojo truncate" title="${esc(f)}">${esc(displayName)}</span>
-                <button type="button" class="btn-del-photo px-2 py-1 bg-red-100 text-csb-corail rounded hover:bg-csb-corail hover:text-white transition text-xs" data-index="${i}">Suppr.</button>
+                <button type="button" class="btn-del-photo px-2 py-1 bg-csb-washi text-csb-corail border border-csb-tatami rounded hover:bg-csb-corail hover:text-white transition text-xs" data-index="${i}">Suppr.</button>
             </div>`;
         }).join('');
 
@@ -355,7 +361,7 @@ document.addEventListener('DOMContentLoaded', () => {
             btnAddPhoto.textContent = "Envoi...";
             if (uploadStatus) {
                 uploadStatus.classList.remove('hidden');
-                uploadStatus.classList.remove('text-green-600');
+                uploadStatus.classList.remove('text-csb-dojo');
                 uploadStatus.classList.add('text-csb-corail');
                 uploadStatus.textContent = "Téléchargement en cours...";
             }
@@ -380,7 +386,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 inputPhotoFiles.value = '';
                 if (uploadStatus) {
                     uploadStatus.textContent = "Images ajoutées avec succès ! N'oubliez pas d'Enregistrer en ligne.";
-                    uploadStatus.classList.replace('text-csb-corail', 'text-green-600');
+                    uploadStatus.classList.replace('text-csb-corail', 'text-csb-dojo');
                 }
                 renderAdminPhotoList();
             } catch (err) {
@@ -422,7 +428,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <span class="text-sm font-bold text-csb-dojo">${esc(s.nom)}</span>
                     <span class="block text-[10px] text-gray-500">${esc(s.dossier)} · ${(s.photos || []).length} photo(s)</span>
                 </div>
-                <button type="button" class="btn-del-stage px-2 py-1 bg-red-100 text-csb-corail rounded hover:bg-csb-corail hover:text-white transition text-xs" data-index="${i}">Suppr.</button>
+                <button type="button" class="btn-del-stage px-2 py-1 bg-csb-washi text-csb-corail border border-csb-tatami rounded hover:bg-csb-corail hover:text-white transition text-xs" data-index="${i}">Suppr.</button>
             </div>`).join('');
 
         adminStageList.querySelectorAll('.btn-del-stage').forEach(btn => {

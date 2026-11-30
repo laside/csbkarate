@@ -300,7 +300,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div class="flex gap-2 shrink-0">
                     <button class="btn-edit px-3 py-1 bg-gray-100 text-gray-600 rounded hover:bg-csb-dojo hover:text-white transition text-sm" data-id="${g.id}">Éditer</button>
                     <button class="btn-toggle px-3 py-1 bg-gray-100 text-gray-600 rounded hover:bg-csb-dojo hover:text-white transition text-sm" data-id="${g.id}">${g.hidden ? 'Afficher' : 'Masquer'}</button>
-                    <button class="btn-delete px-3 py-1 bg-red-100 text-csb-corail rounded hover:bg-csb-corail hover:text-white transition text-sm" data-id="${g.id}">Suppr.</button>
+                    <button class="btn-delete px-3 py-1 bg-csb-washi text-csb-corail border border-csb-tatami rounded hover:bg-csb-corail hover:text-white transition text-sm" data-id="${g.id}">Suppr.</button>
                 </div>
             </div>
         `).join('');
