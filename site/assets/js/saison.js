@@ -74,8 +74,8 @@ document.addEventListener('DOMContentLoaded', () => {
             const active = isActive(saison.date_fin);
             statut.textContent = active ? 'Saison active' : 'Saison terminée';
             statut.className = active
-                ? 'px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-bold uppercase font-sans'
-                : 'px-3 py-1 bg-gray-200 text-gray-500 rounded-full text-xs font-bold uppercase font-sans';
+                ? 'px-3 py-1 bg-csb-corail text-white rounded-full text-xs font-bold uppercase font-sans'
+                : 'px-3 py-1 bg-csb-tatami text-csb-encre rounded-full text-xs font-bold uppercase font-sans';
         }
 
         // Horaires (un bloc par cours).
