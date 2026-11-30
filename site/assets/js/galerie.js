@@ -92,8 +92,13 @@ document.addEventListener('DOMContentLoaded', () => {
         ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
     // Construit le chemin d'une photo (gère l'espace de "le club" via encodeURI).
+    // T-502 (AUD-05) : seules les URL publiques https du bucket `galerie` (domaine supabase.co)
+    // sont acceptées telles quelles ; toute autre chaîne commençant par http est traitée comme
+    // un chemin relatif du bucket, et le rendu échappe de toute façon (esc(src) dans tileHTML).
+    const STORAGE_GALERIE_RE = /^https:\/\/[a-z0-9-]+\.supabase\.co\/storage\/v1\/object\/public\/galerie\/[^"'<>\\]+$/i;
+
     function photoSrc(section, filename, stageDossier) {
-        if (filename.startsWith('http://') || filename.startsWith('https://')) return filename;
+        if (STORAGE_GALERIE_RE.test(filename)) return filename;
         const path = (section === 'stages')
             ? `${BASE}/stages/${stageDossier}/${filename}`
             : `${BASE}/${SECTION_FOLDERS[section]}/${filename}`;
@@ -150,7 +155,7 @@ document.addEventListener('DOMContentLoaded', () => {
         return `
             <button type="button" class="gallery-tile group block aspect-square overflow-hidden rounded-xl bg-csb-tatami border border-csb-tatami hover:border-csb-corail transition"
                     data-group="${groupId}" data-index="${index}">
-                <img src="${src}" alt="${esc(caption)}" loading="lazy"
+                <img src="${esc(src)}" alt="${esc(caption)}" loading="lazy"
                      class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
                      onerror="this.parentElement.classList.add('hidden')">
             </button>`;
@@ -354,7 +359,9 @@ document.addEventListener('DOMContentLoaded', () => {
             if (section === 'stages') {
                 const stageId = parseInt(selectStage.value);
                 const stage = galleryData.sections.stages[stageId];
-                if (stage && stage.dossier) folderPath = `stages/${stage.dossier}`;
+                // T-502 (AUD-11) : dossier de stage assaini (pas de / \ .. ni espace) avant le chemin Storage
+                const safeDossier = String(stage.dossier || '').toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60);
+                if (stage && safeDossier) folderPath = `stages/${safeDossier}`;
             }
 
             btnAddPhoto.disabled = true;
