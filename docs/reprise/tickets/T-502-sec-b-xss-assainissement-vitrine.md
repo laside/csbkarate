@@ -2,7 +2,7 @@
 
 | Champ | Valeur |
 |---|---|
-| Statut | À faire |
+| Statut | Fait — 2026-11-30 (PR #60 mergée, tag v1.2) ; migration 0029 exécutée DEV + PROD, scénarios RLS testés |
 | Lot | 5 — sécurité post-audit V1 |
 | Type | 🤖 agent (migration exécutée par 👤 en PROD) |
 | Taille | M |

@@ -2,7 +2,7 @@
 
 | Champ | Valeur |
 |---|---|
-| Statut | À faire |
+| Statut | Fait (front) — 2026-11-30 (PR #61 mergée, tag v1.2) ; reste 👤 : min length 10 + Leaked Password Protection dans Auth PROD/DEV (T-501) |
 | Lot | 5 — sécurité post-audit V1 |
 | Type | 🤖 agent (partie 👤 settings Auth dans T-501) |
 | Taille | S |

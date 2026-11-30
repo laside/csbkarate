@@ -1,6 +1,12 @@
 # État de la reprise — point d'étape
 
-**Mis à jour le :** 24/11/2026 · **Branche d'intégration :** `docs/plan-reprise` (poussée sur origin)
+## V1.2 — sortie le 30/11/2026 (tag `v1.2` = `833071c` sur `main`)
+- Audit sécurité complet post-V1 : `AUDIT-SECURITE-2026-11-30.md` + décisions `AUDIT-SECURITE-DECISIONS-2026-11-30.md` (PR #59, lot 5 = T-501…T-512).
+- Correctifs mergés et vérifiés en prod (HTTP 200 + contenus servis) : #58 T-504 (CSV anti-formule), #60 T-502 (XSS galerie whitelist + esc(src), safeHex grades, migration 0029), #61 T-503 (sessionStorage, erreurs génériques, mdp min 10 front).
+- PROD Supabase : 0029 exécutée (CHECK `couleur_hex` + policies Storage `galerie` préfixes ; scénarios RLS testés en transaction annulée), sessions Auth révoquées (0 session / 0 token), `app_env` = prod, 1 seul compte bureau.
+- Reste 👤 (T-501) : Leaked Password Protection + min 10 dans Auth PROD/DEV, 2e compte bureau nominatif, rédiger l'ancien mdp des docs (T-001/ETAT).
+
+**Mis à jour le :** 30/11/2026 · **Branche d'intégration :** `docs/plan-reprise` (poussée sur origin)
 
 ## Organisation
 - **Claude Code** = architecte, relecteur, intégrateur. Il n'écrit pas le code des tickets.
