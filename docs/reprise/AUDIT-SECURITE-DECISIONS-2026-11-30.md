@@ -3,7 +3,7 @@
 Liées à [AUDIT-SECURITE-2026-11-30.md](AUDIT-SECURITE-2026-11-30.md). Tickets : lot 5 (T-501…T-512).
 
 ## 1. Visibilité du dépôt = PUBLIC (contrainte Vercel free)
-- Conséquence : AUD-01 (mdp `wW4566$`) et AUD-07 (emails/PDF perso) sont des **expositions publiques actuelles**.
+- Conséquence : AUD-01 (mdp [mot de passe révoqué — masqué]) et AUD-07 (emails/PDF perso) sont des **expositions publiques actuelles**.
 - Décision : le dépôt reste public. Compensations dans T-509 : rédiger le mdp des docs (`T-001` ticket + `ETAT-REPRISE.md`), pseudonymiser les emails perso (`purge_test_data_prod.sql`, `0006`, tickets), déplacer les PDF admin hors du dépôt, décider purge d'historique (`git filter-repo`) vs risque accepté documenté.
 
 ## 2. Sessions Auth PROD révoquées — FAIT le 2026-11-30
