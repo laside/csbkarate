@@ -2,6 +2,9 @@
 <html lang="fr" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
+    <!-- CSP (T-512) : en <meta>, donc sans frame-ancestors/report-uri/sandbox (ignorés) ; style-src 'unsafe-inline' conservé (dette) -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://esm.sh https://cdn.jsdelivr.net https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://esm.sh; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Wadō-Ryū : histoire, philosophie & technique — CSB Karaté Brétigny</title>
     <meta name="description" content="Le Wadō-Ryū, « la Voie de l'Harmonie » : histoire d'Hironori Ōtsuka, philosophie du Wa, biomécanique et les 15 katas enseignés au CSB Karaté Brétigny.">
@@ -29,11 +32,7 @@
     <link rel="stylesheet" href="./assets/css/style.css">
     <!-- Tailwind : CSS pré-généré (purgé/minifié en CI) pour preview/prod ; CDN (JIT) seulement en local pour le développement -->
     <link rel="stylesheet" href="./assets/css/tailwind.min.css">
-    <script>
-        if (['localhost', '127.0.0.1'].includes(location.hostname)) {
-            document.write('<script src="https://cdn.tailwindcss.com"><\/script>');
-        }
-    </script>
+    <script src="./assets/js/boot.js"></script>
     <script src="./assets/js/tailwind.js"></script>
     <!-- Chart.js (CDN) pour le radar comparatif — T-109 : version épinglée 4.6.2 + SRI
          (empreinte sha384 calculée sur le fichier servi par jsDelivr, croisée avec cdnjs) -->
@@ -44,15 +43,9 @@
     <script src="./assets/js/main.js" defer></script>
 
     <!-- Vercel Web Analytics -->
-    <script>
-        window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-    </script>
     <script defer src="/_vercel/insights/script.js"></script>
 
     <!-- Vercel Speed Insights -->
-    <script>
-        window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
-    </script>
     <script defer src="/_vercel/speed-insights/script.js"></script>
 </head>
 <body class="bg-csb-washi text-csb-encre font-sans antialiased min-h-screen flex flex-col">
@@ -95,7 +88,7 @@
                                      width="362" height="540"
                                      loading="lazy"
                                      class="w-full h-full object-cover"
-                                     onerror="this.closest('figure').querySelector('.img-fallback').classList.remove('hidden'); this.remove();">
+                                     data-img-fallback="figure">
                                 <span class="img-fallback hidden font-serif text-6xl text-csb-encre/20">和</span>
                             </div>
                             <figcaption class="text-center px-6 py-5 border-b border-csb-tatami">
@@ -150,7 +143,7 @@
                                      alt="Gichin Funakoshi, maître d'Okinawa et professeur d'Ōtsuka"
                                      width="192" height="192"
                                      loading="lazy" class="w-full h-full object-cover"
-                                     onerror="this.nextElementSibling.classList.remove('hidden'); this.remove();">
+                                     data-img-fallback="next">
                                 <span class="hidden font-serif text-3xl text-csb-encre/20">空</span>
                             </div>
                             <figcaption class="text-sm text-gray-600 m-0">
@@ -374,126 +367,6 @@
     <!-- ============================================================= -->
     <!-- LOGIQUE DE PAGE (Vanilla JS)                                  -->
     <!-- ============================================================= -->
-    <script>
-    document.addEventListener("DOMContentLoaded", () => {
-
-        // --- Couleurs de la charte (pour Chart.js) ---
-        const C = { corail: "#E63946", encre: "#0D1B2A", tatami: "#E0E1DD" };
-
-        /* ---------- 1. Encyclopédie des katas (grille filtrable) ---------- */
-        const katas = [
-            { name: "Pinan Nidan",   cat: "pinan",    origin: "Initiation", desc: "Parades de base et déplacements linéaires." },
-            { name: "Pinan Shodan",  cat: "pinan",    origin: "Initiation", desc: "Pivots de hanche et changements de garde." },
-            { name: "Pinan Sandan",  cat: "pinan",    origin: "Okinawa",    desc: "Dégagements sur saisies arrière." },
-            { name: "Pinan Yondan",  cat: "pinan",    origin: "Okinawa",    desc: "Frappes de coude (empi) et coups latéraux." },
-            { name: "Pinan Godan",   cat: "pinan",    origin: "Okinawa",    desc: "Synthèse avec saut et feintes complexes." },
-            { name: "Kushanku",      cat: "advanced", origin: "Chine/Okinawa", desc: "Le plus long : synthèse des cinq Pinan." },
-            { name: "Naihanchi",     cat: "advanced", origin: "Okinawa",    desc: "Combat rapproché latéral (cavalier de fer)." },
-            { name: "Seishan",       cat: "advanced", origin: "Okinawa",    desc: "Postures et rythme lent puis explosif." },
-            { name: "Chinto",        cat: "advanced", origin: "Okinawa",    desc: "Équilibre sur une jambe (la grue)." },
-            { name: "Wanshu",        cat: "advanced", origin: "Okinawa",    desc: "Esquives de buste et projections (l'hirondelle)." },
-            { name: "Bassai",        cat: "advanced", origin: "Okinawa",    desc: "Puissance de rotation pour briser la garde." },
-            { name: "Jion",          cat: "advanced", origin: "Temple Jion", desc: "Mouvements amples et rectilignes puissants." },
-            { name: "Jitte",         cat: "advanced", origin: "Okinawa",    desc: "Défenses contre bâton (« dix mains »)." },
-            { name: "Niseishi",      cat: "advanced", origin: "Okinawa",    desc: "Travail du rythme et des 24 pas." },
-            { name: "Rohai",         cat: "advanced", origin: "Okinawa",    desc: "Esquives aériennes et vision du héron." }
-        ];
-
-        const grid = document.getElementById("kataGrid");
-        const kataBtns = document.querySelectorAll(".kata-btn");
-
-        const renderKatas = (filter = "all") => {
-            const list = filter === "all" ? katas : katas.filter(k => k.cat === filter);
-            grid.innerHTML = list.map(k => `
-                <div class="bento-card bg-white p-5">
-                    <p class="font-condensed uppercase tracking-widest text-[10px] text-csb-corail mb-1">${k.origin}</p>
-                    <h4 class="font-condensed uppercase tracking-wider text-csb-encre mb-2">${k.name}</h4>
-                    <p class="text-xs text-gray-500 leading-snug">${k.desc}</p>
-                </div>`).join("");
-        };
-
-        const setKataActive = (btn) => {
-            kataBtns.forEach(b => b.classList.remove("bg-white", "shadow-sm", "text-csb-corail"));
-            btn.classList.add("bg-white", "shadow-sm", "text-csb-corail");
-        };
-
-        kataBtns.forEach(btn => btn.addEventListener("click", () => {
-            renderKatas(btn.dataset.filter);
-            setKataActive(btn);
-        }));
-        renderKatas();
-        setKataActive(document.querySelector('.kata-btn[data-filter="all"]'));
-
-        /* ---------- 2. Sanmi Ittai (biomécanique) ---------- */
-        const biomech = {
-            "ten-i":   { title: "Ten-I · Le déplacement", desc: "Quitter la ligne de force adverse par un déplacement minimal du corps. La sécurité naît de l'évitement." },
-            "ten-tai": { title: "Ten-Tai · L'orientation", desc: "La torsion du tronc présente un profil étroit : on réduit la cible tout en chargeant l'énergie du contre." },
-            "ten-gi":  { title: "Ten-Gi · La technique", desc: "Parade et riposte appliquées en un seul instant. Le coup adverse ne traverse plus que le vide." }
-        };
-        const bioTitle = document.getElementById("bioTitle");
-        const bioDesc  = document.getElementById("bioDesc");
-        document.querySelectorAll(".bio-btn").forEach(btn => btn.addEventListener("click", () => {
-            const data = biomech[btn.dataset.bio];
-            bioTitle.textContent = data.title;
-            bioDesc.textContent  = data.desc;
-            document.querySelectorAll(".bio-btn").forEach(b => b.classList.remove("border-csb-corail", "bg-csb-corail/5"));
-            btn.classList.add("border-csb-corail", "bg-csb-corail/5");
-        }));
-
-        /* ---------- 3. Onglets de combat ---------- */
-        const combatData = {
-            kihon: { title: "Les 10 Kihon Kumite", metric: "10", sub: "Enchaînements fondamentaux",
-                     desc: "La quintessence technique d'Hironori Ōtsuka. Ces leçons de géométrie enseignent l'esquive millimétrée : le défenseur absorbe l'attaque sans blocage rigide.",
-                     points: ["Maîtrise du millimètre", "Gestion de l'angle mort", "Atemi décisif instantané"] },
-            tanto: { title: "Tantō Dori — Défense au couteau", metric: "7", sub: "Clés traditionnelles",
-                     desc: "Défenses contre attaques au couteau héritées du Ju-Jitsu. Désarmé, le pratiquant neutralise l'agresseur par des clés articulaires et des projections.",
-                     points: ["Ude Garami (enroulement du bras)", "Kote Nage (projection par le poignet)", "Eri Nage (projection par le col)"] },
-            idori: { title: "Idori — Combat à genoux", metric: "7", sub: "Formes assises (Seiza)",
-                     desc: "Héritage pur des samouraïs pratiquant en seiza. Sans la mobilité des jambes, on projette grâce à la colonne vertébrale et aux hanches.",
-                     points: ["Gestion du centre de gravité", "Contrôles articulaires", "Ashi Dori (fauchage de jambe)"] }
-        };
-        const combatTabs = document.querySelectorAll(".combat-tab");
-        const setCombat = (key, btn) => {
-            const d = combatData[key];
-            document.getElementById("combatTitle").textContent  = d.title;
-            document.getElementById("combatDesc").textContent   = d.desc;
-            document.getElementById("combatMetric").textContent = d.metric;
-            document.getElementById("combatSub").textContent    = d.sub;
-            document.getElementById("combatList").innerHTML = d.points
-                .map(p => `<li class="flex items-center gap-2"><span class="text-csb-corail">▸</span> ${p}</li>`).join("");
-            combatTabs.forEach(t => t.classList.remove("text-white", "border-b-2", "border-csb-corail"));
-            combatTabs.forEach(t => t.classList.add("text-gray-500"));
-            btn.classList.add("text-white", "border-b-2", "border-csb-corail");
-            btn.classList.remove("text-gray-500");
-        };
-        combatTabs.forEach(btn => btn.addEventListener("click", () => setCombat(btn.dataset.tab, btn)));
-        setCombat("kihon", document.querySelector('.combat-tab[data-tab="kihon"]'));
-
-        /* ---------- 4. Radar comparatif (Chart.js) ---------- */
-        const canvas = document.getElementById("bioRadar");
-        if (canvas && window.Chart) {
-            Chart.defaults.font.family = "'Barlow Condensed', sans-serif";
-            new Chart(canvas.getContext("2d"), {
-                type: "radar",
-                data: {
-                    labels: ["Vitesse", "Souplesse", "Économie", "Force directe", "Esquive"],
-                    datasets: [
-                        { label: "Wadō-Ryū", data: [95, 90, 100, 40, 95],
-                          backgroundColor: "rgba(230, 57, 70, 0.2)", borderColor: C.corail, pointBackgroundColor: C.corail },
-                        { label: "Okinawa (standard)", data: [70, 60, 60, 95, 50],
-                          backgroundColor: "rgba(13, 27, 42, 0.1)", borderColor: C.encre, pointBackgroundColor: C.encre }
-                    ]
-                },
-                options: {
-                    maintainAspectRatio: false,
-                    plugins: { legend: { position: "bottom", labels: { font: { size: 13 }, padding: 16 } } },
-                    scales: { r: { suggestedMin: 0, suggestedMax: 100, angleLines: { color: C.tatami },
-                                   grid: { color: C.tatami }, ticks: { display: false },
-                                   pointLabels: { font: { size: 12 }, color: C.encre } } }
-                }
-            });
-        }
-    });
-    </script>
+    <script src="./assets/js/page-wadoryu.js" defer></script>
 </body>
 </html>
