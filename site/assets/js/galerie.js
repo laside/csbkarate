@@ -157,7 +157,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     data-group="${groupId}" data-index="${index}">
                 <img src="${esc(src)}" alt="${esc(caption)}" loading="lazy"
                      class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
-                     onerror="this.parentElement.classList.add('hidden')">
+                     data-img-fallback="hide-parent">
             </button>`;
     }
 
