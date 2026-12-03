@@ -52,7 +52,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const imgUrl = news.image.startsWith('http') ? esc(news.image) : `./assets/photos/${esc(news.image)}`;
                 imageHTML = `
                     <div class="media-frame h-48 w-full mb-4">
-                        <img src="${imgUrl}" alt="${esc(news.title)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.style.display='none'">
+                        <img src="${imgUrl}" alt="${esc(news.title)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" data-img-fallback="hide">
                     </div>
                 `;
             }
