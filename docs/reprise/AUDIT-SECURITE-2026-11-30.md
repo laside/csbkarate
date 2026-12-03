@@ -34,7 +34,7 @@ Légende : **[T-xxx]** = déjà couvert par un ticket existant · **[NEW]** = no
 ### CRITIQUE
 
 - **AUD-01 [NEW → T-501] — Mot de passe compromis toujours publié + session non révoquée (session révoquée depuis).**
-  L'ancien mot de passe du compte bureau (`wW4566$`) reste écrit en clair dans `docs/reprise/tickets/T-001-rotation-mot-de-passe-bureau.md:5,32,39` et `docs/reprise/ETAT-REPRISE.md:33`, et dans l'historique git **public** (commits `041098e`, `231abce`). Fenêtre d'exposition 24/06→24/11/2026. La rotation T-001 a été faite, mais 1 session Auth PROD n'avait pas été révoquée (révoquée le 2026-11-30, décision propriétaire). Aucun log d'intrusion connu.
+  L'ancien mot de passe du compte bureau ([mot de passe révoqué — masqué]) reste écrit en clair dans `docs/reprise/tickets/T-001-rotation-mot-de-passe-bureau.md:5,32,39` et `docs/reprise/ETAT-REPRISE.md:33`, et dans l'historique git **public** (commits `041098e`, `231abce`). Fenêtre d'exposition 24/06→24/11/2026. La rotation T-001 a été faite, mais 1 session Auth PROD n'avait pas été révoquée (révoquée le 2026-11-30, décision propriétaire). Aucun log d'intrusion connu.
   → Rédiger le mdp des docs (ne jamais réécrire un credential, même ancien) ; révoquer les sessions ✔ fait ; décider purge d'historique (`git filter-repo`) vs risque accepté ; mdp considéré comme compromis à vie.
 
 - **AUD-02 [T-201, LIVE en PROD] — Un référent/enseignant modifie TOUTES les colonnes de ses adhérents.**
@@ -142,4 +142,4 @@ Légende : **[T-xxx]** = déjà couvert par un ticket existant · **[NEW]** = no
 8. Emails de `purge_test_data_prod.sql` = personnes réelles ? Si oui : information/déclaration (T-509).
 9. Backup PROD chiffré ? Rétention ? (T-509, 👤).
 10. Secrets FTP `deploy-toile-libre` à révoquer si hébergement abandonné (T-507, 👤).
-11. Purge d'historique git (`git filter-repo` sur `wW4566$` + emails) ou risque accepté documenté ? (T-509, 👤).
+11. Purge d'historique git (`git filter-repo` sur [mot de passe révoqué — masqué] + emails) ou risque accepté documenté ? (T-509, 👤).
