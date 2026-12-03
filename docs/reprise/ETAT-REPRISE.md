@@ -36,7 +36,7 @@ Aucun ticket en cours.
 
 ## Bloquants / décisions du propriétaire
 1. **Email des commits / Vercel** ✅ réglé le 24/11 : commits signés avec l'email Gmail du propriétaire (seul reconnu par Vercel Hobby sur dépôt privé), protection GitHub « Block command line pushes » décochée. Trois commits poussés avec l'adresse noreply restent dans l'historique, sans impact.
-2. **T-001** ✅ fait le 24/11 : mot de passe `admin@csbk.com` changé en SQL, ancien (`wW4566$`, exposé dans l'historique public) inactif. Aucun compte privilégié inconnu, aucune alerte dans les logs. À noter pour T-106 : 9 comptes de test non-seed (juin-juillet 2026) + 20 comptes `@seed.test` à purger en PROD.
+2. **T-001** ✅ fait le 24/11 : mot de passe `admin@csbk.com` changé en SQL, ancien ([mot de passe révoqué — masqué], exposé dans l'historique public) inactif. Aucun compte privilégié inconnu, aucune alerte dans les logs. À noter pour T-106 : 9 comptes de test non-seed (juin-juillet 2026) + 20 comptes `@seed.test` à purger en PROD.
 3. **T-104** ✅ fait le 29/11 via MCP Vercel : 2 projets (`csbkarate` root `site` / `csbkarate-gestion` root `gestion`), domaines csbkarate.com + gestion.csbkarate.com OK (200), Ignored Build Step corrigé par dossier (`-- site` / `-- gestion`). Reste : Redirect URLs Supabase (Auth > URL Configuration) à faire dans le dashboard.
 4. Dépôt passé en **privé** ✅. Variables `CI_GIT_NAME` / `CI_GIT_EMAIL` créées ✅.
 
