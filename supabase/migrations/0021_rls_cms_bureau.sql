@@ -1,3 +1,4 @@
+-- 2026-12-03 (T-509) : emails personnels pseudonymisés pour le dépôt public ; ce fichier ne reflète plus littéralement ce qui a été exécuté.
 -- =====================================================================
 -- Migration 0021 — Écriture du contenu public réservée au bureau (T-101)
 -- =====================================================================
@@ -30,7 +31,7 @@
 --   ATTENTION : le mode admin du site se connecte avec window.CSB_ADMIN_EMAIL
 --   (assets/js/supabase.js, actuellement admin@csbk.com). CE compte précis doit
 --   figurer dans le résultat ci-dessus (la migration 0006 ne promeut que
---   marsella.lorenzo@gmail.com). Sinon, le promouvoir d'abord :
+--   user1@exemple.test). Sinon, le promouvoir d'abord :
 --     update public.profiles set role = 'bureau'
 --     where user_id in (select id from auth.users where email = 'admin@csbk.com');
 --   (Exécuter après 0006, qui définit public.is_bureau().)
