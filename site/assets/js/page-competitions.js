@@ -158,8 +158,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 `).join('');
 
                 const carouselControls = images.length > 1 ? `
-                    <button data-carousel="carousel-${esc(comp.id)}" data-dir="-1" aria-label="Photo précédente" class="absolute left-2 top-1/2 -translate-y-1/2 bg-white/90 text-csb-encre w-8 h-8 flex items-center justify-center rounded-full shadow-lg hover:bg-white z-10 opacity-0 group-hover:opacity-100 transition-opacity focus:outline-none">◀</button>
-                    <button data-carousel="carousel-${esc(comp.id)}" data-dir="1" aria-label="Photo suivante" class="absolute right-2 top-1/2 -translate-y-1/2 bg-white/90 text-csb-encre w-8 h-8 flex items-center justify-center rounded-full shadow-lg hover:bg-white z-10 opacity-0 group-hover:opacity-100 transition-opacity focus:outline-none">▶</button>
+                    <button data-carousel="carousel-${esc(comp.id)}" data-dir="-1" aria-label="Photo précédente" class="absolute left-2 top-1/2 -translate-y-1/2 bg-white/90 text-csb-encre w-8 h-8 flex items-center justify-center rounded-full shadow-lg hover:bg-white z-10 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity focus:outline-none">◀</button>
+                    <button data-carousel="carousel-${esc(comp.id)}" data-dir="1" aria-label="Photo suivante" class="absolute right-2 top-1/2 -translate-y-1/2 bg-white/90 text-csb-encre w-8 h-8 flex items-center justify-center rounded-full shadow-lg hover:bg-white z-10 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity focus:outline-none">▶</button>
                 ` : '';
 
                 const carouselHTML = `
@@ -241,7 +241,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // --- CAROUSEL : délégation d'évènements (remplace les onclick inline, CSP T-512) ---
-    feed.addEventListener('click', (e) => {
+    if (feed) feed.addEventListener('click', (e) => {
         const btn = e.target.closest('[data-carousel]');
         if (!btn) return;
         const container = document.getElementById(btn.dataset.carousel);
