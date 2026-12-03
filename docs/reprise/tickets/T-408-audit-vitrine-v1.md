@@ -16,7 +16,7 @@ Audit fait en prod (csbkarate.com) le 30/11/2026 : 16 captures (8 pages × 1280/
 
 - **Bugs déjà corrigés par PR #55** (mergée) : `ReferenceError: tailwind is not defined` sur toutes les pages, placeholders `[CONTACT — T-111]` / `[À REMPLIR]`.
 - **Écartés après mesure** : pas de débordement horizontal de page à 320/375 px (`scrollWidth == innerWidth` partout) ; galerie fonctionnelle (100 photos référencées en base = 99 fichiers WebP présents + 1 URL Storage, 73/73 images chargées dans l'onglet Stages, HTTP 200).
-- **Nettoyage PROD déjà fait** (30/11, avec accord propriétaire) : table `news` vidée (4 actus de test, backup local), comptes Auth réduits à `gmel.random951@passinbox.com` (profil `bureau`, nom `admincsbk`).
+- **Nettoyage PROD déjà fait** (30/11, avec accord propriétaire) : table `news` vidée (4 actus de test, backup local), comptes Auth réduits à `user6@exemple.test` (profil `bureau`, nom `admincsbk`).
 
 ## Objectif
 Corriger les 4 défauts graphiques restants, sans toucher à la charte (couleurs `csb-*` uniquement) ni au contenu (données du bureau inchangées).
