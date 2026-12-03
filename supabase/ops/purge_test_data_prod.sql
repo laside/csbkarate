@@ -1,3 +1,4 @@
+-- 2026-12-03 (T-509) : emails personnels pseudonymisés pour le dépôt public ; ce fichier ne reflète plus littéralement ce qui a été exécuté.
 -- =============================================================
 -- PURGE DES DONNÉES DE TEST EN PROD — purge_test_data_prod.sql
 -- T-106-C. À exécuter dans Supabase Dashboard > SQL Editor (projet PROD).
@@ -23,8 +24,8 @@ with test_users as (
     select id, email from auth.users
     where email like '%@seed.test'
        or email in ('a.b@c.com','a@f.com','ab@dot.com','test@test.com',
-                    'lorenz911@hotmail.com','madjid.outenah@free.fr','f@m.vp',
-                    'a.a@a.com','global.idfproject@gmail.com')
+                    'user2@exemple.test','user3@exemple.test','f@m.vp',
+                    'a.a@a.com','user4@exemple.test')
 ),
 test_fam as (
     select f.id from public.familles f
@@ -49,8 +50,8 @@ select
     (select string_agg(email, ', ') from auth.users
       where email not like '%@seed.test'
         and email not in ('a.b@c.com','a@f.com','ab@dot.com','test@test.com',
-                          'lorenz911@hotmail.com','madjid.outenah@free.fr','f@m.vp',
-                          'a.a@a.com','global.idfproject@gmail.com')) as users_conserves;
+                          'user2@exemple.test','user3@exemple.test','f@m.vp',
+                          'a.a@a.com','user4@exemple.test')) as users_conserves;
 
 -- =============================================================
 -- PARTIE 2 — SUPPRESSION (décommenter après validation de l'aperçu)
@@ -61,8 +62,8 @@ select
 --     select id from auth.users
 --     where email like '%@seed.test'
 --        or email in ('a.b@c.com','a@f.com','ab@dot.com','test@test.com',
---                     'lorenz911@hotmail.com','madjid.outenah@free.fr','f@m.vp',
---                     'a.a@a.com','global.idfproject@gmail.com')
+--                     'user2@exemple.test','user3@exemple.test','f@m.vp',
+--                     'a.a@a.com','user4@exemple.test')
 -- ),
 -- test_fam as (
 --     select f.id from public.familles f
@@ -76,8 +77,8 @@ select
 --     join auth.users u on u.id = f.referent_user_id
 --     where u.email like '%@seed.test'
 --        or u.email in ('a.b@c.com','a@f.com','ab@dot.com','test@test.com',
---                        'lorenz911@hotmail.com','madjid.outenah@free.fr','f@m.vp',
---                        'a.a@a.com','global.idfproject@gmail.com')
+--                        'user2@exemple.test','user3@exemple.test','f@m.vp',
+--                        'a.a@a.com','user4@exemple.test')
 -- )
 -- delete from public.factures fc
 -- where fc.famille_id in (select id from test_fam);
@@ -87,8 +88,8 @@ select
 --     join auth.users u on u.id = f.referent_user_id
 --     where u.email like '%@seed.test'
 --        or u.email in ('a.b@c.com','a@f.com','ab@dot.com','test@test.com',
---                        'lorenz911@hotmail.com','madjid.outenah@free.fr','f@m.vp',
---                        'a.a@a.com','global.idfproject@gmail.com')
+--                        'user2@exemple.test','user3@exemple.test','f@m.vp',
+--                        'a.a@a.com','user4@exemple.test')
 -- )
 -- delete from public.dossiers d
 -- where d.famille_id in (select id from test_fam);
@@ -98,8 +99,8 @@ select
 --     join auth.users u on u.id = f.referent_user_id
 --     where u.email like '%@seed.test'
 --        or u.email in ('a.b@c.com','a@f.com','ab@dot.com','test@test.com',
---                        'lorenz911@hotmail.com','madjid.outenah@free.fr','f@m.vp',
---                        'a.a@a.com','global.idfproject@gmail.com')
+--                        'user2@exemple.test','user3@exemple.test','f@m.vp',
+--                        'a.a@a.com','user4@exemple.test')
 -- )
 -- delete from public.adherents a
 -- where a.famille_id in (select id from test_fam);
@@ -109,8 +110,8 @@ select
 --     select id from auth.users
 --     where email like '%@seed.test'
 --        or email in ('a.b@c.com','a@f.com','ab@dot.com','test@test.com',
---                     'lorenz911@hotmail.com','madjid.outenah@free.fr','f@m.vp',
---                     'a.a@a.com','global.idfproject@gmail.com')
+--                     'user2@exemple.test','user3@exemple.test','f@m.vp',
+--                     'a.a@a.com','user4@exemple.test')
 -- );
 --
 -- delete from public.profiles p
@@ -118,15 +119,15 @@ select
 --     select id from auth.users
 --     where email like '%@seed.test'
 --        or email in ('a.b@c.com','a@f.com','ab@dot.com','test@test.com',
---                     'lorenz911@hotmail.com','madjid.outenah@free.fr','f@m.vp',
---                     'a.a@a.com','global.idfproject@gmail.com')
+--                     'user2@exemple.test','user3@exemple.test','f@m.vp',
+--                     'a.a@a.com','user4@exemple.test')
 -- );
 --
 -- delete from auth.users
 -- where email like '%@seed.test'
 --    or email in ('a.b@c.com','a@f.com','ab@dot.com','test@test.com',
---                 'lorenz911@hotmail.com','madjid.outenah@free.fr','f@m.vp',
---                 'a.a@a.com','global.idfproject@gmail.com');
+--                 'user2@exemple.test','user3@exemple.test','f@m.vp',
+--                 'a.a@a.com','user4@exemple.test');
 --
 -- commit;
 --
