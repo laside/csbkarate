@@ -2,6 +2,9 @@
 <html lang="fr" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
+    <!-- CSP (T-512) : en <meta>, donc sans frame-ancestors/report-uri/sandbox (ignorés) ; style-src 'unsafe-inline' conservé (dette) -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://esm.sh https://cdn.jsdelivr.net https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://esm.sh; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Passages de grades — CSB Karaté Brétigny</title>
     <meta name="description" content="Programme technique officiel des grades Wadō-Ryū (FFK) : katas, kihon et kumite du 5ème Kyu au 5ème Dan, conditions de passage et critères de notation.">
@@ -28,11 +31,7 @@
     <link rel="stylesheet" href="./assets/css/style.css">
     <!-- Tailwind : CSS pré-généré (purgé/minifié en CI) pour preview/prod ; CDN (JIT) seulement en local pour le développement -->
     <link rel="stylesheet" href="./assets/css/tailwind.min.css">
-    <script>
-        if (['localhost', '127.0.0.1'].includes(location.hostname)) {
-            document.write('<script src="https://cdn.tailwindcss.com"><\/script>');
-        }
-    </script>
+    <script src="./assets/js/boot.js"></script>
     <script src="./assets/js/tailwind.js"></script>
     <script src="./assets/js/main.js" defer></script>
     <script type="module" src="./assets/js/supabase.js"></script>
@@ -41,15 +40,9 @@
     <script src="./assets/js/grades.js" defer></script>
 
     <!-- Vercel Web Analytics -->
-    <script>
-        window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-    </script>
     <script defer src="/_vercel/insights/script.js"></script>
 
     <!-- Vercel Speed Insights -->
-    <script>
-        window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
-    </script>
     <script defer src="/_vercel/speed-insights/script.js"></script>
 </head>
 <body class="bg-csb-washi text-csb-encre font-sans antialiased min-h-screen flex flex-col">
