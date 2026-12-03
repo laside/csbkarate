@@ -1,3 +1,4 @@
+-- 2026-12-03 (T-509) : emails personnels pseudonymisés pour le dépôt public ; ce fichier ne reflète plus littéralement ce qui a été exécuté.
 -- =============================================================
 -- Migration 0006 — Fondations du module « Gestion de club »
 -- =============================================================
@@ -338,4 +339,4 @@ on conflict (user_id) do nothing;
 -- ⚠️ Adapter l'email si le compte bureau principal est différent.
 update public.profiles
 set role = 'bureau'
-where user_id in (select id from auth.users where email = 'marsella.lorenzo@gmail.com');
+where user_id in (select id from auth.users where email = 'user1@exemple.test');
